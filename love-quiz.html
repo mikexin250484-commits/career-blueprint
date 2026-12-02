@@ -167,8 +167,9 @@ input.t{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #e4dc
 
 .mike{font-family:var(--hand);font-size:19px;line-height:1.85;position:relative;padding:8px 4px 0 4px}
 .mike .q{width:30px;height:30px;color:var(--warm);opacity:.5}
-.mike .by{font-family:"Noto Sans TC",sans-serif;font-size:12.5px;color:var(--sub);margin-top:10px}
-.cta{font-size:14px;color:var(--sub);line-height:1.8;margin-top:14px;padding-top:14px;border-top:1px dashed #e4dcef}
+.invite .by{font-size:12.5px;color:var(--sub);margin-top:10px}
+.bridge{font-size:15px;line-height:1.9;margin-top:14px;padding-top:14px;border-top:1px dashed #e4dcef}
+.fine{text-align:center;font-size:12.5px;color:var(--sub);margin-top:10px}
 .share{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--sub);font-size:13px;margin-top:22px;text-align:center}
 .share svg{width:18px;height:18px}
 
@@ -511,12 +512,17 @@ function renderResult(){
   // 金字塔
   h+='<div class="panel reveal"><div class="ptitle">關係走到哪一階了？</div>'+pyramid(stage(ref))+'</div>';
 
-  // 主任
-  h+='<div class="panel reveal"><div class="ptitle">主任想對你們說</div><div class="mike"><svg class="q"><use href="#i-quote"/></svg><div>'+MIKE[weak.k]+'</div><div class="by">Mike 主任｜職涯賦能師</div></div>'+
-     '<p class="cta">這份測驗只看得出「哪裡卡住」。為什麼會卡、要怎麼鬆開，需要把你們的故事攤開來談。</p></div>';
+  // 主任：引導預約 30 分鐘免費諮詢
+  var bridge = total>=80
+    ? '你們現在的狀態很好。想讓它一直好下去，最值得顧的是「'+weak.name+'」。給我 30 分鐘，我們聊聊怎麼守住現在的溫度。'
+    : '測驗看得出你們卡在「'+weak.name+'」，但看不出為什麼會卡。每段關係的故事都不一樣，給我 30 分鐘，我陪你們把它攤開來看清楚。';
+  h+='<div class="panel reveal invite"><div class="mike"><svg class="q"><use href="#i-quote"/></svg><div>'+MIKE[weak.k]+'</div></div>'+
+     '<p class="bridge">'+bridge+'</p>'+
+     '<div class="by">Mike 主任｜職涯賦能師</div>'+
+     '<a class="btn" href="'+BOOK_URL+'">預約 30 分鐘免費諮詢</a>'+
+     '<p class="fine">第一次諮詢免費，填完表單就能選時間</p></div>';
 
-  h+='<div class="reveal"><a class="btn" href="'+BOOK_URL+'">預約諮詢，聊聊你們的狀況</a>'+
-     '<button class="btn line" id="again">再測一次</button>'+
+  h+='<div class="reveal"><button class="btn line" id="again">再測一次</button>'+
      '<p class="share">'+icon('cam')+'截圖這張結果，傳給你的另一半看看<br>Instagram @mikexin425</p></div>';
   $('res').innerHTML=h;
   $('again').onclick=function(){ $('bgWarm').style.opacity=0; show('s-start'); };
