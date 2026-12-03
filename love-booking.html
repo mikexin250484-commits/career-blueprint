@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>預約 30 分鐘免費諮詢｜關係溫度測驗</title>
+<meta name="description" content="留下基本資料，下一步直接選擇諮詢時間。首次諮詢免費，30 分鐘。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#33244a; --sub:#7a6c8f; --mist:#f4f0fa; --line:#e4dcef;
+  --cool:#7d8ff0; --warm:#ef5f86; --peach:#ff9f7c; --warn:#e2566a;
+  --hand:"LXGW WenKai TC","Noto Sans TC",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(60% 40% at 10% 0%,#ffdccd 0,transparent 70%),radial-gradient(60% 45% at 100% 100%,#dfe3fd 0,transparent 70%),#f8f2f7}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cool);outline-offset:3px}
+.wrap{max-width:480px;margin:0 auto;padding:26px 20px 56px}
+.back{display:inline-flex;align-items:center;gap:4px;color:var(--sub);font-size:14px;text-decoration:none;background:none;border:0;cursor:pointer;padding:4px 0}
+.back svg{width:16px;height:16px}
+
+.head{display:flex;align-items:center;gap:16px;margin:18px 0 6px}
+.head svg{width:70px;height:70px;flex:none}
+h1{font-family:var(--hand);font-size:30px;line-height:1.3;font-weight:700}
+.lead{color:var(--sub);line-height:1.8;font-size:15px;margin-top:6px}
+
+.result{display:none;align-items:center;gap:14px;margin-top:18px;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.7);border:1px solid #fff}
+.result.on{display:flex}
+.result .n{font-family:var(--hand);font-size:34px;font-weight:700;line-height:1;color:var(--warm);min-width:54px;text-align:center}
+.result .n small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:11px;color:var(--sub);font-weight:400;margin-top:4px}
+.result p{font-size:14px;line-height:1.7}
+.result b{color:var(--warn)}
+
+form{background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #fff;border-radius:26px;padding:22px;margin-top:18px;box-shadow:0 18px 40px -22px rgba(70,40,110,.35)}
+.field{margin-bottom:18px}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:7px}
+label .req{color:var(--warm);margin-left:2px}
+label .opt{font-weight:400;color:var(--sub);font-size:12.5px;margin-left:6px}
+input,select,textarea{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:15px;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--warm)}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%237a6c8f' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;padding-right:40px}
+textarea{min-height:120px;resize:vertical;line-height:1.7}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:12.5px;color:var(--sub);margin-top:6px}
+.invalid{border-color:var(--warn)!important}
+.err{display:none;color:var(--warn);font-size:14px;margin:-4px 0 12px}
+.err.on{display:block}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:18px;padding:16px;font-size:17px;font-weight:700;cursor:pointer;color:#fff;
+  background:linear-gradient(100deg,var(--cool),var(--warm) 60%,var(--peach));background-size:200% 100%;transition:background-position .6s,transform .15s,opacity .2s;box-shadow:0 12px 26px -12px rgba(239,95,134,.7)}
+.btn:hover{background-position:100% 0}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn svg{width:20px;height:20px}
+.fine{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;font-size:12.5px;color:var(--sub);margin-top:12px}
+.fine svg{width:14px;height:14px}
+
+.steps{display:flex;justify-content:center;gap:10px;margin-top:22px;font-size:13px;color:var(--sub)}
+.steps span{display:flex;align-items:center;gap:6px}
+.steps i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;background:#fff;border:1.5px solid var(--line)}
+.steps .on i{background:var(--warm);border-color:var(--warm);color:#fff}
+.steps .sep{width:22px;height:1.5px;background:var(--line);align-self:center}
+
+/* 送出後過場 */
+.go{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(248,242,247,.94);z-index:9;text-align:center;padding:24px}
+.go.on{display:flex}
+.go svg{width:84px;height:84px;animation:beat 1s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.16)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+.go p{font-family:var(--hand);font-size:21px}
+.go a{color:var(--warm);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d8ff0"/><stop offset=".6" stop-color="#ef5f86"/><stop offset="1" stop-color="#ff9f7c"/></linearGradient>
+</defs></svg>
+
+<div class="wrap">
+  <a class="back" href="love-quiz.html" id="backLink"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>回到測驗</a>
+
+  <div class="head">
+    <svg viewBox="0 0 70 70" aria-hidden="true">
+      <circle cx="35" cy="35" r="33" fill="#fff"/>
+      <rect x="17" y="21" width="36" height="32" rx="7" fill="none" stroke="url(#g1)" stroke-width="3.5"/>
+      <path d="M17 31 h36" stroke="url(#g1)" stroke-width="3.5"/>
+      <path d="M26 16 v9 M44 16 v9" stroke="#33244a" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M35 47 C27 42 28 36 32 36 C33.5 36 35 37.5 35 38.5 C35 37.5 36.5 36 38 36 C42 36 43 42 35 47 Z" fill="#ef5f86"/>
+    </svg>
+    <div>
+      <h1>預約 30 分鐘<br>免費諮詢</h1>
+    </div>
+  </div>
+  <p class="lead">留下基本資料，下一步直接選你方便的時間。</p>
+
+  <div class="result" id="result"></div>
+
+  <form id="f" novalidate>
+    <div class="field">
+      <label for="name">怎麼稱呼你<span class="req">*</span></label>
+      <input id="name" name="name" maxlength="40" autocomplete="name" placeholder="名字或暱稱都可以" required>
+    </div>
+    <div class="field">
+      <label for="email">Email<span class="req">*</span></label>
+      <input id="email" name="email" type="email" maxlength="100" autocomplete="email" placeholder="your@email.com" required>
+      <div class="hint">用來寄送預約確認</div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="age">年齡<span class="req">*</span></label>
+        <select id="age" name="age" required>
+          <option value="" selected disabled>請選擇</option>
+          <option>18-24</option><option>25-29</option><option>30-34</option>
+          <option>35-39</option><option>40-49</option><option>50 歲以上</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rel">感情狀態<span class="opt">選填</span></label>
+        <select id="rel" name="rel">
+          <option value="" selected>請選擇</option>
+          <option>曖昧中</option><option>穩定交往中</option><option>已婚</option>
+          <option>分手／離異中</option><option>單身</option><option>其他</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="ask">你想聊什麼<span class="opt">選填</span></label>
+      <textarea id="ask" name="ask" maxlength="1000" placeholder="例如：最近常為了小事吵架，不知道怎麼開口…&#10;不知道怎麼寫也沒關係，諮詢時再慢慢聊。"></textarea>
+    </div>
+
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" id="submit" type="submit">
+      下一步：選擇諮詢時間
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <p class="fine"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>資料只用於這次諮詢，不會分享給第三方</p>
+  </form>
+
+  <div class="steps" aria-hidden="true">
+    <span class="on"><i>1</i>留下資料</span><span class="sep"></span><span><i>2</i>選擇時間</span>
+  </div>
+</div>
+
+<div class="go" id="go" role="status">
+  <svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 16 12 21 12 21z" fill="url(#g1)"/></svg>
+  <p>收到了，正在帶你去選時間</p>
+  <a id="goLink" href="#">沒有自動跳轉？點這裡</a>
+</div>
+
+<script>
+// Google 行事曆預約頁
+var GCAL = 'https://calendar.app.google/y7pFfnC2HXbyvydP9';
+
+// Firebase（與諮詢表單共用同一個專案，寫入 bookings）
+var fbCfg={apiKey:"AIzaSyAwExq6zJwIMrhEBxAeQ4xt5QX_6Sg6gEk",authDomain:"career-b5a20.firebaseapp.com",projectId:"career-b5a20",storageBucket:"career-b5a20.firebasestorage.app",messagingSenderId:"329919548793",appId:"1:329919548793:web:ef59f82f9934f29192f3a8"};
+async function saveBooking(data){
+  var app = await import("https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js");
+  var fs  = await import("https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js");
+  var db = fs.getFirestore(app.initializeApp(fbCfg));
+  data.createdAt = fs.serverTimestamp();
+  return fs.addDoc(fs.collection(db,'bookings'), data);
+}
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+// 從測驗帶過來的結果
+var q = new URLSearchParams(location.search);
+var quiz = null;
+if(q.get('t')){
+  quiz = {
+    total: parseInt(q.get('t'),10)||0,
+    status: (q.get('s')||'').slice(0,20),
+    weak: (q.get('w')||'').slice(0,10),
+    mode: q.get('m')==='2' ? '兩人一起測' : '自己測',
+    dims: (q.get('d')||'').slice(0,60)
+  };
+  $('result').innerHTML = '<div class="n">'+quiz.total+'<small>關係指數</small></div>'+
+    '<p>你們目前是「'+esc(quiz.status)+'」，最需要注意的是<b>'+esc(quiz.weak)+'</b>。諮詢時我們從這裡開始聊。</p>';
+  $('result').classList.add('on');
+  $('backLink').addEventListener('click',function(e){ if(history.length>1){ e.preventDefault(); history.back(); } });
+}
+
+$('f').addEventListener('submit', async function(e){
+  e.preventDefault();
+  var name=$('name'), email=$('email'), age=$('age'), err=$('err');
+  [name,email,age].forEach(function(el){el.classList.remove('invalid')});
+  var bad=[];
+  if(!name.value.trim()) bad.push([name,'請填寫怎麼稱呼你']);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) bad.push([email,'請填寫正確的 Email']);
+  if(!age.value) bad.push([age,'請選擇年齡']);
+  if(bad.length){
+    bad.forEach(function(b){b[0].classList.add('invalid')});
+    err.textContent=bad[0][1]; err.classList.add('on'); bad[0][0].focus(); return;
+  }
+  err.classList.remove('on');
+  var btn=$('submit'); btn.disabled=true; btn.firstChild.textContent='送出中… ';
+
+  var data = {
+    formType: 'psych',
+    source: 'love-quiz',
+    name: name.value.trim(),
+    email: email.value.trim(),
+    age: age.value,
+    relationshipStatus: $('rel').value || '',
+    issueDesc: $('ask').value.trim(),
+    issueContext: quiz ? ('關係溫度測驗 '+quiz.total+' 分｜'+quiz.status+'｜最弱：'+quiz.weak+'｜'+quiz.mode) : '關係溫度測驗',
+    loveQuiz: quiz ? quiz.dims : '',
+    appointmentTime: '', format: '', notes: '', status: 'pending'
+  };
+
+  // 存資料最多等 6 秒，不管成功與否都帶去選時間，不讓客人卡住
+  try{
+    await Promise.race([ saveBooking(data), new Promise(function(_,rej){ setTimeout(function(){rej(new Error('timeout'))},6000) }) ]);
+  }catch(ex){ console.warn('預約資料儲存失敗：', ex && ex.message); }
+
+  $('goLink').href=GCAL; $('go').classList.add('on');
+  setTimeout(function(){ location.href=GCAL; }, 900);
+});
+</script>
+</body>
+</html>
