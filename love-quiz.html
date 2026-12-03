@@ -81,7 +81,7 @@ input.t{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #e4dc
 .steps i.done{background:linear-gradient(90deg,var(--cool),var(--warm))}
 .steps i.now{background:var(--warm);animation:blink 1.4s ease-in-out infinite}
 @keyframes blink{50%{opacity:.4}}
-.stage{position:relative;min-height:400px}
+.stage{position:relative;min-height:600px}
 .qcard{position:absolute;inset:0 0 auto 0}
 .qcard.in{animation:qin .45s cubic-bezier(.2,.8,.2,1) both}
 .qcard.out{animation:qout .3s ease both}
@@ -93,7 +93,7 @@ input.t{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #e4dc
 @keyframes qoutb{to{opacity:0;transform:translateX(40px)}}
 .dimchip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border-radius:99px;background:#fff;font-size:13px;font-weight:700;box-shadow:0 4px 14px -8px rgba(70,40,110,.4)}
 .dimchip svg{width:20px;height:20px}
-.qtext{font-family:var(--hand);font-size:25px;line-height:1.6;margin:18px 0 34px;min-height:120px}
+.qtext{font-family:var(--hand);font-size:23px;line-height:1.6;margin:14px 0 26px;min-height:74px}
 .scale{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
 .dotbtn{border:0;background:none;cursor:pointer;padding:6px;border-radius:50%;display:grid;place-items:center}
 .dotbtn span{display:block;border-radius:50%;border:2.5px solid var(--c);background:transparent;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s}
@@ -171,6 +171,43 @@ input.t{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #e4dc
 .fine{text-align:center;font-size:12.5px;color:var(--sub);margin-top:10px}
 .share{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--sub);font-size:13px;margin-top:22px;text-align:center}
 .share svg{width:18px;height:18px}
+
+
+/* ===== 每題插圖 ===== */
+.ill{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);border-radius:24px;margin-bottom:16px;overflow:hidden;box-shadow:0 14px 30px -22px rgba(70,40,110,.45)}
+.ill svg{display:block;width:100%;height:auto}
+.ill .bob{animation:bob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-3px) scaleY(1.02)}}
+.ill .float,.ill .float2,.ill .float3{animation:fl 3s ease-in-out infinite}
+.ill .float2{animation-delay:.6s}.ill .float3{animation-delay:1.2s}
+@keyframes fl{50%{translate:0 -6px}}
+.ill .twinkle{animation:tw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tw{50%{opacity:.3;scale:.7}}
+.ill .pop,.ill .pop2{animation:ip .6s cubic-bezier(.3,1.5,.5,1) both .15s;transform-box:fill-box;transform-origin:50% 100%}
+.ill .pop2{animation-delay:.45s}
+@keyframes ip{from{opacity:0;scale:.5}}
+.ill .drift{animation:dr 5s ease-in-out infinite}
+@keyframes dr{50%{translate:6px 0}}
+.ill .fade{animation:fd 2.6s ease-in-out infinite}
+@keyframes fd{50%{opacity:.35}}
+.ill .beat{animation:bt 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bt{0%,100%{scale:1}20%{scale:1.2}40%{scale:1}}
+.ill .rain{animation:rn 1.2s linear infinite}
+@keyframes rn{from{translate:0 -4px;opacity:1}to{translate:-3px 8px;opacity:0}}
+.ill .wave{animation:fd 1.4s ease-in-out infinite}
+.ill .tilt{animation:tl 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tl{50%{rotate:6deg}}
+.ill .seesaw{animation:ss 4s ease-in-out infinite;transform-box:view-box;transform-origin:160px 148px}
+@keyframes ss{0%,100%{rotate:-4deg}50%{rotate:4deg}}
+.ill .zz{animation:fl 2.6s ease-in-out infinite}
+.ill .flag{animation:tl 1.6s ease-in-out infinite;transform-origin:left center}
+.ill .sun{animation:sn 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes sn{0%{opacity:.2;scale:.7}40%,100%{opacity:1;scale:1}}
+.ill .apartL{animation:al 3s ease-in-out infinite}.ill .apartR{animation:ar 3s ease-in-out infinite}
+@keyframes al{0%{translate:20px 0}40%,100%{translate:-14px 0}}
+@keyframes ar{0%{translate:-20px 0}40%,100%{translate:14px 0}}
+.ill .fall{animation:fa 3.4s ease-in infinite}
+@keyframes fa{from{translate:0 -10px;opacity:0}20%{opacity:1}to{translate:8px 60px;opacity:0}}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -333,7 +370,98 @@ var MIKE = {
   com:'愛是選擇與責任的展現。只想被愛、卻不願承擔，關係就會一直停在「喜歡」。'
 };
 // 預約諮詢頁（心理＆人際表單）
-var BOOK_URL = 'index.html#psych';
+var BOOK_URL = 'love-booking.html';
+// ===== 每題插圖（內嵌 SVG） =====
+var IW='#f4859f', IC='#8d9cf0', INK='#3a2a4f';
+function P(x,y,c,o){ // 圓潤小人：x,y 為腳底中心
+  o=o||{}; var s=o.s||1, lk=(o.look||0)*4, m=o.m||'smile', d=o.d||0;
+  var eyes = m==='happy'
+    ? '<path d="M'+(-12+lk)+' -44 q3 -4 6 0 M'+(6+lk)+' -44 q3 -4 6 0" stroke="'+INK+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+    : '<circle cx="'+(-9+lk)+'" cy="-44" r="3.2" fill="'+INK+'"/><circle cx="'+(9+lk)+'" cy="-44" r="3.2" fill="'+INK+'"/>';
+  var mouth = {smile:'<path d="M'+(-6+lk)+' -34 q6 5 12 0" stroke="'+INK+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+    happy:'<path d="M'+(-6+lk)+' -34 q6 6 12 0" stroke="'+INK+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+    flat:'<path d="M'+(-5+lk)+' -33 h10" stroke="'+INK+'" stroke-width="2.2" stroke-linecap="round"/>',
+    sad:'<path d="M'+(-6+lk)+' -31 q6 -5 12 0" stroke="'+INK+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+    open:'<ellipse cx="'+lk+'" cy="-33" rx="4" ry="3.4" fill="'+INK+'"/>'}[m];
+  return '<g transform="translate('+x+' '+y+') scale('+s+')"><ellipse cx="0" cy="2" rx="26" ry="5" fill="'+INK+'" opacity=".08"/>'+
+    '<g class="bob" style="animation-delay:'+d+'s"><path d="M-28 0 C-31 -42 -22 -72 0 -72 C22 -72 31 -42 28 0 Z" fill="'+c+'"/>'+
+    '<ellipse cx="-10" cy="-58" rx="7" ry="4" fill="#fff" opacity=".35" transform="rotate(-25 -10 -58)"/>'+
+    eyes+'<ellipse cx="'+(-16+lk)+'" cy="-36" rx="4.5" ry="2.6" fill="#fff" opacity=".45"/><ellipse cx="'+(16+lk)+'" cy="-36" rx="4.5" ry="2.6" fill="#fff" opacity=".45"/>'+
+    mouth+(o.extra||'')+'</g></g>';
+}
+function H(x,y,s,f,cls){return '<g class="'+(cls||'float')+'" transform="translate('+x+' '+y+') scale('+(s||1)+')"><path d="M0 8 C-14 -2 -12 -14 -5 -14 C-2 -14 0 -11 0 -9 C0 -11 2 -14 5 -14 C12 -14 14 -2 0 8 Z" fill="'+(f||IW)+'"/></g>'}
+function SP(x,y,s,f){return '<path class="twinkle" transform="translate('+x+' '+y+') scale('+(s||1)+')" d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" fill="'+(f||'#ffc9a8')+'"/>'}
+function B(x,y,w,h,tail,inner,f){ // 對話框，tail: 'l' | 'r'
+  var t = tail==='l' ? 'M'+(x+14)+' '+(y+h)+' l-8 12 l18 -12' : 'M'+(x+w-14)+' '+(y+h)+' l8 12 l-18 -12';
+  return '<g class="pop"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(h/2.4)+'" fill="'+(f||'#fff')+'"/><path d="'+t+'" fill="'+(f||'#fff')+'"/>'+(inner||'')+'</g>';
+}
+function T(x,y,txt,sz,f){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="LXGW WenKai TC, Noto Sans TC, sans-serif" font-size="'+(sz||14)+'" font-weight="700" fill="'+(f||INK)+'">'+txt+'</text>'}
+function CL(x,y,s,f,cls){return '<g class="'+(cls||'drift')+'" transform="translate('+x+' '+y+') scale('+(s||1)+')"><path d="M-22 6 a12 12 0 0 1 4 -20 a15 15 0 0 1 27 -2 a11 11 0 0 1 13 22 Z" fill="'+(f||'#c9c3d9')+'"/></g>'}
+function BG(c){return '<circle cx="160" cy="108" r="86" fill="'+c+'" opacity=".13"/><circle cx="160" cy="108" r="62" fill="'+c+'" opacity=".08"/>'}
+function GR(){return '<path d="M30 168 Q160 158 290 168" stroke="'+INK+'" stroke-opacity=".08" stroke-width="2" fill="none"/>'}
+
+var ILL = [
+  // 1 心動
+  function(){return BG('#ef5f86')+GR()+P(112,168,IW,{look:1,m:'happy'})+P(208,168,IC,{look:-1,m:'happy',d:.4})+H(160,72,1.6)+H(138,96,.7,'#ffb3c4','float2')+H(184,100,.6,'#ffb3c4','float3')+SP(122,62,1)+SP(206,60,.8)},
+  // 2 主動分享
+  function(){return BG('#ff8f6b')+GR()+P(108,168,IW,{look:1,m:'open'})+P(218,168,IC,{look:-1,m:'smile',d:.5})+
+    B(118,34,100,48,'l','<circle cx="142" cy="58" r="9" fill="#ffd27a"/><path d="M162 66 l10 -18 l10 18 Z" fill="#8fd1b8"/><path d="M196 50 v14 m0 -14 l10 -3 v14" stroke="'+IC+'" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="194" cy="64" r="3.5" fill="'+IC+'"/><circle cx="204" cy="61" r="3.5" fill="'+IC+'"/>')+SP(236,40,.8)},
+  // 3 真的在聽
+  function(){return BG('#a77de0')+GR()+P(106,168,IC,{look:1,m:'open'})+P(212,168,IW,{look:-1,m:'smile',d:.3})+
+    B(70,38,92,40,'r','<path d="M84 52 h64 M84 64 h40" stroke="#cfc6e6" stroke-width="4" stroke-linecap="round"/>')+
+    '<path class="wave" d="M168 104 q6 8 0 16 M176 98 q10 14 0 28" stroke="'+IW+'" stroke-width="3" fill="none" stroke-linecap="round"/>'+H(212,72,.9)},
+  // 4 不舒服能直接說
+  function(){return BG('#5aa6d8')+GR()+P(118,168,IW,{look:1,m:'open'})+P(216,168,IC,{look:-1,m:'flat',d:.4,s:.92})+
+    B(132,40,56,46,'l',T(160,72,'!',28,'#e2566a'))+CL(96,58,.8,'#d7d1e6','fade')},
+  // 5 未來有我
+  function(){return BG('#3fae8c')+'<path d="M90 190 C120 150 150 150 170 120 S200 80 236 66" stroke="#e8dff3" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M90 190 C120 150 150 150 170 120 S200 80 236 66" stroke="#fff" stroke-width="3" stroke-dasharray="6 10" fill="none"/>'+
+    '<g class="pop"><path d="M222 62 l18 -16 l18 16 v20 h-36 Z" fill="#fff"/><path d="M218 64 l22 -20 l22 20" stroke="'+IC+'" stroke-width="4" fill="none" stroke-linejoin="round"/>'+H(240,70,.55,IW,'beat')+'</g>'+
+    P(100,176,IW,{look:1,s:.6})+P(128,170,IC,{look:1,s:.6,d:.3})+SP(270,40,.9)+SP(196,36,.6)},
+  // 6 做真實的自己
+  function(){return BG('#ef5f86')+GR()+P(140,168,IW,{m:'happy'})+
+    '<g class="tilt" transform="translate(222 158) rotate(-18)"><path d="M-26 -10 q26 -16 52 0 q-4 22 -26 24 q-22 -2 -26 -24 Z" fill="#fff" stroke="#d9d0e8" stroke-width="2"/><ellipse cx="-11" cy="-3" rx="6" ry="4" fill="#d9d0e8"/><ellipse cx="11" cy="-3" rx="6" ry="4" fill="#d9d0e8"/></g>'+
+    SP(98,70,1)+SP(186,58,.9)+SP(176,96,.6)+SP(104,112,.6)},
+  // 7 只剩例行回報（反向）
+  function(){return BG('#ff8f6b')+
+    '<g transform="translate(82 36)"><rect width="66" height="118" rx="14" fill="'+INK+'" opacity=".9"/><rect x="6" y="12" width="54" height="94" rx="8" fill="#fff"/></g>'+
+    '<g transform="translate(172 36)"><rect width="66" height="118" rx="14" fill="'+INK+'" opacity=".9"/><rect x="6" y="12" width="54" height="94" rx="8" fill="#fff"/></g>'+
+    B(94,58,46,24,'l',T(117,75,'到家了',11),'#ffe1d6')+B(184,96,32,24,'r',T(200,113,'嗯',12),'#e4e8ff')+
+    '<g class="fade"><circle cx="150" cy="168" r="3" fill="#c9c3d9"/><circle cx="160" cy="168" r="3" fill="#c9c3d9"/><circle cx="170" cy="168" r="3" fill="#c9c3d9"/></g>'},
+  // 8 察覺心情不好
+  function(){return BG('#a77de0')+GR()+P(118,168,IW,{look:1,m:'sad'})+P(214,168,IC,{look:-1,m:'smile',d:.4})+
+    CL(110,44,1.1,'#bdb6d1','drift')+'<g class="rain"><path d="M98 66 l-4 10 M112 70 l-4 10 M126 66 l-4 10" stroke="#9ab0ee" stroke-width="3" stroke-linecap="round"/></g>'+
+    '<g class="pop"><path d="M72 86 a46 30 0 0 1 92 0 Z" fill="'+IC+'"/><path d="M118 86 v26" stroke="'+INK+'" stroke-width="3"/><path d="M164 86 L196 122" stroke="'+INK+'" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/></g>'},
+  // 9 嘴上說沒關係（反向）
+  function(){return BG('#5aa6d8')+GR()+
+    '<g transform="translate(200 112) rotate(14)">'+'<path d="M0 22 C-26 4 -22 -20 -9 -20 C-4 -20 0 -15 0 -11 C0 -15 4 -20 9 -20 C22 -20 26 4 0 22 Z" fill="#e2566a"/><path d="M0 -11 l-5 9 l7 6 l-4 10" stroke="#fff" stroke-width="2.6" fill="none" stroke-linejoin="round"/></g>'+
+    P(150,168,IW,{m:'smile'})+B(52,46,74,34,'r',T(89,69,'沒關係',15))},
+  // 10 願意讓步
+  function(){return BG('#3fae8c')+'<path d="M146 176 l14 -26 l14 26 Z" fill="#d9d0e8"/>'+
+    '<g class="seesaw"><rect x="56" y="144" width="208" height="8" rx="4" fill="'+INK+'" opacity=".75"/>'+P(88,144,IW,{look:1,m:'happy',s:.75})+P(232,144,IC,{look:-1,m:'happy',s:.75,d:.3})+'</g>'+H(160,108,1.1,IW,'beat')},
+  // 11 沒有新鮮感（反向）
+  function(){return BG('#ef5f86')+
+    '<rect x="62" y="116" width="196" height="50" rx="18" fill="#e7def3"/><rect x="50" y="104" width="24" height="62" rx="12" fill="#ddd2ee"/><rect x="246" y="104" width="24" height="62" rx="12" fill="#ddd2ee"/>'+
+    P(110,150,IW,{look:-1,m:'flat',s:.82})+P(212,150,IC,{look:1,m:'flat',s:.82,d:.6})+
+    '<rect x="104" y="118" width="15" height="22" rx="3" fill="'+INK+'"/><rect x="106" y="121" width="11" height="15" rx="1.5" fill="#bfe3ff"/><rect x="203" y="118" width="15" height="22" rx="3" fill="'+INK+'"/><rect x="205" y="121" width="11" height="15" rx="1.5" fill="#bfe3ff"/>'+
+    '<g class="zz">'+T(160,74,'z',18,'#b9aecd')+T(174,58,'z',14,'#cfc6e6')+'</g>'},
+  // 12 一起完成難忘的事
+  function(){return BG('#ff8f6b')+'<path d="M40 180 L130 70 L170 112 L196 84 L282 180 Z" fill="#e7def3"/><path d="M130 70 L152 96 L138 92 L130 104 L122 92 L108 96 Z" fill="#fff"/>'+
+    '<path d="M130 70 V36" stroke="'+INK+'" stroke-width="3"/><path class="flag" d="M130 36 h26 l-6 8 l6 8 h-26 Z" fill="'+IW+'"/>'+
+    P(112,108,IW,{look:1,m:'happy',s:.42})+P(146,108,IC,{look:-1,m:'happy',s:.42,d:.3})+SP(220,48,1)+SP(250,74,.7)+SP(82,58,.7)},
+  // 13 不懂我在意的點（反向）
+  function(){return BG('#a77de0')+GR()+P(108,168,IW,{look:1,m:'flat'})+P(212,168,IC,{look:-1,m:'flat',d:.4})+
+    '<g class="pop"><circle cx="92" cy="58" r="24" fill="#fff"/><circle cx="108" cy="88" r="6" fill="#fff"/><circle cx="92" cy="58" r="10" fill="'+IW+'"/></g>'+
+    '<g class="pop2"><circle cx="228" cy="58" r="24" fill="#fff"/><circle cx="212" cy="88" r="6" fill="#fff"/><rect x="218" y="48" width="20" height="20" rx="3" fill="'+IC+'"/></g>'+T(160,74,'?',26,'#b9aecd')},
+  // 14 吵完能和解
+  function(){return BG('#5aa6d8')+GR()+
+    '<g class="sun"><circle cx="160" cy="64" r="18" fill="#ffd27a"/><path d="M160 34 v-8 M160 102 v-8 M130 64 h-8 M198 64 h-8 M139 43 l-6 -6 M187 91 l-6 -6 M181 43 l6 -6 M133 91 l6 -6" stroke="#ffd27a" stroke-width="4" stroke-linecap="round"/></g>'+
+    CL(118,56,.9,'#cfc8e0','apartL')+CL(204,58,.9,'#cfc8e0','apartR')+P(120,168,IW,{look:1,m:'smile'})+P(200,168,IC,{look:-1,m:'smile',d:.3})},
+  // 15 分開也無所謂（反向）
+  function(){return BG('#3fae8c')+GR()+P(78,168,IW,{look:-1,m:'flat'})+P(242,168,IC,{look:1,m:'flat',d:.5})+
+    '<path d="M110 120 h36 M174 120 h36" stroke="#c9c3d9" stroke-width="3" stroke-dasharray="4 7" stroke-linecap="round"/>'+
+    '<g class="fall"><path d="M160 60 q12 6 6 18 q-12 -4 -6 -18 Z" fill="#b9d8c9"/></g>'}
+];
+
 var CALC = ['整理你們的吸引力…','比對互動與同理…','檢查情緒的溫度…','確認承諾的重量…'];
 
 // ===== 狀態 =====
@@ -383,6 +511,7 @@ function renderQ(dir){
   renderSteps();
   var sel=ans[who][idx];
   var h='<div class="qcard '+(dir||'in')+'">'+
+    '<div class="ill"><svg viewBox="0 0 320 200" role="img" aria-label="'+d.name+'示意圖">'+ILL[idx]()+'</svg></div>'+
     '<span class="dimchip">'+icon(d.k,d.c)+d.name+'</span>'+
     '<div class="qtext">'+q.t+'</div>'+
     '<div class="scale" role="group" aria-label="符合程度">';
@@ -512,12 +641,14 @@ function renderResult(){
   h+='<div class="panel reveal"><div class="ptitle">關係走到哪一階了？</div>'+pyramid(stage(ref))+'</div>';
 
   // 主任：引導預約 30 分鐘免費諮詢
+  var bookUrl = BOOK_URL+'?t='+total+'&s='+encodeURIComponent(st.name)+'&w='+encodeURIComponent(weak.name)+'&m='+mode+
+    '&d='+encodeURIComponent(DIMS.map(function(x){return x.name+ref[x.k]}).join(' '));
   var bridge = total>=80
     ? '你們現在相處得不錯，相對要留意的是「'+weak.name+'」。花 30 分鐘聊聊你們的相處模式，把現在的溫度守住。'
     : '分數看得出你們卡在「'+weak.name+'」，但看不出是怎麼卡住的。花 30 分鐘把你們的相處攤開來聊，找出真正的卡點，知道下一步該從哪裡動手。';
   h+='<div class="panel reveal invite"><div class="mike"><svg class="q"><use href="#i-quote"/></svg><div>'+MIKE[weak.k]+'</div></div>'+
      '<p class="bridge">'+bridge+'</p>'+
-     '<a class="btn" href="'+BOOK_URL+'">免費找出我們的卡點</a>'+
+     '<a class="btn" href="'+bookUrl+'">免費找出我們的卡點</a>'+
      '<p class="fine">首次諮詢免費，30 分鐘，填完表單就能選時間</p></div>';
 
   h+='<div class="reveal"><button class="btn line" id="again">再測一次</button>'+
