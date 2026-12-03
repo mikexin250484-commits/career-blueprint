@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>關係溫度測驗｜你們現在的相處狀態</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#33244a;        /* 深梅紫：文字 */
+  --sub:#7a6c8f;        /* 灰紫：次要文字 */
+  --mist:#f4f0fa;       /* 薰衣草霧：底 */
+  --cool:#7d8ff0;       /* 冷：長春花藍 */
+  --warm:#ef5f86;       /* 暖：玫瑰 */
+  --peach:#ff9f7c;      /* 暖：蜜桃 */
+  --good:#3fae8c; --mid:#e8a93a; --warn:#e2566a;
+  --a:#ef5f86; --b:#7d8ff0;
+  --glass:rgba(255,255,255,.72);
+  --hand:"LXGW WenKai TC","Noto Sans TC",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:var(--mist);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--cool);outline-offset:3px}
+
+/* ===== 會隨作答變溫的背景 ===== */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;transition:opacity 1.2s ease}
+.bg.cool{background:
+  radial-gradient(60% 50% at 15% 10%,#d9defc 0,transparent 70%),
+  radial-gradient(55% 45% at 90% 85%,#e4dbf7 0,transparent 70%),var(--mist)}
+.bg.warm{opacity:0;background:
+  radial-gradient(60% 50% at 15% 10%,#ffd9cc 0,transparent 70%),
+  radial-gradient(55% 45% at 90% 85%,#fbd0de 0,transparent 70%),#fbf1f4}
+
+.wrap{max-width:480px;margin:0 auto;padding:28px 20px 56px;position:relative}
+.screen{display:none}
+.screen.on{display:block}
+
+/* ===== 開場：兩顆會靠近的光球 ===== */
+.hero{position:relative;height:230px;margin:6px 0 4px}
+.orb{position:absolute;top:50%;width:150px;height:150px;border-radius:50%;filter:blur(2px);mix-blend-mode:multiply;opacity:.9}
+.orb.o1{left:50%;background:radial-gradient(circle at 35% 35%,#ffc2a8,var(--warm) 70%);animation:o1 7s ease-in-out infinite}
+.orb.o2{left:50%;background:radial-gradient(circle at 35% 35%,#c9d1ff,var(--cool) 70%);animation:o2 7s ease-in-out infinite}
+@keyframes o1{0%,100%{transform:translate(-105%,-50%)}50%{transform:translate(-62%,-56%)}}
+@keyframes o2{0%,100%{transform:translate(5%,-50%)}50%{transform:translate(-38%,-44%)}}
+.hero .spark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;animation:spark 7s ease-in-out infinite}
+@keyframes spark{0%,30%,70%,100%{opacity:0;transform:translate(-50%,-50%) scale(.6)}50%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+
+h1{font-family:var(--hand);font-weight:700;font-size:38px;line-height:1.25;letter-spacing:.02em}
+.lead{color:var(--sub);line-height:1.85;font-size:15px;margin-top:12px}
+
+.panel{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:26px;padding:22px;margin-top:22px;box-shadow:0 18px 40px -22px rgba(70,40,110,.35)}
+.ptitle{font-family:var(--hand);font-weight:700;font-size:20px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{border:1.5px solid #e4dcef;border-radius:18px;padding:16px 10px 14px;text-align:center;cursor:pointer;background:#fff;transition:border-color .2s,transform .2s,background .2s}
+.mode svg{width:40px;height:40px;display:block;margin:0 auto 6px}
+.mode b{display:block;font-size:16px;font-family:var(--hand)}
+.mode span{font-size:12px;color:var(--sub)}
+.mode[aria-pressed="true"]{border-color:var(--warm);background:#fff4f7;transform:translateY(-2px)}
+label.f{display:block;font-size:13px;color:var(--sub);margin:16px 0 6px}
+input.t{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #e4dcef;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:18px;padding:16px;font-size:17px;font-weight:700;cursor:pointer;margin-top:20px;color:#fff;
+  background:linear-gradient(100deg,var(--cool),var(--warm) 60%,var(--peach));background-size:200% 100%;background-position:0 0;transition:background-position .6s,transform .15s;box-shadow:0 12px 26px -12px rgba(239,95,134,.7)}
+.btn:hover{background-position:100% 0}
+.btn:active{transform:scale(.98)}
+.btn{text-decoration:none}
+.btn.line{margin-top:12px;background:#fff;color:var(--ink);border:1.5px solid #e4dcef;box-shadow:none}
+.facts{display:flex;justify-content:center;gap:18px;margin-top:16px;color:var(--sub);font-size:12.5px}
+.facts span{display:flex;align-items:center;gap:5px}
+.facts svg{width:15px;height:15px}
+
+/* ===== 題目 ===== */
+.qtop{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--sub)}
+.who{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}
+.who i{width:10px;height:10px;border-radius:50%;background:var(--a)}
+.steps{display:flex;gap:4px;margin:14px 0 26px}
+.steps i{flex:1;height:5px;border-radius:9px;background:#e4dcef;transition:background .4s}
+.steps i.done{background:linear-gradient(90deg,var(--cool),var(--warm))}
+.steps i.now{background:var(--warm);animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.4}}
+.stage{position:relative;min-height:400px}
+.qcard{position:absolute;inset:0 0 auto 0}
+.qcard.in{animation:qin .45s cubic-bezier(.2,.8,.2,1) both}
+.qcard.out{animation:qout .3s ease both}
+.qcard.in.back{animation-name:qinb}
+.qcard.out.back{animation-name:qoutb}
+@keyframes qin{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes qout{to{opacity:0;transform:translateX(-40px)}}
+@keyframes qinb{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes qoutb{to{opacity:0;transform:translateX(40px)}}
+.dimchip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border-radius:99px;background:#fff;font-size:13px;font-weight:700;box-shadow:0 4px 14px -8px rgba(70,40,110,.4)}
+.dimchip svg{width:20px;height:20px}
+.qtext{font-family:var(--hand);font-size:25px;line-height:1.6;margin:18px 0 34px;min-height:120px}
+.scale{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+.dotbtn{border:0;background:none;cursor:pointer;padding:6px;border-radius:50%;display:grid;place-items:center}
+.dotbtn span{display:block;border-radius:50%;border:2.5px solid var(--c);background:transparent;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s}
+.dotbtn:hover span{transform:scale(1.1)}
+.dotbtn[aria-pressed="true"] span{background:var(--c);transform:scale(1.15);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-top:10px;padding:0 6px}
+.picked{text-align:center;margin-top:22px;font-family:var(--hand);font-size:18px;height:28px;color:var(--warm);transition:opacity .2s}
+.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:none;opacity:1}}
+.back{display:inline-flex;align-items:center;gap:4px;background:none;border:0;color:var(--sub);font-size:14px;margin-top:8px;cursor:pointer;padding:6px 0}
+.back svg{width:16px;height:16px}
+
+/* ===== 換人 ===== */
+.swap{text-align:center;padding:34px 10px 10px}
+.swap svg.ph{width:120px;height:120px;animation:sway 2.4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.swap h2{font-family:var(--hand);font-size:26px;margin-top:14px}
+
+/* ===== 計算中 ===== */
+.calc{text-align:center;padding-top:110px}
+.beat{width:90px;height:90px;margin:0 auto;animation:beat 1s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+.calc p{font-family:var(--hand);font-size:20px;margin-top:22px}
+.calc small{display:block;color:var(--sub);margin-top:6px;font-size:13px;min-height:20px}
+
+/* ===== 結果 ===== */
+.rtitle{text-align:center;font-family:var(--hand);font-size:18px;color:var(--sub)}
+.gauge{position:relative;width:250px;height:250px;margin:6px auto 0}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge .num{font-family:var(--hand);font-weight:700;font-size:78px;line-height:1}
+.gauge .unit{font-size:13px;color:var(--sub);margin-top:4px}
+.gauge .glow{position:absolute;inset:30px;border-radius:50%;filter:blur(30px);opacity:.35;z-index:-1}
+.status{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 0;font-family:var(--hand);font-size:22px;font-weight:700}
+.status i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 5px color-mix(in srgb,currentColor 18%,transparent)}
+.tagline{text-align:center;color:var(--sub);line-height:1.85;font-size:15px;margin:10px auto 0;max-width:34em}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.show{opacity:1;transform:none}
+
+.drow{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed #e4dcef}
+.drow:last-child{border-bottom:0}
+.dic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#fff;box-shadow:0 4px 12px -6px rgba(70,40,110,.35)}
+.dic svg{width:22px;height:22px}
+.dname{font-weight:700;font-size:15px;display:flex;align-items:baseline;gap:6px}
+.dname small{font-weight:400;color:var(--sub);font-size:12px}
+.track{height:9px;border-radius:9px;background:#efe9f6;margin-top:7px;overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:9px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.track+.track{margin-top:4px}
+.dval{text-align:right;min-width:58px}
+.dval b{font-family:var(--hand);font-size:24px}
+.lv{display:block;font-size:11.5px;font-weight:700;margin-top:2px}
+.lv.g{color:var(--good)} .lv.m{color:#c08516} .lv.w{color:var(--warn)}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--sub);margin:-4px 0 6px}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:50%}
+.gapt{font-size:11.5px;font-weight:700;display:block;margin-top:2px}
+
+.note{display:flex;gap:12px;align-items:flex-start;border-radius:18px;padding:14px 16px;margin-top:12px;line-height:1.8;font-size:14.5px}
+.note svg{width:22px;height:22px;flex:none;margin-top:2px}
+.note.up{background:#e8f6f0}
+.note.down{background:#fdecef}
+.note b{font-weight:700}
+
+.pyr{display:block;width:220px;margin:4px auto 0}
+.pyr .lay{fill:#ece5f4;transition:fill .6s}
+.pyr .lay.on{fill:url(#pg);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.75}}
+.pyr text{font-family:var(--hand);font-size:15px;font-weight:700;fill:#9a8cae;text-anchor:middle}
+.pyr text.on{fill:#fff}
+.pnote{text-align:center;font-size:14px;color:var(--sub);margin-top:10px;line-height:1.8}
+
+.mike{font-family:var(--hand);font-size:19px;line-height:1.85;position:relative;padding:8px 4px 0 4px}
+.mike .q{width:30px;height:30px;color:var(--warm);opacity:.5}
+.bridge{font-size:15px;line-height:1.9;margin-top:14px;padding-top:14px;border-top:1px dashed #e4dcef}
+.fine{text-align:center;font-size:12.5px;color:var(--sub);margin-top:10px}
+.share{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--sub);font-size:13px;margin-top:22px;text-align:center}
+.share svg{width:18px;height:18px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+@media (max-width:380px){h1{font-size:32px}.qtext{font-size:22px}.gauge{width:220px;height:220px}.gauge .num{font-size:66px}}
+</style>
+</head>
+<body>
+<div class="bg cool"></div>
+<div class="bg warm" id="bgWarm"></div>
+
+<!-- 共用圖示 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d8ff0"/><stop offset=".6" stop-color="#ef5f86"/><stop offset="1" stop-color="#ff9f7c"/></linearGradient>
+    <symbol id="i-attr" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19.5 3.5v3M18 5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-inter" viewBox="0 0 24 24"><path d="M4 5h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3.5 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18 9h2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-1v2.5L16 17h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-emp" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="15" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-eq" viewBox="0 0 24 24"><path d="M2 9c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5-1M2 15c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-com" viewBox="0 0 24 24"><circle cx="9" cy="14" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="15" cy="14" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 4l2-2 2 2-2 2z" fill="currentColor"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 16 12 21 12 21z"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v5M12 18v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 18v-5c0-4 2-7 6-8l1 2c-2 .8-3 2.4-3 4h3v7zm9 0v-5c0-4 2-7 6-8l1 2c-2 .8-3 2.4-3 4h3v7z" fill="currentColor"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 7l1.5-3h5L16 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <!-- 開始 -->
+  <section class="screen on" id="s-start">
+    <div class="hero" aria-hidden="true">
+      <div class="orb o1"></div><div class="orb o2"></div>
+      <svg class="spark" width="44" height="44" viewBox="0 0 24 24" style="color:#fff"><use href="#i-heart" fill="#fff"/></svg>
+    </div>
+    <h1>你們現在的<br>關係溫度是幾度？</h1>
+    <p class="lead">15 題，用最近一個月的真實感受作答。<br>測出你們的相處狀態，和五個關係面向的指數。</p>
+
+    <div class="panel">
+      <div class="ptitle">想怎麼測？</div>
+      <div class="modes">
+        <button class="mode" data-mode="1" aria-pressed="true">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14" fill="url(#g1)" opacity=".9"/></svg>
+          <b>自己測</b><span>看我眼中的這段關係</span>
+        </button>
+        <button class="mode" data-mode="2" aria-pressed="false">
+          <svg viewBox="0 0 48 48"><circle cx="18" cy="24" r="12" fill="#ef5f86" opacity=".8"/><circle cx="30" cy="24" r="12" fill="#7d8ff0" opacity=".8" style="mix-blend-mode:multiply"/></svg>
+          <b>兩人一起測</b><span>各自作答，比對落差</span>
+        </button>
+      </div>
+      <label class="f" for="nA">你的暱稱（選填）</label>
+      <input class="t" id="nA" maxlength="8" placeholder="例如：小明" autocomplete="off">
+      <div id="nBbox" hidden>
+        <label class="f" for="nB">另一半的暱稱（選填）</label>
+        <input class="t" id="nB" maxlength="8" placeholder="例如：小美" autocomplete="off">
+      </div>
+      <button class="btn" id="go">開始測驗</button>
+      <div class="facts">
+        <span><svg><use href="#i-list"/></svg>15 題</span>
+        <span><svg><use href="#i-clock"/></svg>約 2 分鐘</span>
+        <span><svg><use href="#i-lock"/></svg>資料不會上傳</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 題目 -->
+  <section class="screen" id="s-q">
+    <div class="qtop"><span class="who" id="who"><i id="whoDot"></i><span id="whoName"></span></span><span id="cnt"></span></div>
+    <div class="steps" id="steps"></div>
+    <div class="stage" id="stage"></div>
+    <button class="back" id="prev"><svg><use href="#i-back"/></svg>上一題</button>
+  </section>
+
+  <!-- 換人 -->
+  <section class="screen" id="s-hand">
+    <div class="panel swap">
+      <svg class="ph" viewBox="0 0 120 120" aria-hidden="true">
+        <rect x="38" y="14" width="44" height="86" rx="10" fill="#fff" stroke="url(#g1)" stroke-width="4"/>
+        <circle cx="60" cy="56" r="13" fill="url(#g1)"/>
+        <path d="M18 80c-6-14 0-30 12-36M102 40c6 14 0 30-12 36" fill="none" stroke="#c9bfd8" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 6"/>
+      </svg>
+      <h2><span id="handA"></span> 答完了</h2>
+      <p class="lead">現在把手機交給 <b id="handB"></b>。<br>作答時，請不要偷看對方的答案。</p>
+      <button class="btn" id="goB">換我作答</button>
+    </div>
+  </section>
+
+  <!-- 計算中 -->
+  <section class="screen" id="s-calc">
+    <div class="calc">
+      <svg class="beat" viewBox="0 0 24 24"><use href="#i-heart" fill="url(#g1)"/></svg>
+      <p>正在量測你們的關係溫度</p>
+      <small id="calcTxt"></small>
+    </div>
+  </section>
+
+  <!-- 結果 -->
+  <section class="screen" id="s-res"><div id="res"></div></section>
+</div>
+
+<script>
+// ===== 題庫：五個面向 × 3 題（r = 反向題） =====
+var DIMS = [
+  {k:'attr', name:'吸引力', en:'好感', c:'#ef5f86'},
+  {k:'inter',name:'互動力', en:'共創', c:'#ff8f6b'},
+  {k:'emp',  name:'同理力', en:'傾聽', c:'#a77de0'},
+  {k:'eq',   name:'情緒力', en:'溝通', c:'#5aa6d8'},
+  {k:'com',  name:'承諾力', en:'責任', c:'#3fae8c'}
+];
+var QS = [
+  {d:'attr', t:'和對方在一起時，我還是會有期待見面、心動的感覺。'},
+  {d:'inter',t:'我會主動跟對方分享生活中的大小事。'},
+  {d:'emp',  t:'當我說話時，我感覺對方是真的在聽，而不是在等著回話。'},
+  {d:'eq',   t:'有不舒服的地方，我能直接說出來，而不是先忍著。'},
+  {d:'com',  t:'在對方的未來規劃裡，我感覺得到自己有被放進去。'},
+  {d:'attr', t:'在對方面前，我可以做真實的自己，不需要刻意包裝。'},
+  {d:'inter',t:'我們的對話，大多只剩「吃了嗎」「到家了嗎」這種例行回報。', r:1},
+  {d:'emp',  t:'就算我沒說出口，對方也能察覺我今天心情不好。'},
+  {d:'eq',   t:'我常常嘴上說「沒關係」，心裡其實很在意。', r:1},
+  {d:'com',  t:'意見不同時，我們都願意為這段關係讓一步。'},
+  {d:'attr', t:'最近我覺得我們之間越來越沒有新鮮感。', r:1},
+  {d:'inter',t:'最近一個月，我們有一起做過讓彼此印象深刻的事。'},
+  {d:'emp',  t:'吵架時，我常覺得「他根本不懂我在意的點」。', r:1},
+  {d:'eq',   t:'吵完架後，我們通常能在一兩天內把話說開、好好和解。'},
+  {d:'com',  t:'我有時會想：如果分開了，其實也不會怎麼樣。', r:1}
+];
+var OPTS = ['完全不符合','不太符合','普通，說不上來','還蠻符合的','完全符合'];
+var OPTC = ['#7d8ff0','#a08be6','#c487c4','#e8708f','#ef5f86'];
+var OPTS_SIZE = [30,36,42,48,56];
+
+// ===== 文案 =====
+var STATUS = [
+  {min:80, name:'積極互動中', temp:'暖', color:'#3fae8c',
+   line:'你們是彼此願意靠近、也願意承擔的狀態。關係有在流動，不只是在維持。'},
+  {min:60, name:'保持距離中', temp:'溫', color:'#d39320',
+   line:'感情還在，但有些話開始放著不說，有些事開始各過各的。現在調整，成本最低。'},
+  {min:40, name:'模糊混亂中', temp:'涼', color:'#5b7fd8',
+   line:'你們對這段關係的感受開始不一致，常常不知道問題出在哪，只知道「怪怪的」。'},
+  {min:0,  name:'關係疲乏中', temp:'冷', color:'#e2566a',
+   line:'相處已經變成消耗。不是誰對誰錯，而是這段關係很久沒有被好好照顧了。'}
+];
+var DIMTXT = {
+  attr:{g:'你們之間還有吸引力，也能在對方面前做自己。',m:'喜歡還在，但新鮮感在下降，開始有點「習慣」對方了。',w:'吸引力正在流失。相處久了，容易只剩下責任感在撐。'},
+  inter:{g:'你們有在一起創造東西，不只是在一起而已。',m:'互動偏向例行公事，生活交集正在變少。',w:'你們像室友多過像情侶，共同話題與共同回憶都太少。'},
+  emp:{g:'你在這段關係裡有被聽見、被懂得。',m:'有時候被懂，有時候覺得自己在對牆說話。',w:'「他不懂我」的感覺很強烈。缺乏同理，就是對方根本不想聽你說的根本原因。'},
+  eq:{g:'你們有能力把衝突說開，不會讓問題過夜太久。',m:'你偶爾會先忍、先壓，不舒服沒有完全說出口。',w:'忍耐、壓抑、假裝接受、偏激，你可能已經走到中後段了。'},
+  com:{g:'你感受得到被重視，也看得到你們的未來。',m:'有在一起，但對「一起走下去」還有些不確定。',w:'你不確定自己在對方的未來裡。這是最需要被正視的訊號。'}
+};
+var MIKE = {
+  attr:'吸引力不是靠熱情硬撐出來的。問問自己：最近一次讓對方「重新認識你」，是什麼時候？',
+  inter:'關係的深度需要時間醞釀，不是靠聊天頻率堆疊。你們缺的不是時間，是一起完成一件事的經驗。',
+  emp:'同理不是「我懂你」三個字，而是立場、行為、語言、情緒四個層次。先看清楚你們卡在哪一層。',
+  eq:'情商好不是不受傷，也不是什麼都忍。不要害怕衝突，該怕的是那些一直沒說出口的話。',
+  com:'愛是選擇與責任的展現。只想被愛、卻不願承擔，關係就會一直停在「喜歡」。'
+};
+// 預約諮詢頁（心理＆人際表單）
+var BOOK_URL = 'index.html#psych';
+var CALC = ['整理你們的吸引力…','比對互動與同理…','檢查情緒的溫度…','確認承諾的重量…'];
+
+// ===== 狀態 =====
+var mode=1, names=['',''], who=0, idx=0, ans=[[],[]], busy=false;
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(id){return document.getElementById(id)}
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});$(id).classList.add('on');window.scrollTo(0,0)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function dim(k){for(var i=0;i<DIMS.length;i++) if(DIMS[i].k===k) return DIMS[i];}
+function icon(k,c){return '<svg style="color:'+(c||'currentColor')+'"><use href="#i-'+k+'"/></svg>'}
+
+// 背景隨作答變溫
+function setWarmth(){
+  var a=ans[who], s=0, n=0;
+  QS.forEach(function(q,i){ if(a[i]!=null){ s+= q.r?4-a[i]:a[i]; n++; } });
+  $('bgWarm').style.opacity = n? (s/(n*4)).toFixed(2) : 0;
+}
+
+document.querySelectorAll('.mode').forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll('.mode').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    b.setAttribute('aria-pressed','true'); mode=+b.dataset.mode;
+    $('nBbox').hidden = mode!==2;
+  };
+});
+$('go').onclick=function(){
+  names[0]=$('nA').value.trim()||(mode===2?'A':'你');
+  names[1]=$('nB').value.trim()||'B';
+  who=0; idx=0; ans=[[],[]]; setWarmth(); show('s-q'); renderQ('in');
+};
+$('goB').onclick=function(){ who=1; idx=0; setWarmth(); show('s-q'); renderQ('in'); };
+$('prev').onclick=function(){
+  if(busy) return;
+  if(idx>0){ go(-1); } else if(who===1){ show('s-hand'); } else { $('bgWarm').style.opacity=0; show('s-start'); }
+};
+
+function renderSteps(){
+  var h=''; for(var i=0;i<QS.length;i++) h+='<i class="'+(i<idx?'done':i===idx?'now':'')+'"></i>';
+  $('steps').innerHTML=h;
+}
+function renderQ(dir){
+  var q=QS[idx], d=dim(q.d);
+  $('whoName').textContent = mode===2 ? names[who]+' 作答中' : '關係溫度測驗';
+  $('whoDot').style.background = mode===2 ? (who===0?'var(--a)':'var(--b)') : 'url(#g1)';
+  $('whoDot').style.display = mode===2 ? 'block':'none';
+  $('cnt').textContent=(idx+1)+' / '+QS.length;
+  renderSteps();
+  var sel=ans[who][idx];
+  var h='<div class="qcard '+(dir||'in')+'">'+
+    '<span class="dimchip">'+icon(d.k,d.c)+d.name+'</span>'+
+    '<div class="qtext">'+q.t+'</div>'+
+    '<div class="scale" role="group" aria-label="符合程度">';
+  OPTS.forEach(function(o,i){
+    var s=OPTS_SIZE[i];
+    h+='<button class="dotbtn" data-i="'+i+'" aria-label="'+o+'" aria-pressed="'+(sel===i)+'" style="--c:'+OPTC[i]+'"><span style="width:'+s+'px;height:'+s+'px"></span></button>';
+  });
+  h+='</div><div class="ends"><span>不符合</span><span>符合</span></div>'+
+     '<div class="picked" id="picked">'+(sel!=null?OPTS[sel]:'')+'</div></div>';
+  var stage=$('stage'), old=stage.querySelector('.qcard');
+  if(old && !reduce){
+    old.className='qcard out'+(dir&&dir.indexOf('back')>-1?' back':'');
+    busy=true;
+    setTimeout(function(){ stage.innerHTML=h; bind(); busy=false; },260);
+  } else { stage.innerHTML=h; bind(); }
+}
+function bind(){
+  $('stage').querySelectorAll('.dotbtn').forEach(function(b){
+    b.onclick=function(){
+      if(busy) return;
+      var i=+b.dataset.i; ans[who][idx]=i;
+      $('stage').querySelectorAll('.dotbtn').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      var p=$('picked'); p.textContent=OPTS[i]; p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop');
+      setWarmth();
+      busy=true; setTimeout(function(){ busy=false; go(1); },380);
+    };
+  });
+}
+function go(step){
+  if(step<0){ idx--; renderQ('in back'); return; }
+  if(idx<QS.length-1){ idx++; renderQ('in'); return; }
+  if(mode===2 && who===0){
+    $('handA').textContent=names[0]; $('handB').textContent=names[1];
+    $('bgWarm').style.opacity=0; show('s-hand'); return;
+  }
+  calculating();
+}
+function calculating(){
+  show('s-calc');
+  var i=0; $('calcTxt').textContent=CALC[0];
+  var t=setInterval(function(){ i++; if(i<CALC.length) $('calcTxt').textContent=CALC[i]; },550);
+  setTimeout(function(){ clearInterval(t); renderResult(); show('s-res'); animateResult(); }, reduce?200:2300);
+}
+
+// ===== 計分 =====
+function score(a){
+  var s={}; DIMS.forEach(function(d){s[d.k]=0});
+  QS.forEach(function(q,i){ var v=a[i]; s[q.d]+= q.r?4-v:v; });
+  var tot=0; DIMS.forEach(function(d){ s[d.k]=Math.round(s[d.k]/12*100); tot+=s[d.k]; });
+  s.total=Math.round(tot/DIMS.length); return s;
+}
+function statusOf(t){for(var i=0;i<STATUS.length;i++) if(t>=STATUS[i].min) return STATUS[i];}
+function lv(v){return v>=75?['g','穩定']:v>=50?['m','普通']:['w','警訊']}
+function stage(s){ if(s.total>=75 && s.com>=70) return 3; if(s.total>=55 && s.inter>=50) return 2; return 1; }
+
+function pyramid(st){
+  return '<svg class="pyr" viewBox="0 0 220 170" aria-label="關係金字塔">'+
+    '<defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef5f86"/><stop offset="1" stop-color="#ff9f7c"/></linearGradient></defs>'+
+    '<path class="lay'+(st===3?' on':'')+'" d="M110 4 L146 56 L74 56 Z"/>'+
+    '<path class="lay'+(st===2?' on':'')+'" d="M70 62 L150 62 L184 110 L36 110 Z"/>'+
+    '<path class="lay'+(st===1?' on':'')+'" d="M32 116 L188 116 L218 166 L2 166 Z"/>'+
+    '<text x="110" y="44" class="'+(st===3?'on':'')+'">愛</text>'+
+    '<text x="110" y="92" class="'+(st===2?'on':'')+'">喜歡</text>'+
+    '<text x="110" y="147" class="'+(st===1?'on':'')+'">好感</text></svg>'+
+    '<p class="pnote">'+['','停在「好感」：還在互相吸引，但還沒累積出真正的連結。','走到「喜歡」：有相處、有連結，下一步是承擔與選擇。','走到「愛」：彼此重視、願意讓步，也願意一起走下去。'][st]+'</p>';
+}
+
+var RES={};
+function renderResult(){
+  var A=score(ans[0]), B=mode===2?score(ans[1]):null;
+  var ref=A;
+  if(B){ ref={}; DIMS.forEach(function(d){ ref[d.k]=Math.round((A[d.k]+B[d.k])/2) }); ref.total=Math.round((A.total+B.total)/2); }
+  var total=ref.total, st=statusOf(total);
+  var sorted=DIMS.slice().sort(function(x,y){return ref[x.k]-ref[y.k]});
+  var weak=sorted[0], strong=sorted[sorted.length-1];
+  RES={total:total, A:A, B:B};
+  var R=108, C=2*Math.PI*R, h='';
+
+  // 主視覺：溫度環
+  h+='<div class="rtitle">'+(B?esc(names[0])+' 與 '+esc(names[1])+' 的關係指數':'你的關係指數')+'</div>';
+  h+='<div class="gauge"><div class="glow" style="background:'+st.color+'"></div><svg viewBox="0 0 250 250">'+
+     '<defs><linearGradient id="rg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7d8ff0"/><stop offset=".55" stop-color="#ef5f86"/><stop offset="1" stop-color="#ff9f7c"/></linearGradient></defs>'+
+     '<circle cx="125" cy="125" r="'+R+'" fill="none" stroke="#ece5f4" stroke-width="16"/>'+
+     '<circle id="ring" cx="125" cy="125" r="'+R+'" fill="none" stroke="url(#rg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+C.toFixed(1)+'" style="transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1)"/></svg>'+
+     '<div class="center"><div class="num" id="num">0</div><div class="unit">滿分 100</div></div></div>';
+  h+='<div class="status reveal" style="color:'+st.color+'"><i style="background:'+st.color+'"></i>'+st.name+'｜關係溫度：'+st.temp+'</div>';
+  h+='<p class="tagline reveal">'+st.line+'</p>';
+
+  // 五大指數
+  h+='<div class="panel reveal"><div class="ptitle">五大關係指數</div>';
+  if(B) h+='<div class="legend"><span><i style="background:var(--a)"></i>'+esc(names[0])+'</span><span><i style="background:var(--b)"></i>'+esc(names[1])+'</span></div>';
+  DIMS.forEach(function(d){
+    var v=ref[d.k], l=lv(v);
+    h+='<div class="drow"><div class="dic">'+icon(d.k,d.c)+'</div><div><div class="dname">'+d.name+'<small>'+d.en+'</small></div>';
+    if(!B){
+      h+='<div class="track"><i data-w="'+v+'" style="background:'+d.c+'"></i></div></div>';
+      h+='<div class="dval"><b>'+v+'</b><span class="lv '+l[0]+'">'+l[1]+'</span></div></div>';
+    } else {
+      var a=A[d.k], b=B[d.k], g=Math.abs(a-b);
+      var gl = g>=25?['w','落差大']:g>=15?['m','有落差']:['g','很一致'];
+      h+='<div class="track"><i data-w="'+a+'" style="background:var(--a)"></i></div><div class="track"><i data-w="'+b+'" style="background:var(--b)"></i></div></div>';
+      h+='<div class="dval"><b style="font-size:17px;color:var(--a)">'+a+'</b> <b style="font-size:17px;color:var(--b)">'+b+'</b><span class="lv '+gl[0]+'">'+gl[1]+'</span></div></div>';
+    }
+  });
+  h+='<div class="note up">'+icon('up','#3fae8c')+'<div>最強項是<b>'+strong.name+'</b>。'+DIMTXT[strong.k][lv(ref[strong.k])[0]]+'</div></div>';
+  h+='<div class="note down">'+icon('warn','#e2566a')+'<div>最需要注意的是<b>'+weak.name+'</b>。'+DIMTXT[weak.k][lv(ref[weak.k])[0]]+'</div></div>';
+  h+='</div>';
+
+  // 雙人落差
+  if(B){
+    var big=DIMS.filter(function(d){return Math.abs(A[d.k]-B[d.k])>=25});
+    h+='<div class="panel reveal"><div class="ptitle">你們的默契落差</div>';
+    if(!big.length){
+      h+='<p class="lead" style="margin-top:0">你們對這段關係的感受很一致。同一件事，兩個人看見的是差不多的樣子，這是很好的溝通基礎。</p>';
+    } else {
+      h+='<p class="lead" style="margin-top:0">下面這些面向，你們的感受差很多。落差本身就是問題的入口：通常是一個人覺得「還好啊」，另一個人已經累積很久了。</p>';
+      big.forEach(function(d){
+        var aHi=A[d.k]>B[d.k], hi=aHi?names[0]:names[1], lo=aHi?names[1]:names[0];
+        h+='<div class="note down">'+icon(d.k,d.c)+'<div><b>'+d.name+'</b>：'+esc(hi)+' 給了 '+Math.max(A[d.k],B[d.k])+' 分，'+esc(lo)+' 只有 '+Math.min(A[d.k],B[d.k])+' 分。</div></div>';
+      });
+    }
+    h+='</div>';
+  }
+
+  // 金字塔
+  h+='<div class="panel reveal"><div class="ptitle">關係走到哪一階了？</div>'+pyramid(stage(ref))+'</div>';
+
+  // 主任：引導預約 30 分鐘免費諮詢
+  var bridge = total>=80
+    ? '你們現在相處得不錯，相對要留意的是「'+weak.name+'」。花 30 分鐘聊聊你們的相處模式，把現在的溫度守住。'
+    : '分數看得出你們卡在「'+weak.name+'」，但看不出是怎麼卡住的。花 30 分鐘把你們的相處攤開來聊，找出真正的卡點，知道下一步該從哪裡動手。';
+  h+='<div class="panel reveal invite"><div class="mike"><svg class="q"><use href="#i-quote"/></svg><div>'+MIKE[weak.k]+'</div></div>'+
+     '<p class="bridge">'+bridge+'</p>'+
+     '<a class="btn" href="'+BOOK_URL+'">免費找出我們的卡點</a>'+
+     '<p class="fine">首次諮詢免費，30 分鐘，填完表單就能選時間</p></div>';
+
+  h+='<div class="reveal"><button class="btn line" id="again">再測一次</button>'+
+     '<p class="share">'+icon('cam')+'截圖這張結果，傳給你的另一半看看<br>Instagram @mikexin425</p></div>';
+  $('res').innerHTML=h;
+  $('again').onclick=function(){ $('bgWarm').style.opacity=0; show('s-start'); };
+}
+
+function animateResult(){
+  var total=RES.total, R=108, C=2*Math.PI*R;
+  $('bgWarm').style.opacity=(total/100).toFixed(2);
+  requestAnimationFrame(function(){
+    $('ring').style.strokeDashoffset=(C*(1-total/100)).toFixed(1);
+  });
+  // 數字跳動
+  var t0=null, dur=reduce?1:1800;
+  function tick(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/dur); var e=1-Math.pow(1-p,3);
+    $('num').textContent=Math.round(total*e); if(p<1) requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+  // 依序浮現
+  var rs=document.querySelectorAll('#res .reveal');
+  rs.forEach(function(el,i){ setTimeout(function(){ el.classList.add('show'); }, reduce?0:1500+i*260); });
+  setTimeout(function(){
+    document.querySelectorAll('#res .track i').forEach(function(el,i){
+      setTimeout(function(){ el.style.width=el.dataset.w+'%'; }, reduce?0:i*120);
+    });
+  }, reduce?0:1900);
+}
+</script>
+</body>
+</html>
