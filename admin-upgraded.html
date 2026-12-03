@@ -310,6 +310,7 @@ tr:hover td{background:#faf9f5}
 
     <div class="dp-section dp-psych">
       <div class="dp-section-title">感情／人際狀況</div>
+      <div class="dp-row"><span class="dp-row-label">IG／LINE</span><span class="dp-row-val" id="dpContact"></span></div>
       <div class="dp-row"><span class="dp-row-label">感情狀態</span><span class="dp-row-val" id="dpRelStatus"></span></div>
       <div class="dp-row"><span class="dp-row-label">困擾描述</span><span class="dp-row-val" id="dpIssueDesc"></span></div>
       <div class="dp-row"><span class="dp-row-label">出現在</span><span class="dp-row-val" id="dpIssueContext"></span></div>
@@ -826,6 +827,7 @@ window.openDetail=(id)=>{
   document.querySelectorAll('#detailOverlay .dp-psych').forEach(el=>el.style.display=psych?'':'none');
   if(psych){
     const sq=Object.values(r.styleQuiz||{}).filter(Boolean);
+    document.getElementById('dpContact').textContent=r.contactId?((r.contactType||'')+'：'+r.contactId):'—';
     document.getElementById('dpRelStatus').textContent=r.relationshipStatus||'—';
     document.getElementById('dpIssueDesc').textContent=r.issueDesc||'—';
     document.getElementById('dpIssueContext').textContent=r.issueContext||'—';

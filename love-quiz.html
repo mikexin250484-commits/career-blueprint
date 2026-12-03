@@ -373,20 +373,32 @@ var MIKE = {
 var BOOK_URL = 'love-booking.html';
 // ===== 每題插圖（內嵌 SVG） =====
 var IW='#f4859f', IC='#8d9cf0', INK='#3a2a4f';
-function P(x,y,c,o){ // 圓潤小人：x,y 為腳底中心
-  o=o||{}; var s=o.s||1, lk=(o.look||0)*4, m=o.m||'smile', d=o.d||0;
+var SKIN='#ffe2d2', HAIR_G='#5b3a4e', HAIR_B='#3b3150';
+function P(x,y,c,o){ // 男生（藍）／女生（粉）：x,y 為腳底中心
+  o=o||{}; var s=o.s||1, lk=(o.look||0)*3, m=o.m||'smile', d=o.d||0;
+  var girl = o.g!=null ? o.g : (c===IW);
+  var ey=-50;
   var eyes = m==='happy'
-    ? '<path d="M'+(-12+lk)+' -44 q3 -4 6 0 M'+(6+lk)+' -44 q3 -4 6 0" stroke="'+INK+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
-    : '<circle cx="'+(-9+lk)+'" cy="-44" r="3.2" fill="'+INK+'"/><circle cx="'+(9+lk)+'" cy="-44" r="3.2" fill="'+INK+'"/>';
-  var mouth = {smile:'<path d="M'+(-6+lk)+' -34 q6 5 12 0" stroke="'+INK+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
-    happy:'<path d="M'+(-6+lk)+' -34 q6 6 12 0" stroke="'+INK+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
-    flat:'<path d="M'+(-5+lk)+' -33 h10" stroke="'+INK+'" stroke-width="2.2" stroke-linecap="round"/>',
-    sad:'<path d="M'+(-6+lk)+' -31 q6 -5 12 0" stroke="'+INK+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
-    open:'<ellipse cx="'+lk+'" cy="-33" rx="4" ry="3.4" fill="'+INK+'"/>'}[m];
-  return '<g transform="translate('+x+' '+y+') scale('+s+')"><ellipse cx="0" cy="2" rx="26" ry="5" fill="'+INK+'" opacity=".08"/>'+
-    '<g class="bob" style="animation-delay:'+d+'s"><path d="M-28 0 C-31 -42 -22 -72 0 -72 C22 -72 31 -42 28 0 Z" fill="'+c+'"/>'+
-    '<ellipse cx="-10" cy="-58" rx="7" ry="4" fill="#fff" opacity=".35" transform="rotate(-25 -10 -58)"/>'+
-    eyes+'<ellipse cx="'+(-16+lk)+'" cy="-36" rx="4.5" ry="2.6" fill="#fff" opacity=".45"/><ellipse cx="'+(16+lk)+'" cy="-36" rx="4.5" ry="2.6" fill="#fff" opacity=".45"/>'+
+    ? '<path d="M'+(-10+lk)+' '+ey+' q3 -4 6 0 M'+(4+lk)+' '+ey+' q3 -4 6 0" stroke="'+INK+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+    : '<circle cx="'+(-7+lk)+'" cy="'+ey+'" r="2.8" fill="'+INK+'"/><circle cx="'+(7+lk)+'" cy="'+ey+'" r="2.8" fill="'+INK+'"/>'+
+      '<circle cx="'+(-6+lk)+'" cy="'+(ey-1)+'" r=".9" fill="#fff"/><circle cx="'+(8+lk)+'" cy="'+(ey-1)+'" r=".9" fill="#fff"/>';
+  var my=-41;
+  var mouth = {smile:'<path d="M'+(-4+lk)+' '+my+' q4 3.5 8 0" stroke="'+INK+'" stroke-width="2" fill="none" stroke-linecap="round"/>',
+    happy:'<path d="M'+(-5+lk)+' '+my+' q5 5 10 0 Z" fill="#e2566a"/>',
+    flat:'<path d="M'+(-4+lk)+' '+(my+1)+' h8" stroke="'+INK+'" stroke-width="2" stroke-linecap="round"/>',
+    sad:'<path d="M'+(-4+lk)+' '+(my+2)+' q4 -3.5 8 0" stroke="'+INK+'" stroke-width="2" fill="none" stroke-linecap="round"/>',
+    open:'<ellipse cx="'+lk+'" cy="'+(my+1)+'" rx="3" ry="2.6" fill="'+INK+'"/>'}[m];
+  var body = girl
+    ? '<path d="M-24 0 C-21 -12 -17 -24 -11 -31 Q0 -35 11 -31 C17 -24 21 -12 24 0 Z" fill="'+c+'"/><path d="M-8 -31 Q0 -25 8 -31" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/>'
+    : '<path d="M-21 0 C-21 -19 -16 -32 0 -32 C16 -32 21 -19 21 0 Z" fill="'+c+'"/><path d="M-6 -31 L0 -24 L6 -31" stroke="#fff" stroke-opacity=".8" stroke-width="2.2" fill="none" stroke-linejoin="round"/>';
+  var hairBack = girl ? '<path d="M-21 -52 C-23 -78 23 -78 21 -52 L23 -27 Q16 -22 12 -30 L12 -44 L-12 -44 L-12 -30 Q-16 -22 -23 -27 Z" fill="'+HAIR_G+'"/>' : '';
+  var hairFront = girl
+    ? '<path d="M-19 -52 C-21 -74 19 -74 19 -52 C13 -60 5 -63 -1 -59 C-7 -65 -15 -61 -19 -52 Z" fill="'+HAIR_G+'"/><g transform="translate(12 -66)"><circle r="4.2" fill="#ffd27a"/><circle r="1.8" fill="#fff6e0"/></g>'
+    : '<path d="M-19.5 -49 C-23 -76 21 -79 19.5 -49 C17 -58 9 -62 3 -58 C-1 -64 -12 -62 -19.5 -49 Z" fill="'+HAIR_B+'"/><path d="M1 -69 q4 -5 9 -3" stroke="'+HAIR_B+'" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  return '<g transform="translate('+x+' '+y+') scale('+s+')"><ellipse cx="0" cy="2" rx="24" ry="5" fill="'+INK+'" opacity=".08"/>'+
+    '<g class="bob" style="animation-delay:'+d+'s">'+hairBack+body+
+    '<circle cx="0" cy="-50" r="19" fill="'+SKIN+'"/>'+hairFront+eyes+
+    '<ellipse cx="'+(-12+lk)+'" cy="-43" rx="3.6" ry="2.2" fill="#ff9fb2" opacity=".55"/><ellipse cx="'+(12+lk)+'" cy="-43" rx="3.6" ry="2.2" fill="#ff9fb2" opacity=".55"/>'+
     mouth+(o.extra||'')+'</g></g>';
 }
 function H(x,y,s,f,cls){return '<g class="'+(cls||'float')+'" transform="translate('+x+' '+y+') scale('+(s||1)+')"><path d="M0 8 C-14 -2 -12 -14 -5 -14 C-2 -14 0 -11 0 -9 C0 -11 2 -14 5 -14 C12 -14 14 -2 0 8 Z" fill="'+(f||IW)+'"/></g>'}
