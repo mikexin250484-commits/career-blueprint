@@ -209,6 +209,18 @@ input.t{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #e4dc
 .ill .fall{animation:fa 3.4s ease-in infinite}
 @keyframes fa{from{translate:0 -10px;opacity:0}20%{opacity:1}to{translate:8px 60px;opacity:0}}
 
+
+/* ===== 背景音樂按鈕 ===== */
+.music{position:fixed;bottom:18px;right:16px;z-index:20;width:44px;height:44px;border-radius:50%;border:1px solid #fff;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -10px rgba(70,40,110,.5);color:var(--warm)}
+.music svg{width:22px;height:22px}
+.music .off{display:none}
+.music[aria-pressed="false"]{color:var(--sub)}
+.music[aria-pressed="false"] .on{display:none}
+.music[aria-pressed="false"] .off{display:block}
+.music.playing::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--warm);opacity:.5;animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.9);opacity:.5}to{transform:scale(1.35);opacity:0}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
@@ -241,6 +253,10 @@ input.t{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #e4dc
   </defs>
 </svg>
 
+<button class="music" id="musicBtn" aria-pressed="true" aria-label="背景音樂">
+  <svg class="on" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/></svg>
+  <svg class="off" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
 <div class="wrap">
 
   <!-- 開始 -->
@@ -666,6 +682,72 @@ function animateResult(){
     });
   }, reduce?0:1900);
 }
+
+// ===== 背景音樂：瀏覽器即時合成的輕柔和弦（不用音樂檔） =====
+var Music=(function(){
+  var AC=window.AudioContext||window.webkitAudioContext, ctx=null, master, next=0, bar=0, timer=null, playing=false;
+  var BAR=4.2; // 每小節秒數，慢一點比較放鬆
+  var CH=[[48,55,64,71,74],[45,52,60,67,71],[41,48,57,64,67],[43,50,59,62,69]]; // Cmaj9 → Am9 → Fmaj9 → G6/9
+  function hz(m){return 440*Math.pow(2,(m-69)/12)}
+  function setup(){
+    ctx=new AC(); master=ctx.createGain(); master.gain.value=0;
+    var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1600; lp.Q.value=.4;
+    var len=ctx.sampleRate*3.2, ir=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(var c=0;c<2;c++){var d=ir.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}
+    var rv=ctx.createConvolver(); rv.buffer=ir; var wet=ctx.createGain(); wet.gain.value=.55;
+    master.connect(lp); lp.connect(ctx.destination); lp.connect(rv); rv.connect(wet); wet.connect(ctx.destination);
+  }
+  function tone(f,t,dur,type,vol,atk,rel){
+    var o=ctx.createOscillator(), g=ctx.createGain(); o.type=type; o.frequency.value=f; o.detune.value=(Math.random()-.5)*8;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+atk); g.gain.setTargetAtTime(0,t+dur,rel);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+rel*6);
+  }
+  function schedule(){
+    while(next < ctx.currentTime+1.2){
+      var ch=CH[bar%CH.length], t=next;
+      tone(hz(ch[0]-12),t,BAR*.9,'sine',.11,.8,.9);               // 低音
+      for(var i=1;i<ch.length;i++) tone(hz(ch[i]),t+i*.03,BAR*.85,'triangle',.022,1.4,1.1); // 柔和鋪底
+      var steps=[0,1,2,3,4,5,6,7];                                   // 零星的鋼琴感點綴
+      steps.forEach(function(k){ if(Math.random()<.42){
+        var n=ch[1+Math.floor(Math.random()*(ch.length-1))]+12;
+        tone(hz(n),t+k*BAR/8,.25,'sine',.045,.008,.35);
+      }});
+      next+=BAR; bar++;
+    }
+  }
+  function start(){
+    if(!AC) return; if(!ctx) setup();
+    if(ctx.state==='suspended') ctx.resume();
+    if(playing) return; playing=true;
+    next=Math.max(next,ctx.currentTime+.1); schedule(); timer=setInterval(schedule,300);
+    master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(.7,ctx.currentTime,1.2);
+  }
+  function stop(){
+    if(!ctx||!playing) return; playing=false; clearInterval(timer);
+    master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0,ctx.currentTime,.4);
+    setTimeout(function(){ if(!playing) ctx.suspend(); },1500);
+  }
+  return {start:start, stop:stop, isOn:function(){return playing}};
+})();
+var musicWanted=true;
+try{ if(localStorage.getItem('loveQuizMusic')==='off') musicWanted=false; }catch(e){}
+function syncMusicBtn(){ var b=$('musicBtn'); b.setAttribute('aria-pressed',musicWanted); b.classList.toggle('playing',Music.isOn()); }
+$('musicBtn').onclick=function(e){
+  e.stopPropagation(); musicWanted=!musicWanted;
+  try{ localStorage.setItem('loveQuizMusic',musicWanted?'on':'off'); }catch(err){}
+  musicWanted?Music.start():Music.stop(); syncMusicBtn();
+};
+// 瀏覽器規定要使用者先點一下才能出聲：第一次點畫面任何地方就開始播放
+document.addEventListener('pointerdown',function first(){
+  document.removeEventListener('pointerdown',first,true);
+  if(musicWanted){ Music.start(); syncMusicBtn(); }
+},true);
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden) Music.stop(); else if(musicWanted && Music.isOn()===false && document.body.dataset.started) Music.start();
+  syncMusicBtn();
+});
+document.addEventListener('pointerdown',function(){ document.body.dataset.started='1'; },true);
+syncMusicBtn();
 </script>
 </body>
 </html>
