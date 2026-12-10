@@ -253,23 +253,8 @@ input.t{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #e4dc
     <p class="lead">15 題，用最近一個月的真實感受作答。<br>測出你們的相處狀態，和五個關係面向的指數。</p>
 
     <div class="panel">
-      <div class="ptitle">想怎麼測？</div>
-      <div class="modes">
-        <button class="mode" data-mode="1" aria-pressed="true">
-          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14" fill="url(#g1)" opacity=".9"/></svg>
-          <b>自己測</b><span>看我眼中的這段關係</span>
-        </button>
-        <button class="mode" data-mode="2" aria-pressed="false">
-          <svg viewBox="0 0 48 48"><circle cx="18" cy="24" r="12" fill="#ef5f86" opacity=".8"/><circle cx="30" cy="24" r="12" fill="#7d8ff0" opacity=".8" style="mix-blend-mode:multiply"/></svg>
-          <b>兩人一起測</b><span>各自作答，比對落差</span>
-        </button>
-      </div>
-      <label class="f" for="nA">你的暱稱（選填）</label>
+      <label class="f" for="nA" style="margin-top:0">你的暱稱（選填）</label>
       <input class="t" id="nA" maxlength="8" placeholder="例如：小明" autocomplete="off">
-      <div id="nBbox" hidden>
-        <label class="f" for="nB">另一半的暱稱（選填）</label>
-        <input class="t" id="nB" maxlength="8" placeholder="例如：小美" autocomplete="off">
-      </div>
       <button class="btn" id="go">開始測驗</button>
       <div class="facts">
         <span><svg><use href="#i-list"/></svg>15 題</span>
@@ -492,16 +477,8 @@ function setWarmth(){
   $('bgWarm').style.opacity = n? (s/(n*4)).toFixed(2) : 0;
 }
 
-document.querySelectorAll('.mode').forEach(function(b){
-  b.onclick=function(){
-    document.querySelectorAll('.mode').forEach(function(x){x.setAttribute('aria-pressed','false')});
-    b.setAttribute('aria-pressed','true'); mode=+b.dataset.mode;
-    $('nBbox').hidden = mode!==2;
-  };
-});
 $('go').onclick=function(){
-  names[0]=$('nA').value.trim()||(mode===2?'A':'你');
-  names[1]=$('nB').value.trim()||'B';
+  mode=1; names[0]=$('nA').value.trim()||'你';
   who=0; idx=0; ans=[[],[]]; setWarmth(); show('s-q'); renderQ('in');
 };
 $('goB').onclick=function(){ who=1; idx=0; setWarmth(); show('s-q'); renderQ('in'); };
