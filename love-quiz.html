@@ -167,7 +167,7 @@ input.t{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #e4dc
 
 .mike{font-family:var(--hand);font-size:19px;line-height:1.85;position:relative;padding:8px 4px 0 4px}
 .mike .q{width:30px;height:30px;color:var(--warm);opacity:.5}
-.hook{font-family:var(--hand);font-weight:700;font-size:22px;line-height:1.5}
+.hook{font-family:var(--hand);font-weight:700;font-size:22px;line-height:1.5;margin-top:16px;padding-top:16px;border-top:1px dashed #e4dcef}
 .bridge{font-size:15px;line-height:1.9;margin-top:10px;color:var(--sub)}
 .fine{text-align:center;font-size:12.5px;color:var(--sub);margin-top:10px}
 .share{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--sub);font-size:13px;margin-top:22px;text-align:center}
@@ -652,7 +652,8 @@ function renderResult(){
   var lines = total>=80
     ? ['感情好的時候，<br>最適合做一次健檢。','一個客觀的角度，能幫你們看見還能更好的地方。']
     : ['你有多久，<br>沒有好好看清楚你們的感情了？','當局者迷。有時候一個客觀的角度，能幫你看見自己看不到的問題。'];
-  h+='<div class="panel reveal invite"><p class="hook">'+lines[0]+'</p><p class="bridge">'+lines[1]+'</p>'+
+  h+='<div class="panel reveal invite"><div class="mike"><svg class="q"><use href="#i-quote"/></svg><div>'+MIKE[weak.k]+'</div></div>'+
+     '<p class="hook">'+lines[0]+'</p><p class="bridge">'+lines[1]+'</p>'+
      '<a class="btn" href="'+bookUrl+'">免費體驗解盤</a>'+
      '<p class="fine">首次免費，30 分鐘，填完資料就能選時間</p></div>';
 
