@@ -233,6 +233,7 @@ tr:hover td{background:#faf9f5}
           <div class="stat-card"><div class="stat-label">Plan B 收入</div><div class="stat-value" id="st-income">—</div><div class="stat-sub"><span class="stat-dot" style="background:#8fa882"></span>NT$1,500 / 場</div></div>
           <div class="stat-card"><div class="stat-label">DISC 測驗人數</div><div class="stat-value" id="st-disc">—</div><div class="stat-sub"><span class="stat-dot" style="background:#5a4a8a"></span>累計完成人數</div></div>
           <div class="stat-card"><div class="stat-label">天賦順流人數</div><div class="stat-value" id="st-talent">—</div><div class="stat-sub"><span class="stat-dot" style="background:#b5651d"></span>累計完成人數</div></div>
+          <div class="stat-card"><div class="stat-label">關係溫度測驗</div><div class="stat-value" id="st-love">—</div><div class="stat-sub" id="st-love-sub"><span class="stat-dot" style="background:#ef5f86"></span>累計完成人數</div></div>
         </div>
         <div class="table-card">
           <div class="table-header"><div class="table-title">最新預約</div><div style="font-size:11px;color:var(--text-m)">即時同步 Firebase</div></div>
@@ -526,6 +527,7 @@ window.loadBookings=async()=>{
     allTalentClients=talentSnap.docs.map(d=>({id:d.id,...d.data()}));
     allTalentClients.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
     renderAll();
+    loadLoveStats();
   }catch(e){
     const msg=`<div class="table-empty" style="color:#c0392b">❌ ${e.message}</div>`;
     document.getElementById('dashboardTable').innerHTML=msg;
@@ -534,6 +536,26 @@ window.loadBookings=async()=>{
     document.getElementById('talentTable').innerHTML=msg;
   }
 };
+
+
+/* ══ 關係溫度測驗人數 ══════════════════════════════════════════════ */
+async function loadLoveStats(){
+  const el=document.getElementById('st-love'), sub=document.getElementById('st-love-sub');
+  try{
+    const {collection,getDocs}=window._fb;
+    const snap=await getDocs(collection(db,'quizEvents'));
+    const c={view:0,start:0,finish:0}; let today=0;
+    const t0=new Date(); t0.setHours(0,0,0,0);
+    snap.forEach(d=>{const r=d.data(); if(r.quiz!=='love')return; c[r.type]=(c[r.type]||0)+1;
+      if(r.type==='finish'&&r.createdAt&&r.createdAt.seconds*1000>=t0.getTime())today++;});
+    const booked=allBookings.filter(b=>b.source==='love-quiz').length;
+    el.textContent=c.finish;
+    sub.innerHTML=`<span class="stat-dot" style="background:#ef5f86"></span>打開 ${c.view}・開始 ${c.start}・預約 ${booked}｜今天完成 ${today}`;
+  }catch(e){
+    el.textContent='—';
+    sub.textContent='尚未開啟統計權限';
+  }
+}
 
 /* ══ HELPERS ════════════════════════════════════════════════════════ */
 // 客戶填的文字一律跳脫，避免有人在表單塞入 HTML/程式碼

@@ -276,7 +276,7 @@ input.t{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #e4dc
       <div class="facts">
         <span><svg><use href="#i-list"/></svg>15 題</span>
         <span><svg><use href="#i-clock"/></svg>約 2 分鐘</span>
-        <span><svg><use href="#i-lock"/></svg>資料不會上傳</span>
+        <span><svg><use href="#i-lock"/></svg>不記錄個人資料</span>
       </div>
     </div>
   </section>
@@ -496,6 +496,7 @@ function setWarmth(){
 
 $('go').onclick=function(){
   mode=1; names[0]=$('nA').value.trim()||'你';
+  track('start');
   who=0; idx=0; ans=[[],[]]; setWarmth(); show('s-q'); renderQ('in');
 };
 $('goB').onclick=function(){ who=1; idx=0; setWarmth(); show('s-q'); renderQ('in'); };
@@ -560,7 +561,7 @@ function calculating(){
   show('s-calc');
   var i=0; $('calcTxt').textContent=CALC[0];
   var t=setInterval(function(){ i++; if(i<CALC.length) $('calcTxt').textContent=CALC[i]; },550);
-  setTimeout(function(){ clearInterval(t); renderResult(); show('s-res'); animateResult(); }, reduce?200:2300);
+  setTimeout(function(){ clearInterval(t); renderResult(); show('s-res'); animateResult(); track('finish',{score:RES.total, weak:RES.weak||''}); }, reduce?200:2300);
 }
 
 // ===== 計分 =====
@@ -594,7 +595,7 @@ function renderResult(){
   var total=ref.total, st=statusOf(total);
   var sorted=DIMS.slice().sort(function(x,y){return ref[x.k]-ref[y.k]});
   var weak=sorted[0], strong=sorted[sorted.length-1];
-  RES={total:total, A:A, B:B};
+  RES={total:total, A:A, B:B, weak:weak.name};
   var R=108, C=2*Math.PI*R, h='';
 
   // 主視覺：溫度環
@@ -761,6 +762,24 @@ document.addEventListener('visibilitychange',function(){
 });
 document.addEventListener('pointerdown',function(){ document.body.dataset.started='1'; },true);
 syncMusicBtn();
+
+// ===== 測驗人數統計：只記錄「打開／開始／完成」與分數，不含任何個人資料 =====
+var fbCfg={apiKey:"AIzaSyAwExq6zJwIMrhEBxAeQ4xt5QX_6Sg6gEk",authDomain:"career-b5a20.firebaseapp.com",projectId:"career-b5a20",storageBucket:"career-b5a20.firebasestorage.app",messagingSenderId:"329919548793",appId:"1:329919548793:web:ef59f82f9934f29192f3a8"};
+var _fbReady=null;
+function track(type,extra){
+  try{
+    if(!_fbReady) _fbReady=Promise.all([
+      import("https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js")
+    ]).then(function(m){ return {fs:m[1], db:m[1].getFirestore(m[0].initializeApp(fbCfg))}; });
+    _fbReady.then(function(f){
+      var d={type:type, quiz:'love', createdAt:f.fs.serverTimestamp()};
+      if(extra){ for(var k in extra) d[k]=extra[k]; }
+      return f.fs.addDoc(f.fs.collection(f.db,'quizEvents'), d);
+    }).catch(function(){});
+  }catch(e){}
+}
+track('view');
 </script>
 </body>
 </html>
