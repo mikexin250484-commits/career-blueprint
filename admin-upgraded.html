@@ -569,6 +569,12 @@ tr:hover td{background:#faf9f5}
     <div style="font-size:12px;color:#7a8a7a;margin-bottom:22px">請用 Mike 主任的 Google 帳號登入</div>
     <button type="button" onclick="googleLogin()" style="width:100%;padding:11px;border:1px solid #e3dccd;border-radius:24px;background:#fff;color:#3d4a3d;font-size:14px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px"><span style="font-weight:700;color:#4285f4">G</span> 用 Google 登入</button>
     <div id="lockErr" style="display:none;font-size:12px;margin-top:12px;line-height:1.6"></div>
+    <div id="inAppTip" style="display:none;margin-top:16px;text-align:left;background:#fdf3e7;border:1px solid #f0dcc2;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.75;color:#7a3a10">
+      <b>你現在在 App 內建的瀏覽器裡</b>（例如 LINE、IG、Claude App），Google 不允許在這裡登入。<br>
+      請點右上角或右下角的「…」選單，選「<b>用 Safari 開啟</b>」或「在瀏覽器中開啟」。<br>
+      也可以複製網址，貼到 Safari 打開：
+      <button type="button" id="copyAdminUrl" style="display:block;width:100%;margin-top:8px;padding:9px;border:1px solid #e0c9a8;border-radius:20px;background:#fff;color:#7a3a10;font-size:13px;cursor:pointer;font-family:inherit">複製後台網址</button>
+    </div>
   </div>
 </div>
 
@@ -1250,10 +1256,29 @@ window.googleLogin=async()=>{
       'auth/unauthorized-domain':'這個網址還沒加入 Firebase 的「授權網域」','auth/configuration-not-found':'Firebase 尚未啟用 Google 登入',
       'auth/operation-not-allowed':'Firebase 尚未啟用 Google 登入'};
     lockMsg(m[e.code]||('登入失敗：'+(e.code||e.message)),true);
+    if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/unauthorized-domain')showInAppTip();
   }
 };
 window.lockAdmin=async()=>{try{if(_auth)await _authMod.signOut(_auth);}catch(_){}location.reload();};
-window.addEventListener('DOMContentLoaded',()=>{initAuth().catch(e=>lockMsg('無法連線，請重新整理',true));});
+// App 內建瀏覽器（LINE、IG、FB、微信、各種 App 的 WebView）會擋 Google 登入，先提醒改用 Safari／Chrome
+function isInAppBrowser(){
+  const ua=navigator.userAgent||'';
+  if(/Line\/|Instagram|FBAN|FBAV|FB_IAB|Messenger|MicroMessenger|Threads|; wv\)|KAKAOTALK|Claude/i.test(ua))return true;
+  const iOS=/iPhone|iPad|iPod/.test(ua);
+  return iOS && !/Safari\//.test(ua);   // iOS 上沒有 Safari 字樣的，多半是 App 內建瀏覽器
+}
+function showInAppTip(){
+  document.getElementById('inAppTip').style.display='block';
+  document.getElementById('copyAdminUrl').onclick=async()=>{
+    const url=location.href.split('?')[0].split('#')[0];
+    try{await navigator.clipboard.writeText(url);document.getElementById('copyAdminUrl').textContent='已複製，貼到 Safari 打開';}
+    catch(_){prompt('複製這個網址，貼到 Safari 打開：',url);}
+  };
+}
+window.addEventListener('DOMContentLoaded',()=>{
+  if(isInAppBrowser())showInAppTip();
+  initAuth().catch(e=>lockMsg('無法連線，請重新整理',true));
+});
 </script>
 </body>
 </html>
