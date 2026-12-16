@@ -46,7 +46,7 @@ service cloud.firestore {
     match /quizEvents/{id} {
       allow create: if request.resource.data.keys().hasOnly(['type', 'quiz', 'sid', 'score', 'weak', 'createdAt'])
                     && request.resource.data.type in ['view', 'start', 'finish']
-                    && request.resource.data.quiz == 'love';
+                    && request.resource.data.quiz in ['love', 'crush'];
       allow read, delete: if isAdmin();
     }
 

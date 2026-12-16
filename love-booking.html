@@ -202,6 +202,9 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&am
 // 從測驗帶過來的結果
 var q = new URLSearchParams(location.search);
 var quiz = null;
+var isCrush = q.get('src')==='crush';
+var QUIZ_NAME = isCrush ? '曖昧指數測驗' : '關係溫度測驗';
+if(isCrush){ $('backLink').href='crush-quiz.html'; $('ask').placeholder='例如：曖昧快三個月了，不知道該不該告白…\n不知道怎麼寫也沒關係，諮詢時再慢慢聊。'; }
 if(q.get('t')){
   quiz = {
     total: parseInt(q.get('t'),10)||0,
@@ -210,7 +213,7 @@ if(q.get('t')){
     mode: q.get('m')==='2' ? '兩人一起測' : '自己測',
     dims: (q.get('d')||'').slice(0,60)
   };
-  $('result').innerHTML = '<div class="n">'+quiz.total+'<small>關係指數</small></div>'+
+  $('result').innerHTML = '<div class="n">'+quiz.total+'<small>'+(isCrush?'曖昧指數':'關係指數')+'</small></div>'+
     '<p>你們目前是「'+esc(quiz.status)+'」，最需要注意的是<b>'+esc(quiz.weak)+'</b>。諮詢時我們從這裡開始聊。</p>';
   $('result').classList.add('on');
   $('backLink').addEventListener('click',function(e){ if(history.length>1){ e.preventDefault(); history.back(); } });
@@ -255,7 +258,7 @@ $('f').addEventListener('submit', async function(e){
 
   var data = {
     formType: 'psych',
-    source: 'love-quiz',
+    source: isCrush ? 'crush-quiz' : 'love-quiz',
     name: name.value.trim(),
     email: email.value.trim(),
     age: age.value,
@@ -263,7 +266,7 @@ $('f').addEventListener('submit', async function(e){
     contactId: cidEl.value.trim(),
     relationshipStatus: stageValue(),
     issueDesc: $('ask').value.trim(),
-    issueContext: quiz ? ('關係溫度測驗 '+quiz.total+' 分｜'+quiz.status+'｜最弱：'+quiz.weak+'｜'+quiz.mode) : '關係溫度測驗',
+    issueContext: quiz ? (QUIZ_NAME+' '+quiz.total+' 分｜'+quiz.status+'｜最弱：'+quiz.weak+'｜'+quiz.mode) : QUIZ_NAME,
     loveQuiz: quiz ? quiz.dims : '',
     appointmentTime: '', format: '', notes: '', status: 'pending'
   };
