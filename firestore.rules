@@ -42,9 +42,9 @@ service cloud.firestore {
       allow list, delete: if isAdmin();
     }
 
-    // 關係溫度測驗人數統計：任何人只能新增「打開／開始／完成」紀錄（不含個人資料），只有管理員能看
+    // 關係溫度測驗人數統計：任何人只能新增「打開／開始／完成」紀錄（不含個人資料；sid 是隨機代碼，只用來分辨是不是同一台裝置），只有管理員能看
     match /quizEvents/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['type', 'quiz', 'score', 'weak', 'createdAt'])
+      allow create: if request.resource.data.keys().hasOnly(['type', 'quiz', 'sid', 'score', 'weak', 'createdAt'])
                     && request.resource.data.type in ['view', 'start', 'finish']
                     && request.resource.data.quiz == 'love';
       allow read, delete: if isAdmin();

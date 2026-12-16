@@ -773,7 +773,8 @@ function track(type,extra){
       import("https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js")
     ]).then(function(m){ return {fs:m[1], db:m[1].getFirestore(m[0].initializeApp(fbCfg))}; });
     _fbReady.then(function(f){
-      var d={type:type, quiz:'love', createdAt:f.fs.serverTimestamp()};
+      var sid=''; try{ sid=localStorage.getItem('lqsid'); if(!sid){ sid=Math.random().toString(36).slice(2,12); localStorage.setItem('lqsid',sid); } }catch(e){ sid=''; }
+      var d={type:type, quiz:'love', sid:sid||'na', createdAt:f.fs.serverTimestamp()};
       if(extra){ for(var k in extra) d[k]=extra[k]; }
       return f.fs.addDoc(f.fs.collection(f.db,'quizEvents'), d);
     }).catch(function(){});
