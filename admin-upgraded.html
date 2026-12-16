@@ -635,14 +635,14 @@ async function loadLoveStats(){
     const snap=await getDocs(collection(db,'quizEvents'));
     const ev=snap.docs.map(d=>d.data()).filter(r=>r.quiz==='love'&&r.createdAt).sort((a,b)=>a.createdAt.seconds-b.createdAt.seconds);
     // 來訪人數：有裝置代碼的照代碼去重；早期沒有代碼的紀錄，用「開始作答」次數估算
-    const sids=new Set(), legacyStarts=ev.filter(r=>!r.sid&&r.type==='start').length;
-    ev.forEach(r=>{ if(r.sid&&r.sid!=='na') sids.add(r.sid); });
-    const visit=sids.size+legacyStarts+ev.filter(r=>r.sid==='na'&&r.type==='view').length;
+    const visitorsOf=list=>{ const s=new Set(); list.forEach(r=>{ if(r.sid&&r.sid!=='na') s.add(r.sid); });
+      return s.size+list.filter(r=>!r.sid&&r.type==='start').length+list.filter(r=>r.sid==='na'&&r.type==='view').length; };
+    const visit=visitorsOf(ev);
     const start=ev.filter(r=>r.type==='start').length, fin=ev.filter(r=>r.type==='finish');
     const since=ev.length?ev[0].createdAt.seconds:Date.now()/1000;
     const books=allBookings.filter(b=>b.source==='love-quiz'&&(b.createdAt?.seconds||0)>=since);
     const today=lvDayKey(Date.now()/1000);
-    const tVisit=new Set(ev.filter(r=>lvDayKey(r.createdAt.seconds)===today).map(r=>r.sid||('x'+r.createdAt.seconds))).size;
+    const tVisit=visitorsOf(ev.filter(r=>lvDayKey(r.createdAt.seconds)===today));
     const tFin=fin.filter(r=>lvDayKey(r.createdAt.seconds)===today).length;
 
     // 首頁卡片
@@ -667,10 +667,11 @@ async function loadLoveStats(){
 
     // 近 14 天
     const days=[]; for(let k=13;k>=0;k--){ const sec=Date.now()/1000-k*86400; days.push(lvDayKey(sec)); }
-    const dv={},df={};
-    ev.forEach(r=>{const d=lvDayKey(r.createdAt.seconds); if(r.type==='view'){(dv[d]=dv[d]||new Set()).add(r.sid||r.createdAt.seconds);} if(r.type==='finish')df[d]=(df[d]||0)+1;});
-    const mx=Math.max(1,...days.map(d=>dv[d]?dv[d].size:0));
-    document.getElementById('lvDays').innerHTML=days.map(d=>{const v=dv[d]?dv[d].size:0,f=df[d]||0;
+    const byDay={},df={};
+    ev.forEach(r=>{const d=lvDayKey(r.createdAt.seconds); (byDay[d]=byDay[d]||[]).push(r); if(r.type==='finish')df[d]=(df[d]||0)+1;});
+    const dv={}; Object.keys(byDay).forEach(d=>dv[d]=visitorsOf(byDay[d]));
+    const mx=Math.max(1,...days.map(d=>dv[d]||0));
+    document.getElementById('lvDays').innerHTML=days.map(d=>{const v=dv[d]||0,f=df[d]||0;
       return `<div class="lv-day" title="${d}｜來訪 ${v}、完成 ${f}"><div class="n">${f||''}</div><div class="stack"><div class="v" style="height:${v/mx*100}%"></div><div class="f" style="height:${f/mx*100}%"></div></div><div class="d">${+d.slice(5,7)}/${+d.slice(8)}</div></div>`}).join('');
 
     // 結果分布、最弱面向
