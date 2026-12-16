@@ -3,322 +3,220 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>曖昧指數測驗｜你們有機會嗎？</title>
+<title>曖昧指數測驗｜對方到底有沒有意思？</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#33244a;        /* 深梅紫：文字 */
-  --sub:#7a6c8f;        /* 灰紫：次要文字 */
-  --mist:#f4f0fa;       /* 薰衣草霧：底 */
-  --cool:#7d8ff0;       /* 冷：長春花藍 */
-  --warm:#ef5f86;       /* 暖：玫瑰 */
-  --peach:#ff9f7c;      /* 暖：蜜桃 */
-  --good:#3fae8c; --mid:#e8a93a; --warn:#e2566a;
-  --a:#ef5f86; --b:#7d8ff0;
-  --glass:rgba(255,255,255,.72);
-  --hand:"LXGW WenKai TC","Noto Sans TC",serif;
+  --bg:#15121f; --card:#201b2f; --card2:#2a2440; --line:#3a3254;
+  --ink:#f5f0fb; --sub:#aaa1c2; --dim:#776e92;
+  --coral:#ff7a8a; --amber:#ffc46b; --lilac:#a99cff; --mint:#6fe3b5; --sky:#7cc4ff;
+  --serif:"Noto Serif TC",serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
-body{font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:var(--mist);overflow-x:hidden;-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit}
-button:focus-visible,input:focus-visible{outline:3px solid var(--cool);outline-offset:3px}
+body{font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(50% 35% at 85% 0%,rgba(255,122,138,.22),transparent 70%),
+             radial-gradient(45% 35% at 0% 30%,rgba(169,156,255,.18),transparent 70%),
+             radial-gradient(60% 40% at 50% 110%,rgba(255,196,107,.12),transparent 70%)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+.wrap{max-width:460px;margin:0 auto;padding:22px 18px 60px}
+.screen{display:none}.screen.on{display:block;animation:fadein .5s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}}
 
-/* ===== 會隨作答變溫的背景 ===== */
-.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;transition:opacity 1.2s ease}
-.bg.cool{background:
-  radial-gradient(60% 50% at 15% 10%,#d9defc 0,transparent 70%),
-  radial-gradient(55% 45% at 90% 85%,#e4dbf7 0,transparent 70%),var(--mist)}
-.bg.warm{opacity:0;background:
-  radial-gradient(60% 50% at 15% 10%,#ffd9cc 0,transparent 70%),
-  radial-gradient(55% 45% at 90% 85%,#fbd0de 0,transparent 70%),#fbf1f4}
+/* ===== 開場：鎖定畫面 ===== */
+.lock{text-align:center;padding:26px 0 8px}
+.lk-date{font-size:14px;color:var(--sub);letter-spacing:.08em}
+.lk-time{font-size:76px;font-weight:300;letter-spacing:-.02em;line-height:1.05;margin-top:2px;font-variant-numeric:tabular-nums}
+.notifs{margin:22px auto 0;max-width:360px;display:grid;gap:10px}
+.notif{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;text-align:left;
+  background:rgba(255,255,255,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);
+  border-radius:18px;padding:11px 13px;opacity:0;animation:drop .6s cubic-bezier(.2,1.3,.4,1) forwards}
+.notif.n2{animation-delay:.9s}.notif.n1{animation-delay:.3s}
+@keyframes drop{from{opacity:0;transform:translateY(-16px) scale(.96)}to{opacity:1;transform:none}}
+.av{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--coral),var(--amber));display:grid;place-items:center;font-weight:700;font-size:16px;color:#2a1620}
+.notif b{display:block;font-size:14px}
+.notif span{font-size:14px;color:#ddd5ee}
+.notif em{font-style:normal;font-size:11.5px;color:var(--sub);align-self:start}
 
-.wrap{max-width:480px;margin:0 auto;padding:28px 20px 56px;position:relative}
-.screen{display:none}
-.screen.on{display:block}
+h1{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.4;margin-top:30px}
+h1 .hl{background:linear-gradient(90deg,var(--coral),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--sub);line-height:1.85;font-size:15px;margin-top:10px}
 
-/* ===== 開場：兩顆會靠近的光球 ===== */
-.hero{position:relative;height:230px;margin:6px 0 4px}
-.orb{position:absolute;top:50%;width:150px;height:150px;border-radius:50%;filter:blur(2px);mix-blend-mode:multiply;opacity:.9}
-.orb.o1{left:50%;background:radial-gradient(circle at 35% 35%,#ffc2a8,var(--warm) 70%);animation:o1 7s ease-in-out infinite}
-.orb.o2{left:50%;background:radial-gradient(circle at 35% 35%,#c9d1ff,var(--cool) 70%);animation:o2 7s ease-in-out infinite}
-@keyframes o1{0%,100%{transform:translate(-105%,-50%)}50%{transform:translate(-62%,-56%)}}
-@keyframes o2{0%,100%{transform:translate(5%,-50%)}50%{transform:translate(-38%,-44%)}}
-.hero .spark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;animation:spark 7s ease-in-out infinite}
-@keyframes spark{0%,30%,70%,100%{opacity:0;transform:translate(-50%,-50%) scale(.6)}50%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-
-h1{font-family:var(--hand);font-weight:700;font-size:38px;line-height:1.25;letter-spacing:.02em}
-.lead{color:var(--sub);line-height:1.85;font-size:15px;margin-top:12px}
-
-.panel{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:26px;padding:22px;margin-top:22px;box-shadow:0 18px 40px -22px rgba(70,40,110,.35)}
-.ptitle{font-family:var(--hand);font-weight:700;font-size:20px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mode{border:1.5px solid #e4dcef;border-radius:18px;padding:16px 10px 14px;text-align:center;cursor:pointer;background:#fff;transition:border-color .2s,transform .2s,background .2s}
-.mode svg{width:40px;height:40px;display:block;margin:0 auto 6px}
-.mode b{display:block;font-size:16px;font-family:var(--hand)}
-.mode span{font-size:12px;color:var(--sub)}
-.mode[aria-pressed="true"]{border-color:var(--warm);background:#fff4f7;transform:translateY(-2px)}
-label.f{display:block;font-size:13px;color:var(--sub);margin:16px 0 6px}
-input.t{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #e4dcef;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:18px;padding:16px;font-size:17px;font-weight:700;cursor:pointer;margin-top:20px;color:#fff;
-  background:linear-gradient(100deg,var(--cool),var(--warm) 60%,var(--peach));background-size:200% 100%;background-position:0 0;transition:background-position .6s,transform .15s;box-shadow:0 12px 26px -12px rgba(239,95,134,.7)}
-.btn:hover{background-position:100% 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:20px}
+.lbl{display:block;font-size:13px;color:var(--sub);margin:16px 0 8px}
+.lbl:first-child{margin-top:0}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{border:1.5px solid var(--line);background:var(--card2);border-radius:14px;padding:13px;font-weight:700;font-size:15px;transition:all .2s}
+.chip[aria-pressed="true"]{border-color:var(--coral);background:rgba(255,122,138,.14);color:#fff}
+input.t{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);font:inherit;font-size:15px;background:var(--card2);color:var(--ink)}
+input.t::placeholder{color:var(--dim)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:700;margin-top:20px;
+  color:#2a1620;background:linear-gradient(100deg,var(--coral),var(--amber));box-shadow:0 14px 30px -14px rgba(255,122,138,.8);text-decoration:none;transition:transform .15s,opacity .2s}
 .btn:active{transform:scale(.98)}
-.btn{text-decoration:none}
-.btn.line{margin-top:12px;background:#fff;color:var(--ink);border:1.5px solid #e4dcef;box-shadow:none}
-.facts{display:flex;justify-content:center;gap:18px;margin-top:16px;color:var(--sub);font-size:12.5px}
-.facts span{display:flex;align-items:center;gap:5px}
-.facts svg{width:15px;height:15px}
+.btn[disabled]{opacity:.35;cursor:not-allowed;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none;margin-top:12px}
+.hint{font-size:12.5px;color:var(--sub);text-align:center;margin-top:10px;min-height:18px}
+.facts{display:flex;justify-content:center;gap:16px;margin-top:14px;color:var(--dim);font-size:12.5px}
 
-/* ===== 題目 ===== */
-.qtop{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--sub)}
-.who{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}
-.who i{width:10px;height:10px;border-radius:50%;background:var(--a)}
-.steps{display:flex;gap:4px;margin:14px 0 26px}
-.steps i{flex:1;height:5px;border-radius:9px;background:#e4dcef;transition:background .4s}
-.steps i.done{background:linear-gradient(90deg,var(--cool),var(--warm))}
-.steps i.now{background:var(--warm);animation:blink 1.4s ease-in-out infinite}
-@keyframes blink{50%{opacity:.4}}
-.stage{position:relative;min-height:600px}
-.qcard{position:absolute;inset:0 0 auto 0}
-.qcard.in{animation:qin .45s cubic-bezier(.2,.8,.2,1) both}
-.qcard.out{animation:qout .3s ease both}
-.qcard.in.back{animation-name:qinb}
-.qcard.out.back{animation-name:qoutb}
-@keyframes qin{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
-@keyframes qout{to{opacity:0;transform:translateX(-40px)}}
-@keyframes qinb{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
-@keyframes qoutb{to{opacity:0;transform:translateX(40px)}}
-.dimchip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border-radius:99px;background:#fff;font-size:13px;font-weight:700;box-shadow:0 4px 14px -8px rgba(70,40,110,.4)}
-.dimchip svg{width:20px;height:20px}
-.qtext{font-family:var(--hand);font-size:23px;line-height:1.6;margin:14px 0 26px;min-height:74px}
-.scale{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
-.dotbtn{border:0;background:none;cursor:pointer;padding:6px;border-radius:50%;display:grid;place-items:center}
-.dotbtn span{display:block;border-radius:50%;border:2.5px solid var(--c);background:transparent;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s}
-.dotbtn:hover span{transform:scale(1.1)}
-.dotbtn[aria-pressed="true"] span{background:var(--c);transform:scale(1.15);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent)}
-.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-top:10px;padding:0 6px}
-.picked{text-align:center;margin-top:22px;font-family:var(--hand);font-size:18px;height:28px;color:var(--warm);transition:opacity .2s}
-.pop{animation:pop .35s ease}
-@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:none;opacity:1}}
-.back{display:inline-flex;align-items:center;gap:4px;background:none;border:0;color:var(--sub);font-size:14px;margin-top:8px;cursor:pointer;padding:6px 0}
-.back svg{width:16px;height:16px}
+/* ===== 題目：聊天室 ===== */
+.qbar{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:10px;position:sticky;top:0;z-index:5;
+  background:rgba(21,18,31,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin:-22px -18px 0;padding:14px 18px 10px}
+.qbar .bk{width:36px;height:36px;border-radius:50%;border:0;background:var(--card2);display:grid;place-items:center}
+.qbar .bk svg{width:18px;height:18px}
+.qh{display:flex;align-items:center;gap:10px}
+.qh .av{width:34px;height:34px;border-radius:11px;font-size:14px}
+.qh b{display:block;font-size:15px}
+.qh small{font-size:12px;color:var(--mint)}
+.qcount{font-size:12.5px;color:var(--sub);font-variant-numeric:tabular-nums}
+.prog{height:3px;background:var(--card2);margin:0 -18px;position:sticky;top:60px;z-index:5}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--amber));transition:width .5s ease}
 
-/* ===== 換人 ===== */
-.swap{text-align:center;padding:34px 10px 10px}
-.swap svg.ph{width:120px;height:120px;animation:sway 2.4s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
-.swap h2{font-family:var(--hand);font-size:26px;margin-top:14px}
+.chat{padding-top:18px;min-height:70vh}
+.stamp{text-align:center;font-size:12px;color:var(--sub);margin:4px 0 14px}
+.stamp span{background:var(--card2);padding:4px 12px;border-radius:99px}
+.typing{display:inline-flex;gap:4px;background:var(--card2);border-radius:18px 18px 18px 6px;padding:13px 15px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--sub);animation:ty 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.bub{max-width:88%;padding:14px 16px;line-height:1.75;font-size:16px;animation:pop .35s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.bub.in{background:var(--card2);border-radius:20px 20px 20px 6px}
+.bub.in .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;margin-bottom:6px}
+.bub.out{margin:14px 0 0 auto;background:linear-gradient(120deg,var(--coral),#ff9a7a);color:#2a1620;font-weight:500;border-radius:20px 20px 6px 20px}
+.read{text-align:right;font-size:11.5px;color:var(--sub);margin-top:5px;animation:pop .3s ease .35s both}
+.ask{font-size:13px;color:var(--sub);margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+.ask::after{content:"";flex:1;height:1px;background:var(--line)}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;text-align:left;width:100%;
+  background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:13px 14px;font-size:15px;line-height:1.65;
+  opacity:0;animation:optin .35s ease forwards;transition:border-color .2s,background .2s}
+.opt:hover{border-color:#5a4f7c}
+.opt .k{width:26px;height:26px;border-radius:8px;background:var(--card2);display:grid;place-items:center;font-size:12.5px;font-weight:700;color:var(--sub)}
+.opt[aria-pressed="true"]{border-color:var(--coral);background:rgba(255,122,138,.12)}
+.opt[aria-pressed="true"] .k{background:var(--coral);color:#2a1620}
+.opts.gone .opt{animation:out .25s ease forwards}
+@keyframes optin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes out{to{opacity:0;transform:translateY(6px)}}
 
 /* ===== 計算中 ===== */
-.calc{text-align:center;padding-top:110px}
-.beat{width:90px;height:90px;margin:0 auto;animation:beat 1s ease-in-out infinite}
-@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
-.calc p{font-family:var(--hand);font-size:20px;margin-top:22px}
-.calc small{display:block;color:var(--sub);margin-top:6px;font-size:13px;min-height:20px}
+.calc{text-align:center;padding-top:130px}
+.calc .typing{padding:16px 20px}.calc .typing i{width:10px;height:10px}
+.calc p{font-family:var(--serif);font-size:20px;margin-top:22px}
+.calc small{display:block;color:var(--sub);margin-top:8px;font-size:13px;min-height:20px}
 
 /* ===== 結果 ===== */
-.rtitle{text-align:center;font-family:var(--hand);font-size:18px;color:var(--sub)}
-.gauge{position:relative;width:250px;height:250px;margin:6px auto 0}
-.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
-.gauge .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.gauge .num{font-family:var(--hand);font-weight:700;font-size:78px;line-height:1}
-.gauge .unit{font-size:13px;color:var(--sub);margin-top:4px}
-.gauge .glow{position:absolute;inset:30px;border-radius:50%;filter:blur(30px);opacity:.35;z-index:-1}
-.status{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 0;font-family:var(--hand);font-size:22px;font-weight:700}
-.status i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 5px color-mix(in srgb,currentColor 18%,transparent)}
-.tagline{text-align:center;color:var(--sub);line-height:1.85;font-size:15px;margin:10px auto 0;max-width:34em}
+.rhead{text-align:center;padding-top:14px}
+.rhead .who{font-size:14px;color:var(--sub)}
+.big{font-family:var(--serif);font-weight:900;font-size:110px;line-height:1;margin-top:8px;
+  background:linear-gradient(180deg,#fff,var(--amber) 70%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.big small{font-size:18px;font-family:"Noto Sans TC";font-weight:500;-webkit-text-fill-color:var(--sub)}
+.pill{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 16px;border-radius:99px;font-weight:700;font-size:16px;border:1.5px solid currentColor}
+.pill i{width:9px;height:9px;border-radius:50%;background:currentColor}
+.rline{color:#ddd5ee;line-height:1.9;font-size:15px;margin:14px auto 0;max-width:30em}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .reveal.show{opacity:1;transform:none}
+.ctitle{font-family:var(--serif);font-size:19px;font-weight:900;margin-bottom:6px}
+.csub{font-size:13px;color:var(--sub);margin-bottom:6px}
 
-.drow{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed #e4dcef}
-.drow:last-child{border-bottom:0}
-.dic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#fff;box-shadow:0 4px 12px -6px rgba(70,40,110,.35)}
-.dic svg{width:22px;height:22px}
-.dname{font-weight:700;font-size:15px;display:flex;align-items:baseline;gap:6px}
-.dname small{font-weight:400;color:var(--sub);font-size:12px}
-.track{height:9px;border-radius:9px;background:#efe9f6;margin-top:7px;overflow:hidden}
-.track i{display:block;height:100%;width:0;border-radius:9px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
-.track+.track{margin-top:4px}
-.dval{text-align:right;min-width:58px}
-.dval b{font-family:var(--hand);font-size:24px}
-.lv{display:block;font-size:11.5px;font-weight:700;margin-top:2px}
-.lv.g{color:var(--good)} .lv.m{color:#c08516} .lv.w{color:var(--warn)}
-.legend{display:flex;gap:16px;font-size:12.5px;color:var(--sub);margin:-4px 0 6px}
-.legend span{display:flex;align-items:center;gap:5px}
-.legend i{width:10px;height:10px;border-radius:50%}
-.gapt{font-size:11.5px;font-weight:700;display:block;margin-top:2px}
+.radar{display:block;width:100%;max-width:330px;margin:0 auto}
+.radar .grid{fill:none;stroke:var(--line);stroke-width:1}
+.radar .axis{stroke:var(--line);stroke-width:1}
+.radar .shape{fill:rgba(255,122,138,.28);stroke:var(--coral);stroke-width:2.5;stroke-linejoin:round;transform-origin:160px 150px;transform:scale(0);transition:transform 1.2s cubic-bezier(.2,1.1,.3,1)}
+.radar.go .shape{transform:scale(1)}
+.radar text{font-size:13px;font-weight:700;fill:var(--ink);text-anchor:middle}
+.radar text.v{font-size:12px;fill:var(--amber);font-weight:500}
 
-.note{display:flex;gap:12px;align-items:flex-start;border-radius:18px;padding:14px 16px;margin-top:12px;line-height:1.8;font-size:14.5px}
-.note svg{width:22px;height:22px;flex:none;margin-top:2px}
-.note.up{background:#e8f6f0}
-.note.down{background:#fdecef}
-.note b{font-weight:700}
+.sig{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-top:1px dashed var(--line)}
+.sig b{font-size:15px}.sig b small{font-weight:400;color:var(--sub);font-size:12px;margin-left:6px}
+.sig .lv{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;align-self:center}
+.lv.g{background:rgba(111,227,181,.15);color:var(--mint)}
+.lv.m{background:rgba(255,196,107,.15);color:var(--amber)}
+.lv.w{background:rgba(255,122,138,.15);color:var(--coral)}
+.sig p{grid-column:1/-1;font-size:13.5px;color:var(--sub);line-height:1.75}
 
-.pyr{display:block;width:220px;margin:4px auto 0}
-.pyr .lay{fill:#ece5f4;transition:fill .6s}
-.pyr .lay.on{fill:url(#pg);animation:pulse 2.2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.75}}
-.pyr text{font-family:var(--hand);font-size:15px;font-weight:700;fill:#9a8cae;text-anchor:middle}
-.pyr text.on{fill:#fff}
-.pnote{text-align:center;font-size:14px;color:var(--sub);margin-top:10px;line-height:1.8}
+.note{display:flex;gap:12px;border-radius:16px;padding:14px 15px;margin-top:10px;line-height:1.8;font-size:14.5px;background:var(--card2)}
+.note .ic{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:900}
+.note.flag .ic{background:rgba(255,196,107,.18);color:var(--amber)}
 
-.mike{font-family:var(--hand);font-size:19px;line-height:1.85;position:relative;padding:8px 4px 0 4px}
-.mike .q{width:30px;height:30px;color:var(--warm);opacity:.5}
-.hook{font-family:var(--hand);font-weight:700;font-size:22px;line-height:1.5;margin-top:16px;padding-top:16px;border-top:1px dashed #e4dcef}
-.bridge{font-size:15px;line-height:1.9;margin-top:10px;color:var(--sub)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:12px;position:relative}
+.steps::before{content:"";position:absolute;left:8%;right:8%;top:13px;height:2px;background:var(--line)}
+.st{text-align:center;position:relative;font-size:12.5px;color:var(--dim)}
+.st i{display:block;width:12px;height:12px;border-radius:50%;background:var(--card2);border:2px solid var(--line);margin:7px auto 8px}
+.st.past i{background:#7a5a72;border-color:#7a5a72}.st.past{color:var(--sub)}
+.st.on{color:var(--coral);font-weight:700}
+.st.on i{width:26px;height:26px;margin:0 auto 1px;background:linear-gradient(135deg,var(--coral),var(--amber));border:0;box-shadow:0 0 0 6px rgba(255,122,138,.18);animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 10px rgba(255,122,138,.05)}}
+.stnote{font-size:14px;color:#ddd5ee;line-height:1.8;margin-top:14px;text-align:center}
+
+.quote{font-family:var(--serif);font-size:18px;line-height:1.9}
+.quote::before{content:"“";display:block;font-size:44px;line-height:.6;color:var(--coral);margin-bottom:6px}
+.hook{font-family:var(--serif);font-weight:900;font-size:22px;line-height:1.55;margin-top:18px;padding-top:18px;border-top:1px dashed var(--line)}
+.bridge{font-size:15px;line-height:1.9;margin-top:8px;color:var(--sub)}
 .fine{text-align:center;font-size:12.5px;color:var(--sub);margin-top:10px}
-.share{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--sub);font-size:13px;margin-top:22px;text-align:center}
-.share svg{width:18px;height:18px}
-
-
-/* ===== 每題插圖 ===== */
-.ill{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);border-radius:24px;margin-bottom:16px;overflow:hidden;box-shadow:0 14px 30px -22px rgba(70,40,110,.45)}
-.ill svg{display:block;width:100%;height:auto}
-.ill .bob{animation:bob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-@keyframes bob{50%{transform:translateY(-3px) scaleY(1.02)}}
-.ill .float,.ill .float2,.ill .float3{animation:fl 3s ease-in-out infinite}
-.ill .float2{animation-delay:.6s}.ill .float3{animation-delay:1.2s}
-@keyframes fl{50%{translate:0 -6px}}
-.ill .twinkle{animation:tw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes tw{50%{opacity:.3;scale:.7}}
-.ill .pop,.ill .pop2{animation:ip .6s cubic-bezier(.3,1.5,.5,1) both .15s;transform-box:fill-box;transform-origin:50% 100%}
-.ill .pop2{animation-delay:.45s}
-@keyframes ip{from{opacity:0;scale:.5}}
-.ill .drift{animation:dr 5s ease-in-out infinite}
-@keyframes dr{50%{translate:6px 0}}
-.ill .fade{animation:fd 2.6s ease-in-out infinite}
-@keyframes fd{50%{opacity:.35}}
-.ill .beat{animation:bt 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes bt{0%,100%{scale:1}20%{scale:1.2}40%{scale:1}}
-.ill .rain{animation:rn 1.2s linear infinite}
-@keyframes rn{from{translate:0 -4px;opacity:1}to{translate:-3px 8px;opacity:0}}
-.ill .wave{animation:fd 1.4s ease-in-out infinite}
-.ill .tilt{animation:tl 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes tl{50%{rotate:6deg}}
-.ill .seesaw{animation:ss 4s ease-in-out infinite;transform-box:view-box;transform-origin:160px 148px}
-@keyframes ss{0%,100%{rotate:-4deg}50%{rotate:4deg}}
-.ill .zz{animation:fl 2.6s ease-in-out infinite}
-.ill .flag{animation:tl 1.6s ease-in-out infinite;transform-origin:left center}
-.ill .sun{animation:sn 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes sn{0%{opacity:.2;scale:.7}40%,100%{opacity:1;scale:1}}
-.ill .apartL{animation:al 3s ease-in-out infinite}.ill .apartR{animation:ar 3s ease-in-out infinite}
-@keyframes al{0%{translate:20px 0}40%,100%{translate:-14px 0}}
-@keyframes ar{0%{translate:-20px 0}40%,100%{translate:14px 0}}
-.ill .fall{animation:fa 3.4s ease-in infinite}
-@keyframes fa{from{translate:0 -10px;opacity:0}20%{opacity:1}to{translate:8px 60px;opacity:0}}
-
-
-/* ===== 背景音樂按鈕 ===== */
-.music{position:fixed;bottom:18px;right:16px;z-index:20;width:44px;height:44px;border-radius:50%;border:1px solid #fff;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -10px rgba(70,40,110,.5);color:var(--warm)}
-.music svg{width:22px;height:22px}
-.music .off{display:none}
-.music[aria-pressed="false"]{color:var(--sub)}
-.music[aria-pressed="false"] .on{display:none}
-.music[aria-pressed="false"] .off{display:block}
-.music.playing::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--warm);opacity:.5;animation:ring 2.4s ease-out infinite}
-@keyframes ring{from{transform:scale(.9);opacity:.5}to{transform:scale(1.35);opacity:0}}
+.share{text-align:center;color:var(--sub);font-size:13px;margin-top:22px;line-height:1.8}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
+  .notif,.opt{opacity:1}.reveal{opacity:1;transform:none}.radar .shape{transform:none}
 }
-@media (max-width:380px){h1{font-size:32px}.qtext{font-size:22px}.gauge{width:220px;height:220px}.gauge .num{font-size:66px}}
-/* ===== 曖昧測驗新增 ===== */
-.sel-lbl{font-size:13px;color:var(--sub);margin:16px 0 8px;display:block}
-.sel-lbl:first-child{margin-top:0}
-.modes.g2 .mode{padding:12px 10px}
-.mode.boy[aria-pressed="true"]{border-color:var(--cool);background:#f2f4ff}
-.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
-.hint2{font-size:12.5px;color:var(--sub);margin-top:8px;min-height:18px;text-align:center}
-.curve{display:block;width:100%;max-width:340px;margin:2px auto 0}
-.curve text{font-family:var(--hand);font-size:13px;font-weight:700;fill:#9a8cae;text-anchor:middle}
-.curve text.on{fill:var(--warm)}
-.curve .dot{fill:#ece5f4}
-.curve .dot.past{fill:#f6b8c8}
-.curve .dot.on{fill:url(#pg);animation:pulse 2.2s ease-in-out infinite}
-.note.flag{background:#fff6e6}
+@media (max-width:370px){h1{font-size:26px}.lk-time{font-size:64px}.big{font-size:92px}}
 </style>
 </head>
 <body>
-<div class="bg cool"></div>
-<div class="bg warm" id="bgWarm"></div>
-
-<!-- 共用圖示 -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d8ff0"/><stop offset=".6" stop-color="#ef5f86"/><stop offset="1" stop-color="#ff9f7c"/></linearGradient>
-    <symbol id="i-attr" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19.5 3.5v3M18 5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-    <symbol id="i-inter" viewBox="0 0 24 24"><path d="M4 5h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3.5 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18 9h2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-1v2.5L16 17h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-    <symbol id="i-emp" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="15" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-    <symbol id="i-eq" viewBox="0 0 24 24"><path d="M2 9c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5-1M2 15c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-com" viewBox="0 0 24 24"><circle cx="9" cy="14" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="15" cy="14" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 4l2-2 2 2-2 2z" fill="currentColor"/></symbol>
-    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 16 12 21 12 21z"/></symbol>
-    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v5M12 18v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 18v-5c0-4 2-7 6-8l1 2c-2 .8-3 2.4-3 4h3v7zm9 0v-5c0-4 2-7 6-8l1 2c-2 .8-3 2.4-3 4h3v7z" fill="currentColor"/></symbol>
-    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 7l1.5-3h5L16 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-  </defs>
-</svg>
-
-<button class="music" id="musicBtn" aria-pressed="true" aria-label="背景音樂">
-  <svg class="on" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/></svg>
-  <svg class="off" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-</button>
 <div class="wrap">
 
-  <!-- 開始 -->
+  <!-- 開場 -->
   <section class="screen on" id="s-start">
-    <div class="hero" aria-hidden="true">
-      <div class="orb o1"></div><div class="orb o2"></div>
-      <svg class="spark" width="44" height="44" viewBox="0 0 24 24" style="color:#fff"><use href="#i-heart" fill="#fff"/></svg>
+    <div class="lock" aria-hidden="true">
+      <div class="lk-date" id="lkDate"></div>
+      <div class="lk-time">23:47</div>
+      <div class="notifs">
+        <div class="notif n1"><div class="av" id="av1">？</div><div><b class="nm">對方</b><span>在幹嘛？</span></div><em>現在</em></div>
+        <div class="notif n2"><div class="av" id="av2">？</div><div><b class="nm">對方</b><span>今天好累喔⋯你呢</span></div><em>3 分鐘前</em></div>
+      </div>
     </div>
-    <h1>你們之間，<br>到底有沒有機會？</h1>
-    <p class="lead">15 題，想著那個讓你心動、正在觀察的人作答。<br>測出你們的曖昧指數，和對方釋放的五種訊號。</p>
+    <h1>那個讓你心動的人，<br><span class="hl">到底有沒有意思？</span></h1>
+    <p class="lead">12 個曖昧時最常遇到的情境，<br>選出最接近你們的那一個，測出你們的曖昧指數。</p>
 
-    <div class="panel">
-      <span class="sel-lbl">你是</span>
-      <div class="modes g2" id="selMe">
-        <button class="mode boy" data-v="m" aria-pressed="false"><b>男生</b></button>
-        <button class="mode" data-v="f" aria-pressed="false"><b>女生</b></button>
+    <div class="card">
+      <span class="lbl">你是</span>
+      <div class="chips" id="selMe">
+        <button class="chip" data-v="m" aria-pressed="false">男生</button>
+        <button class="chip" data-v="f" aria-pressed="false">女生</button>
       </div>
-      <span class="sel-lbl">你想測的對象是</span>
-      <div class="modes g2" id="selTh">
-        <button class="mode boy" data-v="m" aria-pressed="false"><b>男生</b></button>
-        <button class="mode" data-v="f" aria-pressed="false"><b>女生</b></button>
+      <span class="lbl">你想測的對象是</span>
+      <div class="chips" id="selTh">
+        <button class="chip" data-v="m" aria-pressed="false">男生</button>
+        <button class="chip" data-v="f" aria-pressed="false">女生</button>
       </div>
-      <label class="f" for="nB">對方的代號（選填）</label>
+      <label class="lbl" for="nB">對方的代號（選填）</label>
       <input class="t" id="nB" maxlength="8" placeholder="例如：小A" autocomplete="off">
-      <button class="btn" id="go" disabled>開始測驗</button>
-      <div class="hint2" id="goHint">先選你是誰、想測的對象是誰</div>
-      <div class="facts">
-        <span><svg><use href="#i-list"/></svg>15 題</span>
-        <span><svg><use href="#i-clock"/></svg>約 2 分鐘</span>
-        <span><svg><use href="#i-lock"/></svg>不記錄個人資料</span>
-      </div>
+      <button class="btn" id="go" disabled>打開對話</button>
+      <div class="hint" id="goHint">先選你是誰、想測的對象是誰</div>
+      <div class="facts"><span>12 個情境</span><span>約 3 分鐘</span><span>不記錄個人資料</span></div>
     </div>
   </section>
 
   <!-- 題目 -->
   <section class="screen" id="s-q">
-    <div class="qtop"><span class="who">曖昧指數測驗</span><span id="cnt"></span></div>
-    <div class="steps" id="steps"></div>
-    <div class="stage" id="stage"></div>
-    <button class="back" id="prev"><svg><use href="#i-back"/></svg>上一題</button>
+    <div class="qbar">
+      <button class="bk" id="prev" aria-label="上一題"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="qh"><div class="av" id="qAv">？</div><div><b id="qName">對方</b><small>曖昧中</small></div></div>
+      <div class="qcount" id="qCount"></div>
+    </div>
+    <div class="prog"><i id="progFill"></i></div>
+    <div class="chat" id="chat"></div>
   </section>
 
   <!-- 計算中 -->
   <section class="screen" id="s-calc">
     <div class="calc">
-      <svg class="beat" viewBox="0 0 24 24"><use href="#i-heart" fill="url(#g1)"/></svg>
-      <p>正在解讀對方的訊號</p>
+      <div class="typing"><i></i><i></i><i></i></div>
+      <p id="calcName">對方正在輸入中⋯</p>
       <small id="calcTxt"></small>
     </div>
   </section>
@@ -328,70 +226,155 @@ input.t{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #e4dc
 </div>
 
 <script>
-// ===== 五種訊號 × 3 題（r = 反向題）=====
+// ===== 五種訊號 =====
 var DIMS = [
-  {k:'act',   name:'主動度', en:'誰先開口', ic:'inter', c:'#ef5f86'},
-  {k:'care',  name:'在意度', en:'記不記得你', ic:'emp', c:'#ff8f6b'},
-  {k:'only',  name:'專屬感', en:'特別待遇', ic:'attr', c:'#a77de0'},
-  {k:'move',  name:'推進度', en:'往前一步', ic:'com', c:'#5aa6d8'},
-  {k:'steady',name:'心安度', en:'不用一直猜', ic:'eq', c:'#3fae8c'}
+  {k:'act',   name:'主動度', en:'誰先開口',   c:'#ff7a8a'},
+  {k:'care',  name:'在意度', en:'記不記得你', c:'#ffc46b'},
+  {k:'only',  name:'專屬感', en:'特別待遇',   c:'#a99cff'},
+  {k:'move',  name:'推進度', en:'往前一步',   c:'#7cc4ff'},
+  {k:'steady',name:'心安度', en:'不用一直猜', c:'#6fe3b5'}
 ];
-// 題目依「對方是男生／女生」而不同；素材整理自 PTT Boy-Girl、Dcard 感情板、Threads 上大家最在意的曖昧訊號與雷點
+
+// ===== 情境題（s：分數 0–3；f：選到時的特別提醒）=====
+// 題材整理自 PTT Boy-Girl、Dcard 感情板、Threads 上大家對曖昧最在意、最討厭的狀況
 var QF = [ // 對象是女生
-  {d:'act',   t:'她會在下班、放假這種自己的時間主動找我，不是只有上班摸魚時才聊。'},
-  {d:'care',  t:'她記得我隨口提過的小事，例如我不吃什麼、最近在忙什麼。'},
-  {d:'only',  t:'她願意跟我單獨出去，不一定要拉其他朋友一起。'},
-  {d:'move',  t:'我們開始會講電話或視訊，不只停在傳文字。'},
-  {d:'steady',t:'跟她聊天，我常常要反覆猜她一句「哈哈」到底是什麼意思。', r:1},
-  {d:'act',   t:'我約她，她會爽快答應；就算剛好沒空，也會主動提另一個時間。'},
-  {d:'care',  t:'她會好奇我的事：過去的感情、對未來的想法、家裡的狀況。'},
-  {d:'only',  t:'看到我跟其他女生互動比較多，她會酸一下或多問兩句。'},
-  {d:'move',  t:'她會讓我認識她的朋友，或在朋友面前提到我。'},
-  {d:'steady',t:'她回訊息忽冷忽熱，熱的時候秒回，冷的時候一整天沒消息。', r:1},
-  {d:'act',   t:'我們的對話，幾乎都是我先開口、我在找話題。', r:1},
-  {d:'care',  t:'她通常是需要幫忙（接送、修東西、陪她辦事）的時候才會想到我。', r:1},
-  {d:'only',  t:'她會很自然地跟我聊其他人追她、約她的事，好像我只是朋友。', r:1},
-  {d:'steady',t:'她常用「剛剛在忙」「手機沒電」帶過，已讀好幾個小時才回。', r:1},
-  {d:'move',  t:'我們聊過「下次一起去…」，而且後來真的有一起去。'}
+  {d:'act', at:'週五 21:30', q:'下班後你滑著手機。這一週，你們的聊天通常是怎麼開始的？', o:[
+    {t:'她傳來一張晚餐照：「你吃了沒？」', s:3},
+    {t:'我先傳，但她會接話，還會丟新話題回來', s:2},
+    {t:'我先傳，她回得很短，聊幾句就斷', s:1},
+    {t:'我不傳的話，這週大概就不會聊了', s:0}]},
+  {d:'care', at:'週二 12:10', q:'上週你隨口提過最近在準備一個很重要的考試。今天午休聊天時，她⋯', o:[
+    {t:'主動問：「欸你那個考試準備得怎樣？」', s:3},
+    {t:'等你提起，她才想起來，還多問了幾句', s:2},
+    {t:'你提起後，她回一句「加油」', s:1},
+    {t:'她完全不記得有這件事', s:0}]},
+  {d:'only', at:'週三 20:15', q:'你約她週六去看一個展覽，她的回覆最接近⋯', o:[
+    {t:'「好啊！」然後很快跟你敲定時間地點', s:3},
+    {t:'「那天有事耶，下週六可以嗎？」', s:2},
+    {t:'「好啊，要不要也找小美一起？」', s:1},
+    {t:'「再看看～」之後就沒下文了', s:0}]},
+  {d:'move', at:'週三 23:20', q:'聊到很晚，你問：「要不要直接打給妳？」她⋯', o:[
+    {t:'沒回字，直接打過來了', s:3},
+    {t:'「好啊，等我一下～」', s:2},
+    {t:'「打字就好啦，我室友在」', s:1},
+    {t:'「好晚了我要睡了」，然後就沒再回', s:0}]},
+  {d:'steady', at:'週一 10:00', q:'回想這一週，她回你訊息的節奏比較像⋯', o:[
+    {t:'大致穩定，忙的時候會先說一聲', s:3},
+    {t:'有快有慢，但不會讓我不安', s:2},
+    {t:'一下秒回、一下消失半天，我開始會猜', s:1},
+    {t:'常常隔好幾個小時，再回一句「剛剛在忙」', s:0, f:'「剛剛在忙」偶爾是真的，常常就是一種委婉。觀察她忙完之後，會不會主動回來找你。'}]},
+  {d:'care', at:'週四 19:40', q:'你今天心情很差，只傳了一句：「今天好累。」她⋯', o:[
+    {t:'問你發生什麼事，耐心聽你講完', s:3},
+    {t:'安慰你幾句，然後聊別的讓你分心', s:2},
+    {t:'丟一個拍拍的貼圖', s:1},
+    {t:'已讀，隔天才回', s:0}]},
+  {d:'only', at:'週六 23:05', q:'你發了一則限動：跟一群朋友出去玩，裡面有其他女生。她⋯', o:[
+    {t:'私訊問「那個女生是誰～」，語氣有點酸', s:3},
+    {t:'回你限動「看起來好好玩喔」', s:2},
+    {t:'有看，但沒有任何反應', s:1},
+    {t:'她反而跟你分享最近有哪個男生在追她', s:0, f:'她很自然地跟你聊其他追求者，代表她可能把你放在「可以分享心事的朋友」位置。'}]},
+  {d:'act', at:'週日 16:00', q:'最近一個月，你們見面通常是誰提議的？', o:[
+    {t:'她也會主動約，有時候還是她排的行程', s:3},
+    {t:'大多是我約，她幾乎都會答應', s:2},
+    {t:'我約三次，她大概答應一次', s:1},
+    {t:'都是我約，而且常常被婉拒', s:0}]},
+  {d:'move', at:'約會結束 22:30', q:'第二次單獨見面結束，你們各自回家。接下來⋯', o:[
+    {t:'她先傳：「今天很開心！下次去吃⋯」', s:3},
+    {t:'你傳「今天很開心」，她熱情地回，還聊了一陣子', s:2},
+    {t:'你傳了，她回「我也是」就結束', s:1},
+    {t:'你傳了，她隔天才回', s:0}]},
+  {d:'care', at:'週一 08:30', q:'想一想，她最近一次「主動」找你，是為了什麼？', o:[
+    {t:'想約我出去', s:3},
+    {t:'分享她生活裡發生的事、看到的好笑東西', s:2},
+    {t:'需要幫忙：載她、修東西、陪她去辦事', s:1, f:'她多半是需要幫忙時才找你。小心這段曖昧，正慢慢滑向「工具人」。'},
+    {t:'想不起來她上次主動找我是什麼時候', s:0}]},
+  {d:'move', at:'週五 19:00', q:'她的朋友對你的態度是⋯', o:[
+    {t:'她朋友會開我們玩笑，好像都知道我', s:3},
+    {t:'她會在朋友面前自然地提到我', s:2},
+    {t:'她朋友好像不太知道我是誰', s:1},
+    {t:'她好像刻意不讓別人知道我們在聊', s:0}]},
+  {d:'steady', at:'現在', q:'最後，想到她的時候，你心裡最接近哪種感覺？', o:[
+    {t:'安心。我知道她對我是有意思的', s:3},
+    {t:'期待，但偶爾會不太確定', s:2},
+    {t:'一直在猜，一句「哈哈」都要想半天', s:1},
+    {t:'有點累，好像一直是我一個人在撐', s:0}]}
 ];
 var QM = [ // 對象是男生
-  {d:'act',   t:'他會在下班、放假這種自己的時間主動找我，不是只有上班摸魚時才聊。'},
-  {d:'care',  t:'他記得我說過的小事，例如我的生日、我喜歡喝的飲料。'},
-  {d:'only',  t:'就算不順路，他也願意來接我、送我回家。'},
-  {d:'move',  t:'他會主動打電話或視訊，不只停在傳文字。'},
-  {d:'steady',t:'跟他相處，我常常要靠猜，才知道他到底是什麼意思。', r:1},
-  {d:'act',   t:'他會主動約我，而且是有計畫的約（晚餐、看電影、出遊），不是臨時問「在幹嘛」。'},
-  {d:'care',  t:'我心情不好時他察覺得到，也願意花時間陪我聊，不只丟一句「早點睡」。'},
-  {d:'only',  t:'看到我跟其他男生比較好，他會有點吃醋，雖然嘴上不承認。'},
-  {d:'move',  t:'他會讓我認識他的朋友，或不避諱在朋友面前跟我互動。'},
-  {d:'steady',t:'他忽冷忽熱，熱的時候很甜，冷的時候像沒認識過一樣。', r:1},
-  {d:'act',   t:'我們的對話，大部分都是我先傳訊息，他才回。', r:1},
-  {d:'care',  t:'他跟我聊天時，大多在講他自己，很少問我的事。', r:1},
-  {d:'only',  t:'他身邊有「乾妹妹」或還在密切聯絡的前任，而且他覺得沒什麼。', r:1},
-  {d:'steady',t:'他大多在深夜或無聊的時候才找我，白天幾乎沒消息。', r:1},
-  {d:'move',  t:'我們聊過「下次一起去…」，而且後來真的有一起去。'}
+  {d:'act', at:'週五 21:30', q:'下班後你滑著手機。這一週，你們的聊天通常是怎麼開始的？', o:[
+    {t:'他下班就傳：「到家了嗎？今天怎麼樣？」', s:3},
+    {t:'我先傳，但他會接話，還會丟新話題回來', s:2},
+    {t:'他只在上班摸魚時聊，下班就安靜了', s:1},
+    {t:'大多是半夜，他才傳一句「睡了沒」', s:0, f:'只在深夜或無聊時出現，比較像是在填補空檔，不一定是想認真了解妳。'}]},
+  {d:'care', at:'週二 12:10', q:'上週你說過最愛某家的飲料。今天見面時，他⋯', o:[
+    {t:'手上就拿著那一杯：「幫妳買的。」', s:3},
+    {t:'聊天時記得提起，說下次要去買', s:2},
+    {t:'不記得，但妳說了他會記下來', s:1},
+    {t:'完全沒印象，還推薦妳喝別家', s:0}]},
+  {d:'only', at:'週三 20:15', q:'下班遇到大雨，妳隨口跟他說忘了帶傘。他⋯', o:[
+    {t:'「我去載妳」，就算完全不順路', s:3},
+    {t:'問妳要不要叫車，提醒妳到家說一聲', s:2},
+    {t:'回「好慘哈哈」', s:1},
+    {t:'沒回', s:0}]},
+  {d:'move', at:'週三 23:20', q:'你們聊得正開心，他⋯', o:[
+    {t:'直接打電話來：「打字太慢了」', s:3},
+    {t:'問妳：「可以打給妳嗎？」', s:2},
+    {t:'一直打字聊到很晚，但從沒打過電話', s:1},
+    {t:'聊到一半突然不見', s:0}]},
+  {d:'steady', at:'週一 10:00', q:'回想這一週，他回妳訊息的節奏比較像⋯', o:[
+    {t:'大致穩定，忙的時候會先說一聲', s:3},
+    {t:'有快有慢，但不會讓我不安', s:2},
+    {t:'熱的時候很甜，冷的時候像沒認識過', s:1},
+    {t:'常常消失好幾天，再若無其事出現', s:0}]},
+  {d:'care', at:'週四 19:40', q:'妳今天心情很差，只傳了一句：「今天好累。」他⋯', o:[
+    {t:'問妳發生什麼事，耐心聽妳講完', s:3},
+    {t:'安慰妳幾句，然後聊別的讓妳分心', s:2},
+    {t:'回一句「早點睡」', s:1},
+    {t:'已讀，隔天才回', s:0}]},
+  {d:'only', at:'週六 23:05', q:'妳發了一則限動：跟一群朋友出去玩，裡面有其他男生。他⋯', o:[
+    {t:'私訊問「那是誰」，嘴上說沒事但明顯在意', s:3},
+    {t:'回妳限動開玩笑', s:2},
+    {t:'有看，但沒有任何反應', s:1},
+    {t:'他反而跟妳聊他的「乾妹妹」有多可愛', s:0, f:'乾妹妹、紅顏知己、還在聯絡的前任，是 Dcard、PTT 上最常見的交往地雷之一，曖昧期就值得問清楚。'}]},
+  {d:'act', at:'週日 16:00', q:'最近一個月，你們見面通常是怎麼約成的？', o:[
+    {t:'他主動約，而且有計畫：訂好位、排好行程', s:3},
+    {t:'他會約，但多半是臨時問「要不要出來」', s:2},
+    {t:'大多是我約，他會答應', s:1},
+    {t:'我約他，常常得到「再看看」', s:0}]},
+  {d:'move', at:'約會結束 22:30', q:'第二次單獨見面結束。接下來⋯', o:[
+    {t:'他送我到家，還約好了下一次', s:3},
+    {t:'各自回家，他傳訊息確認我到家', s:2},
+    {t:'各自回家，之後沒特別聯絡', s:1},
+    {t:'之後好幾天都沒消息', s:0}]},
+  {d:'care', at:'週一 08:30', q:'他找妳聊天的時候，通常是⋯', o:[
+    {t:'會問我的事，對我的想法很好奇', s:3},
+    {t:'有來有往，我們各說各的', s:2},
+    {t:'大多在講他自己，很少問我', s:1, f:'他很少問妳的事。真正有興趣的人，會想了解妳，而不只是想被妳聽。'},
+    {t:'只在他無聊、需要人陪的時候才找我', s:0}]},
+  {d:'move', at:'週五 19:00', q:'他的朋友對妳的態度是⋯', o:[
+    {t:'他會帶我認識朋友，大家好像都知道我', s:3},
+    {t:'他會在朋友面前自然地提到我', s:2},
+    {t:'他朋友好像不太知道我是誰', s:1},
+    {t:'他好像刻意不讓別人知道我們在聊', s:0}]},
+  {d:'steady', at:'現在', q:'最後，想到他的時候，妳心裡最接近哪種感覺？', o:[
+    {t:'安心。我知道他對我是有意思的', s:3},
+    {t:'期待，但偶爾會不太確定', s:2},
+    {t:'一直在猜他到底是什麼意思', s:1},
+    {t:'有點累，好像一直是我一個人在撐', s:0}]}
 ];
-var OPTS = ['完全不符合','不太符合','普通，說不上來','還蠻符合的','完全符合'];
-var OPTC = ['#7d8ff0','#a08be6','#c487c4','#e8708f','#ef5f86'];
-var OPTS_SIZE = [30,36,42,48,56];
 
-// ===== 文案（{P} 會換成「她／他」）=====
+// ===== 結果文案（{P}=她/他，{Y}=你/妳）=====
 var STATUS = [
-  {min:80, name:'雙向奔赴中', chance:'很高', color:'#3fae8c',
-   line:'{P}的回應不只是禮貌，而是在主動靠近你。你們缺的，可能只是一個把話說清楚的時機。'},
-  {min:60, name:'升溫觀察中', chance:'有機會', color:'#d39320',
-   line:'好感是真的，但{P}還在觀察你。這個階段節奏比速度重要，太急反而會把對方推遠。'},
-  {min:40, name:'模糊拉扯中', chance:'說不準', color:'#5b7fd8',
-   line:'時好時壞的訊號，讓你很難判斷。可能是{P}還沒想清楚，也可能是你一個人在加溫。'},
-  {min:0,  name:'單向付出中', chance:'偏低', color:'#e2566a',
-   line:'目前大部分的力氣是你在出。這不代表你不夠好，只是你還沒被{P}放到重要的位置。'}
+  {min:80, name:'雙向奔赴中', chance:'很高', color:'#6fe3b5', line:'{P}的回應不只是禮貌，而是在主動靠近{Y}。{Y}們缺的，可能只是一個把話說清楚的時機。'},
+  {min:60, name:'升溫觀察中', chance:'有機會', color:'#ffc46b', line:'好感是真的，但{P}還在觀察{Y}。這個階段節奏比速度重要，太急反而會把對方推遠。'},
+  {min:40, name:'模糊拉扯中', chance:'說不準', color:'#7cc4ff', line:'時好時壞的訊號，讓{Y}很難判斷。可能是{P}還沒想清楚，也可能是{Y}一個人在加溫。'},
+  {min:0,  name:'單向付出中', chance:'偏低', color:'#ff7a8a', line:'目前大部分的力氣是{Y}在出。這不代表{Y}不夠好，只是{Y}還沒被{P}放到重要的位置。'}
 ];
 var DIMTXT = {
-  act:{g:'{P}會主動靠近你，這段曖昧不是你一個人在撐。',m:'{P}有回應，但主動的多半還是你，熱度還不平均。',w:'幾乎都是你在開口、你在約。曖昧拖久了，很容易變成單戀。'},
-  care:{g:'{P}記得你、也想了解你，這是好感最誠實的證據。',m:'{P}對你有基本的關心，但還沒深入到想真正認識你。',w:'{P}很少把心思放在你身上，你在{P}心裡的位置，可能比你想的淺。'},
-  only:{g:'你享有別人沒有的特別待遇，你在{P}心中是不一樣的。',m:'{P}對你不錯，但你還分不清這是喜歡，還是{P}本來就對人好。',w:'你跟其他人的待遇差不多，{P}身邊甚至可能有更靠近的人。'},
-  move:{g:'你們不只是聊天，而是開始走進彼此的生活。',m:'聊得來，但一直停在同一個位置，缺一個讓關係升溫的契機。',w:'你們的互動停在文字裡，現實生活的交集還太少。'},
-  steady:{g:'跟{P}相處你是安心的，不需要一直猜。',m:'偶爾忽冷忽熱讓你有點不安，但還在可以理解的範圍。',w:'你花了很多力氣在猜{P}的心。這種消耗，本身就是一個訊號。'}
+  act:{g:'{P}會主動靠近{Y}，這段曖昧不是{Y}一個人在撐。',m:'{P}有回應，但主動的多半還是{Y}，熱度還不平均。',w:'幾乎都是{Y}在開口、{Y}在約。曖昧拖久了，很容易變成單戀。'},
+  care:{g:'{P}記得{Y}、也想了解{Y}，這是好感最誠實的證據。',m:'{P}對{Y}有基本的關心，但還沒深入到想真正認識{Y}。',w:'{P}很少把心思放在{Y}身上，{Y}在{P}心裡的位置，可能比想像中淺。'},
+  only:{g:'{Y}享有別人沒有的特別待遇，在{P}心中是不一樣的。',m:'{P}對{Y}不錯，但還分不清這是喜歡，還是{P}本來就對人好。',w:'{Y}跟其他人的待遇差不多，{P}身邊甚至可能有更靠近的人。'},
+  move:{g:'{Y}們不只是聊天，而是開始走進彼此的生活。',m:'聊得來，但一直停在同一個位置，缺一個讓關係升溫的契機。',w:'{Y}們的互動停在文字裡，現實生活的交集還太少。'},
+  steady:{g:'跟{P}相處{Y}是安心的，不需要一直猜。',m:'偶爾忽冷忽熱讓{Y}有點不安，但還在可以理解的範圍。',w:'{Y}花了很多力氣在猜{P}的心。這種消耗，本身就是一個訊號。'}
 };
 var MIKE = {
   act:'主動不是越多越好，節奏比速度重要。先停一拍，看對方會不會往前走半步。',
@@ -400,432 +383,197 @@ var MIKE = {
   move:'關係不是靠追，是靠設計體驗。與其每天多聊幾句，不如一起完成一件事，創造一段共同的回憶。',
   steady:'真正的好感會讓人安心，不會讓你一直猜。如果你已經很累，該問的不是對方怎麼想，而是你想被怎麼對待。'
 };
-// 特別提醒：這幾題答「符合」時出現（題目索引 → 文案）
-var FLAGS = {
-  f:{11:'她多半是需要幫忙時才找你。小心這段曖昧，正慢慢滑向「工具人」。',
-     12:'她很自然地跟你聊其他追求者，代表她可能把你放在「可以分享心事的朋友」位置。',
-     13:'「剛剛在忙」偶爾是真的，常常就是一種委婉。看她忙完之後，會不會主動回來找你。'},
-  m:{11:'他很少問你的事。真正有興趣的人，會想了解你，而不只是想被你聽。',
-     12:'還在密切聯絡的乾妹妹或前任，是 Dcard、PTT 上最常見的交往地雷之一，曖昧期就值得問清楚。',
-     13:'只在深夜或無聊時出現，比較像是在填補空檔，不一定是想認真了解你。'}
-};
 var CURVE = ['觀察','靠近','互動','分享','共創','承諾'];
 var CURVE_TXT = [
-  '你們還在互相觀察，{P}對你的認識還不夠多。',
+  '{Y}們還在互相觀察，{P}對{Y}的認識還不夠多。',
   '有一點靠近了，但還沒建立穩定的互動節奏。',
-  '你們有固定的互動，下一步是讓{P}認識更真實的你。',
+  '{Y}們有固定的互動，下一步是讓{P}認識更真實的{Y}。',
   '開始分享彼此的生活，好感正在往「喜歡」走。',
-  '你們有了共同的回憶，關係正在升溫，缺的是一個明確的時機。',
+  '{Y}們有了共同的回憶，關係正在升溫，缺的是一個明確的時機。',
   '訊號很明確了。比起繼續猜，現在更適合把話說清楚。'
 ];
+var CALC = ['整理{P}主動找{Y}的次數⋯','比對在意與專屬感⋯','檢查關係有沒有在往前⋯','確認{Y}需不需要再猜⋯'];
 var BOOK_URL = 'love-booking.html';
-var CALC = ['整理對方的主動程度…','比對在意與專屬感…','檢查關係有沒有在往前…','確認你需不需要再猜…'];
-var IW='#f4859f', IC='#8d9cf0', INK='#3a2a4f';
-var SKIN='#ffe2d2', HAIR_G='#5b3a4e', HAIR_B='#3b3150';
-function P(x,y,c,o){ // 男生（藍）／女生（粉）：x,y 為腳底中心
-  o=o||{}; var s=o.s||1, lk=(o.look||0)*3, m=o.m||'smile', d=o.d||0;
-  var girl = o.g!=null ? o.g : (c===IW);
-  var ey=-50;
-  var eyes = m==='happy'
-    ? '<path d="M'+(-10+lk)+' '+ey+' q3 -4 6 0 M'+(4+lk)+' '+ey+' q3 -4 6 0" stroke="'+INK+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
-    : '<circle cx="'+(-7+lk)+'" cy="'+ey+'" r="2.8" fill="'+INK+'"/><circle cx="'+(7+lk)+'" cy="'+ey+'" r="2.8" fill="'+INK+'"/>'+
-      '<circle cx="'+(-6+lk)+'" cy="'+(ey-1)+'" r=".9" fill="#fff"/><circle cx="'+(8+lk)+'" cy="'+(ey-1)+'" r=".9" fill="#fff"/>';
-  var my=-41;
-  var mouth = {smile:'<path d="M'+(-4+lk)+' '+my+' q4 3.5 8 0" stroke="'+INK+'" stroke-width="2" fill="none" stroke-linecap="round"/>',
-    happy:'<path d="M'+(-5+lk)+' '+my+' q5 5 10 0 Z" fill="#e2566a"/>',
-    flat:'<path d="M'+(-4+lk)+' '+(my+1)+' h8" stroke="'+INK+'" stroke-width="2" stroke-linecap="round"/>',
-    sad:'<path d="M'+(-4+lk)+' '+(my+2)+' q4 -3.5 8 0" stroke="'+INK+'" stroke-width="2" fill="none" stroke-linecap="round"/>',
-    open:'<ellipse cx="'+lk+'" cy="'+(my+1)+'" rx="3" ry="2.6" fill="'+INK+'"/>'}[m];
-  var body = girl
-    ? '<path d="M-24 0 C-21 -12 -17 -24 -11 -31 Q0 -35 11 -31 C17 -24 21 -12 24 0 Z" fill="'+c+'"/><path d="M-8 -31 Q0 -25 8 -31" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/>'
-    : '<path d="M-21 0 C-21 -19 -16 -32 0 -32 C16 -32 21 -19 21 0 Z" fill="'+c+'"/><path d="M-6 -31 L0 -24 L6 -31" stroke="#fff" stroke-opacity=".8" stroke-width="2.2" fill="none" stroke-linejoin="round"/>';
-  var hairBack = girl ? '<path d="M-21 -52 C-23 -78 23 -78 21 -52 L23 -27 Q16 -22 12 -30 L12 -44 L-12 -44 L-12 -30 Q-16 -22 -23 -27 Z" fill="'+HAIR_G+'"/>' : '';
-  var hairFront = girl
-    ? '<path d="M-19 -52 C-21 -74 19 -74 19 -52 C13 -60 5 -63 -1 -59 C-7 -65 -15 -61 -19 -52 Z" fill="'+HAIR_G+'"/><g transform="translate(12 -66)"><circle r="4.2" fill="#ffd27a"/><circle r="1.8" fill="#fff6e0"/></g>'
-    : '<path d="M-19.5 -49 C-23 -76 21 -79 19.5 -49 C17 -58 9 -62 3 -58 C-1 -64 -12 -62 -19.5 -49 Z" fill="'+HAIR_B+'"/><path d="M1 -69 q4 -5 9 -3" stroke="'+HAIR_B+'" stroke-width="3" fill="none" stroke-linecap="round"/>';
-  return '<g transform="translate('+x+' '+y+') scale('+s+')"><ellipse cx="0" cy="2" rx="24" ry="5" fill="'+INK+'" opacity=".08"/>'+
-    '<g class="bob" style="animation-delay:'+d+'s">'+hairBack+body+
-    '<circle cx="0" cy="-50" r="19" fill="'+SKIN+'"/>'+hairFront+eyes+
-    '<ellipse cx="'+(-12+lk)+'" cy="-43" rx="3.6" ry="2.2" fill="#ff9fb2" opacity=".55"/><ellipse cx="'+(12+lk)+'" cy="-43" rx="3.6" ry="2.2" fill="#ff9fb2" opacity=".55"/>'+
-    mouth+(o.extra||'')+'</g></g>';
-}
-function H(x,y,s,f,cls){return '<g class="'+(cls||'float')+'" transform="translate('+x+' '+y+') scale('+(s||1)+')"><path d="M0 8 C-14 -2 -12 -14 -5 -14 C-2 -14 0 -11 0 -9 C0 -11 2 -14 5 -14 C12 -14 14 -2 0 8 Z" fill="'+(f||IW)+'"/></g>'}
-function SP(x,y,s,f){return '<path class="twinkle" transform="translate('+x+' '+y+') scale('+(s||1)+')" d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" fill="'+(f||'#ffc9a8')+'"/>'}
-function B(x,y,w,h,tail,inner,f){ // 對話框，tail: 'l' | 'r'
-  var t = tail==='l' ? 'M'+(x+14)+' '+(y+h)+' l-8 12 l18 -12' : 'M'+(x+w-14)+' '+(y+h)+' l8 12 l-18 -12';
-  return '<g class="pop"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(h/2.4)+'" fill="'+(f||'#fff')+'"/><path d="'+t+'" fill="'+(f||'#fff')+'"/>'+(inner||'')+'</g>';
-}
-function T(x,y,txt,sz,f){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="LXGW WenKai TC, Noto Sans TC, sans-serif" font-size="'+(sz||14)+'" font-weight="700" fill="'+(f||INK)+'">'+txt+'</text>'}
-function CL(x,y,s,f,cls){return '<g class="'+(cls||'drift')+'" transform="translate('+x+' '+y+') scale('+(s||1)+')"><path d="M-22 6 a12 12 0 0 1 4 -20 a15 15 0 0 1 27 -2 a11 11 0 0 1 13 22 Z" fill="'+(f||'#c9c3d9')+'"/></g>'}
-function BG(c){return '<circle cx="160" cy="108" r="86" fill="'+c+'" opacity=".13"/><circle cx="160" cy="108" r="62" fill="'+c+'" opacity=".08"/>'}
-function GR(){return '<path d="M30 168 Q160 158 290 168" stroke="'+INK+'" stroke-opacity=".08" stroke-width="2" fill="none"/>'}
-
-// ===== 角色：依選擇的性別換人物 =====
-var meG=true, thG=false, meC=IW, thC=IC, SET='m', PR='他', QS=QM;
-function ME(x,y,o){o=o||{}; o.g=meG; return P(x,y,meC,o)}
-function TH(x,y,o){o=o||{}; o.g=thG; return P(x,y,thC,o)}
-function OT(x,y,g,o){o=o||{}; o.g=g; return P(x,y,'#cfc8dd',o)}   // 路人／第三人
-function FL(inner,cls){return '<g class="'+(cls||'float')+'">'+inner+'</g>'}
-function MOON(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="14" fill="#ffd27a"/><circle cx="'+(x+7)+'" cy="'+(y-5)+'" r="12" fill="#f6f1fa"/>'}
-function PHONE(x,y,w,h){return '<g transform="translate('+x+' '+y+')"><rect width="'+w+'" height="'+h+'" rx="11" fill="'+INK+'" opacity=".9"/><rect x="5" y="11" width="'+(w-10)+'" height="'+(h-22)+'" rx="7" fill="#fff"/></g>'}
-function CAL(x,y,label,inner){return '<g class="pop"><rect x="'+x+'" y="'+y+'" width="70" height="66" rx="12" fill="#fff"/><rect x="'+x+'" y="'+y+'" width="70" height="20" rx="10" fill="'+IW+'"/><rect x="'+x+'" y="'+(y+10)+'" width="70" height="10" fill="'+IW+'"/>'+T(x+35,y+15,label,11,'#fff')+(inner||'')+'</g>'}
-
-var ILL = [
-  // 0 下班時間主動找
-  function(){return BG('#ef5f86')+GR()+MOON(272,38)+ME(104,168,{look:1,m:'happy'})+TH(214,168,{look:-1,m:'open',d:.4})+
-    B(150,40,72,42,'r',H(186,66,.9,IW,'beat'))+SP(70,60,.8)+SP(246,86,.6)},
-  // 1 記得小事
-  function(){return BG('#ff8f6b')+GR()+ME(104,168,{look:1,m:'happy'})+TH(222,168,{look:-1,m:'smile',d:.4})+
-    '<g class="pop"><circle cx="196" cy="58" r="30" fill="#fff"/><circle cx="212" cy="98" r="6" fill="#fff"/><circle cx="218" cy="110" r="3.5" fill="#fff"/>'+
-    '<path d="M186 48 h22 l-3 26 h-16 Z" fill="#ffd9b8"/><path d="M183 48 h28" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/><path d="M200 48 l5 -13" stroke="'+IC+'" stroke-width="3" stroke-linecap="round"/><circle cx="194" cy="66" r="2" fill="#8a5a3c"/><circle cx="200" cy="62" r="2" fill="#8a5a3c"/></g>'+
-    H(164,40,.5,IW,'float2')+SP(70,70,.8)},
-  // 2 單獨出去／接送
-  function(){return BG('#a77de0')+GR()+MOON(268,40)+
-    '<path d="M62 168 V58 q0 -10 10 -10 h16" stroke="'+INK+'" stroke-opacity=".55" stroke-width="4" fill="none" stroke-linecap="round"/><path class="fade" d="M88 50 l-22 64 h60 Z" fill="#ffe7a8" opacity=".55"/><circle cx="88" cy="52" r="5" fill="#ffd27a"/>'+
-    ME(146,168,{look:1,m:'happy'})+TH(200,168,{look:-1,m:'happy',d:.3})+H(173,90,.8)+SP(236,70,.7)},
-  // 3 講電話、視訊
-  function(){return BG('#5aa6d8')+PHONE(136,30,48,88)+H(160,78,.9,IW,'beat')+
-    '<path class="wave" d="M196 56 q8 16 0 32 M206 48 q14 24 0 48" stroke="'+IW+'" stroke-width="3" fill="none" stroke-linecap="round"/>'+
-    '<path class="wave" d="M124 56 q-8 16 0 32 M114 48 q-14 24 0 48" stroke="'+IC+'" stroke-width="3" fill="none" stroke-linecap="round"/>'+
-    GR()+ME(80,174,{look:1,s:.72,m:'happy'})+TH(240,174,{look:-1,s:.72,m:'happy',d:.3})},
-  // 4 要猜「哈哈」（反向）
-  function(){return BG('#3fae8c')+GR()+ME(130,168,{look:1,m:'flat'})+
-    B(170,40,76,38,'l',T(208,66,'哈哈',17),'#e4e8ff')+
-    FL(T(80,70,'?',24,'#b9aecd'))+FL(T(98,46,'?',16,'#cfc6e6'),'float2')+FL(T(66,104,'?',14,'#cfc6e6'),'float3')+
-    '<g class="fade"><circle cx="230" cy="112" r="3" fill="#c9c3d9"/><circle cx="240" cy="112" r="3" fill="#c9c3d9"/><circle cx="250" cy="112" r="3" fill="#c9c3d9"/></g>'},
-  // 5 有計畫地約／爽快答應
-  function(){return BG('#ef5f86')+GR()+ME(96,168,{look:1,m:'happy'})+TH(226,168,{look:-1,m:'happy',d:.4})+
-    CAL(125,30,'週六',H(160,76,.9,IW,'beat'))+SP(116,30,.7)+SP(210,44,.8)},
-  // 6 好奇你的事／察覺心情
-  function(){return BG('#ff8f6b')+GR()+ME(100,168,{look:1,m:'smile'})+TH(218,168,{look:-1,m:'open',d:.3})+
-    B(122,34,88,46,'r',T(166,64,'你呢？',18))+H(98,80,.6,IW,'float2')+SP(254,56,.8)},
-  // 7 會吃醋
-  function(){return BG('#a77de0')+GR()+TH(70,168,{look:1,m:'flat',d:.2})+ME(166,168,{look:1,m:'smile'})+OT(244,168,thG,{look:-1,m:'smile',s:.9,d:.5})+
-    '<g class="beat" transform="translate(94 96)"><path d="M-7 -2 q5 0 5 -5 M2 -7 q0 5 5 5 M7 2 q-5 0 -5 5 M-2 7 q0 -5 -5 -5" stroke="#e2566a" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>'+
-    B(176,40,60,30,'r',T(206,61,'哈哈',13),'#f1eef7')},
-  // 8 介紹給朋友
-  function(){return BG('#5aa6d8')+GR()+OT(58,168,true,{s:.8,m:'happy',look:1})+OT(262,168,false,{s:.8,m:'happy',look:-1,d:.4})+
-    TH(128,168,{look:1,m:'happy'})+ME(192,168,{look:-1,m:'happy',d:.3})+
-    B(104,24,104,38,'l',T(156,49,'跟你們介紹～',13))+SP(240,44,.8)+SP(80,70,.6)},
-  // 9 忽冷忽熱（反向）
-  function(){return BG('#3fae8c')+GR()+
-    '<g class="sun"><circle cx="100" cy="62" r="16" fill="#ffd27a"/><path d="M100 36 v-7 M100 95 v-7 M74 62 h-7 M133 62 h-7 M82 44 l-5 -5 M123 85 l-5 -5 M118 44 l5 -5 M77 85 l5 -5" stroke="#ffd27a" stroke-width="4" stroke-linecap="round"/></g>'+
-    '<g class="tilt" transform="translate(220 62)" stroke="#9ab0ee" stroke-width="3.2" stroke-linecap="round"><path d="M0 -18 V18 M-15 -9 L15 9 M-15 9 L15 -9"/></g>'+
-    '<path d="M160 30 V120" stroke="#d9d0e8" stroke-width="2.5" stroke-dasharray="4 7"/>'+
-    TH(160,168,{m:'flat'})},
-  // 10 都是我先開口（反向）
-  function(){return BG('#ef5f86')+GR()+ME(88,168,{look:1,m:'open'})+TH(234,168,{look:-1,m:'flat',d:.5})+
-    B(66,22,84,26,'l',T(108,40,'在幹嘛？',12),'#ffe1d6')+B(66,58,100,26,'l',T(116,76,'吃飯了沒～',12),'#ffe1d6')+
-    B(208,74,42,26,'r',T(229,92,'嗯',12),'#e4e8ff')},
-  // 11 工具人／只講自己（反向）
-  function(){
-    if(SET==='f') return BG('#ff8f6b')+GR()+ME(104,168,{look:1,m:'flat'})+TH(220,168,{look:-1,m:'happy',d:.3})+
-      B(164,36,96,38,'r',T(212,61,'幫我一下～',13))+
-      '<g class="tilt" transform="translate(56 92)"><path d="M0 0 l26 26" stroke="#9a8cae" stroke-width="7" stroke-linecap="round"/><circle cx="0" cy="0" r="9" fill="none" stroke="#9a8cae" stroke-width="6"/></g>';
-    return BG('#ff8f6b')+GR()+ME(100,168,{look:1,m:'flat'})+TH(218,168,{look:-1,m:'open',d:.3})+
-      B(132,22,130,56,'r',T(197,45,'我今天…',13)+T(197,66,'我跟你說我…',13))+FL(T(72,84,'…',22,'#b9aecd'),'zz');
-  },
-  // 12 其他追求者／乾妹妹前任（反向）
-  function(){return BG('#a77de0')+GR()+ME(66,168,{look:1,m:'sad',s:.86})+TH(166,168,{look:1,m:'happy'})+OT(244,168,meG,{look:-1,m:'happy',d:.3})+
-    H(205,92,.6,'#d9cfe6','float2')+H(196,70,.45,'#e4dcef','float3')},
-  // 13 「剛剛在忙」／只在深夜找（反向）
-  function(){
-    if(SET==='f') return BG('#5aa6d8')+GR()+ME(100,168,{look:1,m:'flat'})+PHONE(184,34,58,104)+
-      T(213,72,'剛剛',13)+T(213,90,'在忙',13)+
-      '<g class="fade"><rect x="201" y="104" width="22" height="11" rx="2" fill="none" stroke="#e2566a" stroke-width="2"/><rect x="223" y="107" width="2.5" height="5" fill="#e2566a"/><rect x="204" y="107" width="4" height="5" fill="#e2566a"/></g>'+
-      FL(T(146,64,'?',22,'#b9aecd'));
-    return BG('#5aa6d8')+GR()+MOON(64,42)+SP(98,30,.6)+SP(262,36,.7)+
-      '<g class="pop"><rect x="112" y="22" width="96" height="30" rx="15" fill="'+INK+'" opacity=".85"/>'+T(160,43,'02:00',15,'#fff')+'</g>'+
-      ME(96,168,{look:1,m:'flat'})+TH(222,168,{look:-1,m:'smile',d:.4})+B(154,66,68,30,'r',T(188,86,'睡了沒',12));
-  },
-  // 14 下次約定有實現
-  function(){return BG('#3fae8c')+GR()+ME(96,168,{look:1,m:'happy'})+TH(226,168,{look:-1,m:'happy',d:.3})+
-    CAL(125,28,'下次',  '<path d="M146 74 l10 10 l18 -20" stroke="#3fae8c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')+
-    SP(114,34,.8)+SP(212,40,.7)+H(160,118,.6,IW,'float2')}
-];
 
 // ===== 狀態 =====
-var name2='', idx=0, ans=[], busy=false;
+var pick={me:null, th:null}, QS=QM, PR='他', YO='你', NAME='', idx=0, ans=[], ORD=[], busy=false, RES={};
 var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function $(id){return document.getElementById(id)}
-function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});$(id).classList.add('on');window.scrollTo(0,0)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pr(s){return s.replace(/\{P\}/g,PR).replace(/\{Y\}們/g,'你們').replace(/\{Y\}/g,YO)}
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});$(id).classList.add('on');window.scrollTo(0,0)}
 function dim(k){for(var i=0;i<DIMS.length;i++) if(DIMS[i].k===k) return DIMS[i];}
-function icon(k,c){return '<svg style="color:'+(c||'currentColor')+'"><use href="#i-'+k+'"/></svg>'}
-function pr(s){return s.replace(/\{P\}/g,PR)}
 
-// 性別選擇
-var pick={me:null, th:null};
+// 開場：日期、代號即時顯示在通知上
+(function(){var d=new Date(),w='日一二三四五六';$('lkDate').textContent=(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+w[d.getDay()];})();
+function nameNow(){ return $('nB').value.trim() || (pick.th==='f'?'她':pick.th==='m'?'他':'對方'); }
+function syncName(){
+  var n=nameNow(); document.querySelectorAll('.nm').forEach(function(e){e.textContent=n});
+  $('av1').textContent=$('av2').textContent=n.slice(0,1);
+}
+$('nB').addEventListener('input',syncName);
+
 function bindSel(id,key){
-  $(id).querySelectorAll('.mode').forEach(function(b){
+  $(id).querySelectorAll('.chip').forEach(function(b){
     b.onclick=function(){
       pick[key]=b.dataset.v;
-      $(id).querySelectorAll('.mode').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
-      // 選了自己，對象預設為異性（可以再改）
-      if(key==='me' && !pick.th){
-        var opp = b.dataset.v==='m'?'f':'m';
-        pick.th=opp; $('selTh').querySelectorAll('.mode').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===opp)});
+      $(id).querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      if(key==='me' && !pick.th){ // 對象預設為異性，可以再改
+        var opp=b.dataset.v==='m'?'f':'m'; pick.th=opp;
+        $('selTh').querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===opp)});
       }
       var ok=pick.me&&pick.th; $('go').disabled=!ok;
-      $('goHint').textContent = ok ? '題目會依「'+(pick.th==='f'?'她':'他')+'」的角度設計' : '先選你是誰、想測的對象是誰';
+      $('goHint').textContent = ok ? '情境會依「'+(pick.th==='f'?'她':'他')+'」的角度出題' : '先選你是誰、想測的對象是誰';
+      syncName();
     };
   });
 }
 bindSel('selMe','me'); bindSel('selTh','th');
 
-function setWarmth(){
-  var s=0, n=0;
-  QS.forEach(function(q,i){ if(ans[i]!=null){ s+= q.r?4-ans[i]:ans[i]; n++; } });
-  $('bgWarm').style.opacity = n? (s/(n*4)).toFixed(2) : 0;
-}
+function shuffle(n){var a=[];for(var i=0;i<n;i++)a.push(i);for(var j=n-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=a[j];a[j]=a[k];a[k]=t}return a}
 
 $('go').onclick=function(){
   if(!pick.me||!pick.th) return;
-  meG = pick.me==='f'; thG = pick.th==='f';
-  SET = thG?'f':'m'; PR = thG?'她':'他'; QS = thG?QF:QM;
-  meC = meG?IW:IC; thC = thG?IW:IC;
-  if(meG===thG){ meC = meG?'#f7a8bb':'#a9b4f6'; }
-  name2=$('nB').value.trim();
+  QS = pick.th==='f'?QF:QM; PR = pick.th==='f'?'她':'他'; YO = pick.me==='f'?'妳':'你';
+  NAME = $('nB').value.trim();
+  ORD = QS.map(function(q){return shuffle(q.o.length)});
+  ans=[]; idx=0;
+  $('qName').textContent = NAME||PR; $('qAv').textContent=(NAME||PR).slice(0,1);
   track('start');
-  idx=0; ans=[]; setWarmth(); show('s-q'); renderQ('in');
+  show('s-q'); renderQ();
 };
 $('prev').onclick=function(){
   if(busy) return;
-  if(idx>0){ go(-1); } else { $('bgWarm').style.opacity=0; show('s-start'); }
+  if(idx>0){ idx--; renderQ(); } else show('s-start');
 };
 
-function renderSteps(){
-  var h=''; for(var i=0;i<QS.length;i++) h+='<i class="'+(i<idx?'done':i===idx?'now':'')+'"></i>';
-  $('steps').innerHTML=h;
+function fix(t){ // 題目裡的你／妳依作答者性別調整
+  return YO==='妳' ? t : t.replace(/妳/g,'你');
 }
-function renderQ(dir){
-  var q=QS[idx], d=dim(q.d);
-  $('cnt').textContent=(idx+1)+' / '+QS.length;
-  renderSteps();
-  var sel=ans[idx];
-  var h='<div class="qcard '+(dir||'in')+'">'+
-    '<div class="ill"><svg viewBox="0 0 320 200" role="img" aria-label="'+d.name+'示意圖">'+ILL[idx]()+'</svg></div>'+
-    '<span class="dimchip">'+icon(d.ic,d.c)+d.name+'</span>'+
-    '<div class="qtext">'+q.t+'</div>'+
-    '<div class="scale" role="group" aria-label="符合程度">';
-  OPTS.forEach(function(o,i){
-    var s=OPTS_SIZE[i];
-    h+='<button class="dotbtn" data-i="'+i+'" aria-label="'+o+'" aria-pressed="'+(sel===i)+'" style="--c:'+OPTC[i]+'"><span style="width:'+s+'px;height:'+s+'px"></span></button>';
+function renderQ(){
+  var q=QS[idx], d=dim(q.d), sel=ans[idx];
+  $('qCount').textContent='已讀 '+(idx+1)+' / '+QS.length;
+  $('progFill').style.width=(idx/QS.length*100)+'%';
+  var tag='<span class="tag" style="background:'+d.c+'22;color:'+d.c+'">情境 '+(idx+1)+'｜'+d.name+'</span><br>';
+  var opts='<div class="ask">'+(YO==='妳'?'妳':'你')+'的狀況比較像</div><div class="opts" id="opts">';
+  ORD[idx].forEach(function(oi,n){
+    opts+='<button class="opt" style="animation-delay:'+(reduce?0:.15+n*.08)+'s" data-o="'+oi+'" aria-pressed="'+(sel===oi)+'"><span class="k">'+'ABCD'[n]+'</span><span>'+fix(q.o[oi].t)+'</span></button>';
   });
-  h+='</div><div class="ends"><span>不符合</span><span>符合</span></div>'+
-     '<div class="picked" id="picked">'+(sel!=null?OPTS[sel]:'')+'</div></div>';
-  var stage=$('stage'), old=stage.querySelector('.qcard');
-  if(old && !reduce){
-    old.className='qcard out'+(dir&&dir.indexOf('back')>-1?' back':'');
-    busy=true;
-    setTimeout(function(){ stage.innerHTML=h; bind(); busy=false; },260);
-  } else { stage.innerHTML=h; bind(); }
+  opts+='</div>';
+  var chat=$('chat');
+  chat.innerHTML='<div class="stamp"><span>'+q.at+'</span></div><div class="typing" id="typing"><i></i><i></i><i></i></div>';
+  busy=true;
+  setTimeout(function(){
+    chat.innerHTML='<div class="stamp"><span>'+q.at+'</span></div><div class="bub in">'+tag+fix(q.q)+'</div>'+opts;
+    busy=false;
+    chat.querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){ choose(+b.dataset.o,b); }; });
+  }, reduce?0:(sel!=null?150:650));
 }
-function bind(){
-  $('stage').querySelectorAll('.dotbtn').forEach(function(b){
-    b.onclick=function(){
-      if(busy) return;
-      var i=+b.dataset.i; ans[idx]=i;
-      $('stage').querySelectorAll('.dotbtn').forEach(function(x){x.setAttribute('aria-pressed','false')});
-      b.setAttribute('aria-pressed','true');
-      var p=$('picked'); p.textContent=OPTS[i]; p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop');
-      setWarmth();
-      busy=true; setTimeout(function(){ busy=false; go(1); },380);
-    };
-  });
+function choose(oi,btn){
+  if(busy) return; busy=true;
+  ans[idx]=oi;
+  $('chat').querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed',x===btn)});
+  setTimeout(function(){
+    $('opts').classList.add('gone');
+    setTimeout(function(){
+      $('opts').outerHTML='<div class="bub out">'+fix(QS[idx].o[oi].t)+'</div><div class="read">已讀</div>';
+      $('progFill').style.width=((idx+1)/QS.length*100)+'%';
+      setTimeout(function(){
+        busy=false;
+        if(idx<QS.length-1){ idx++; renderQ(); window.scrollTo(0,0); } else calculating();
+      }, reduce?0:750);
+    }, reduce?0:240);
+  }, reduce?0:200);
 }
-function go(step){
-  if(step<0){ idx--; renderQ('in back'); return; }
-  if(idx<QS.length-1){ idx++; renderQ('in'); return; }
-  calculating();
-}
+
 function calculating(){
   show('s-calc');
-  var i=0; $('calcTxt').textContent=CALC[0];
-  var t=setInterval(function(){ i++; if(i<CALC.length) $('calcTxt').textContent=CALC[i]; },550);
-  setTimeout(function(){ clearInterval(t); renderResult(); show('s-res'); animateResult(); track('finish',{score:RES.total, weak:RES.weak||''}); }, reduce?200:2300);
+  $('calcName').textContent=(NAME||PR)+' 正在輸入中⋯';
+  var i=0; $('calcTxt').textContent=pr(CALC[0]);
+  var t=setInterval(function(){ i++; if(i<CALC.length) $('calcTxt').textContent=pr(CALC[i]); },600);
+  setTimeout(function(){ clearInterval(t); renderResult(); show('s-res'); animateResult(); track('finish',{score:RES.total, weak:RES.weak}); }, reduce?200:2500);
 }
 
 // ===== 計分 =====
-function score(a){
-  var s={}; DIMS.forEach(function(d){s[d.k]=0});
-  QS.forEach(function(q,i){ var v=a[i]; s[q.d]+= q.r?4-v:v; });
-  var tot=0; DIMS.forEach(function(d){ s[d.k]=Math.round(s[d.k]/12*100); tot+=s[d.k]; });
+function score(){
+  var s={}, n={}; DIMS.forEach(function(d){s[d.k]=0;n[d.k]=0});
+  QS.forEach(function(q,i){ s[q.d]+=q.o[ans[i]].s; n[q.d]+=3; });
+  var tot=0; DIMS.forEach(function(d){ s[d.k]=Math.round(s[d.k]/n[d.k]*100); tot+=s[d.k]; });
   s.total=Math.round(tot/DIMS.length); return s;
 }
 function statusOf(t){for(var i=0;i<STATUS.length;i++) if(t>=STATUS[i].min) return STATUS[i];}
-function lv(v){return v>=75?['g','明顯']:v>=50?['m','普通']:['w','微弱']}
+function lv(v){return v>=75?['g','明顯']:v>=45?['m','普通']:['w','微弱']}
 function curveIdx(s){
   var t=s.total, i = t<25?0 : t<40?1 : t<55?2 : t<70?3 : t<85?4 : 5;
-  if(i>=4 && s.move<60) i=3;   // 推進度不夠，就還沒到「共創」
+  if(i>=4 && s.move<60) i=3;
   return i;
 }
-function curve(st){
-  var xs=[28,84,140,196,252,308], ys=[118,104,84,64,46,30], h='';
-  h+='<svg class="curve" viewBox="0 0 336 150" aria-label="關係成長曲線">'+
-     '<defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef5f86"/><stop offset="1" stop-color="#ff9f7c"/></linearGradient></defs>'+
-     '<path d="M28 118 C70 112 100 96 140 84 S220 52 308 30" fill="none" stroke="#e4dcef" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/>';
-  CURVE.forEach(function(n,i){
-    var cls = i===st?'on':(i<st?'past':'');
-    h+='<circle class="dot '+cls+'" cx="'+xs[i]+'" cy="'+ys[i]+'" r="'+(i===st?13:8)+'"/>';
-    h+='<text x="'+xs[i]+'" y="'+(ys[i]+(i===st?32:26))+'" class="'+(i===st?'on':'')+'">'+n+'</text>';
+function radar(s){
+  var cx=160, cy=150, R=96, pts=[], h='<svg class="radar" id="radar" viewBox="0 0 320 300" role="img" aria-label="五種訊號雷達圖">';
+  function pt(i,r){var a=(-90+i*72)*Math.PI/180;return [cx+r*Math.cos(a), cy+r*Math.sin(a)]}
+  [1,.75,.5,.25].forEach(function(f){ h+='<polygon class="grid" points="'+DIMS.map(function(_,i){return pt(i,R*f).join(',')}).join(' ')+'"/>'; });
+  DIMS.forEach(function(d,i){
+    var e=pt(i,R); h+='<line class="axis" x1="'+cx+'" y1="'+cy+'" x2="'+e[0]+'" y2="'+e[1]+'"/>';
+    pts.push(pt(i,Math.max(.06,s[d.k]/100)*R).join(','));
+    var l=pt(i,R+26); h+='<text x="'+l[0]+'" y="'+(l[1]+(i===0?-4:4))+'">'+d.name+'</text><text class="v" x="'+l[0]+'" y="'+(l[1]+(i===0?12:20))+'">'+s[d.k]+'</text>';
   });
-  h+='</svg><p class="pnote">你們走到「'+CURVE[st]+'」：'+pr(CURVE_TXT[st])+'</p>';
+  h+='<polygon class="shape" points="'+pts.join(' ')+'"/></svg>';
   return h;
 }
 
-var RES={};
 function renderResult(){
-  var s=score(ans), total=s.total, st=statusOf(total);
+  var s=score(), total=s.total, st=statusOf(total);
   var sorted=DIMS.slice().sort(function(x,y){return s[x.k]-s[y.k]});
   var weak=sorted[0], strong=sorted[sorted.length-1];
   RES={total:total, weak:weak.name};
-  var R=108, C=2*Math.PI*R, h='', who2 = name2?esc(name2):PR;
+  var who=NAME?esc(NAME):PR, h='';
 
-  h+='<div class="rtitle">你和 '+who2+' 的曖昧指數</div>';
-  h+='<div class="gauge"><div class="glow" style="background:'+st.color+'"></div><svg viewBox="0 0 250 250">'+
-     '<defs><linearGradient id="rg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7d8ff0"/><stop offset=".55" stop-color="#ef5f86"/><stop offset="1" stop-color="#ff9f7c"/></linearGradient></defs>'+
-     '<circle cx="125" cy="125" r="'+R+'" fill="none" stroke="#ece5f4" stroke-width="16"/>'+
-     '<circle id="ring" cx="125" cy="125" r="'+R+'" fill="none" stroke="url(#rg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+C.toFixed(1)+'" style="transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1)"/></svg>'+
-     '<div class="center"><div class="num" id="num">0</div><div class="unit">滿分 100</div></div></div>';
-  h+='<div class="status reveal" style="color:'+st.color+'"><i style="background:'+st.color+'"></i>'+st.name+'｜發展機會：'+st.chance+'</div>';
-  h+='<p class="tagline reveal">'+pr(st.line)+'</p>';
+  h+='<div class="rhead"><div class="who">'+YO+'和 '+who+' 的曖昧指數</div>'+
+     '<div class="big"><span id="num">0</span><small> / 100</small></div>'+
+     '<div class="pill reveal" style="color:'+st.color+'"><i></i>'+st.name+'｜發展機會：'+st.chance+'</div>'+
+     '<p class="rline reveal">'+pr(st.line)+'</p></div>';
 
-  // 五種訊號
-  h+='<div class="panel reveal"><div class="ptitle">'+PR+'釋放的五種訊號</div>';
+  h+='<div class="card reveal"><div class="ctitle">'+PR+'釋放的五種訊號</div>'+radar(s);
   DIMS.forEach(function(d){
-    var v=s[d.k], l=lv(v);
-    h+='<div class="drow"><div class="dic">'+icon(d.ic,d.c)+'</div><div><div class="dname">'+d.name+'<small>'+d.en+'</small></div>';
-    h+='<div class="track"><i data-w="'+v+'" style="background:'+d.c+'"></i></div></div>';
-    h+='<div class="dval"><b>'+v+'</b><span class="lv '+l[0]+'">'+l[1]+'</span></div></div>';
+    var l=lv(s[d.k]);
+    h+='<div class="sig"><b>'+d.name+'<small>'+d.en+'</small></b><span class="lv '+l[0]+'">'+l[1]+'</span><p>'+pr(DIMTXT[d.k][l[0]])+'</p></div>';
   });
-  var sl=lv(s[strong.k])[0], slab = sl==='g'?'最明顯的訊號是':sl==='m'?'相對明顯的訊號是':'相對最好的一項是';
-  h+='<div class="note up">'+icon('up','#3fae8c')+'<div>'+slab+'<b>'+strong.name+'</b>。'+pr(DIMTXT[strong.k][lv(s[strong.k])[0]])+'</div></div>';
-  h+='<div class="note down">'+icon('warn','#e2566a')+'<div>最需要留意的是<b>'+weak.name+'</b>。'+pr(DIMTXT[weak.k][lv(s[weak.k])[0]])+'</div></div>';
   h+='</div>';
 
-  // 特別提醒
-  var fl=[]; Object.keys(FLAGS[SET]).forEach(function(i){ if(ans[i]>=3) fl.push(FLAGS[SET][i]); });
-  if(fl.length){
-    h+='<div class="panel reveal"><div class="ptitle">特別提醒</div>';
-    fl.forEach(function(t){ h+='<div class="note flag">'+icon('warn','#d39320')+'<div>'+t+'</div></div>'; });
+  var flags=[]; QS.forEach(function(q,i){ var o=q.o[ans[i]]; if(o.f) flags.push(fix(o.f)); });
+  if(flags.length){
+    h+='<div class="card reveal"><div class="ctitle">特別提醒</div><div class="csub">'+YO+'的選擇裡，出現了網友最常討論的曖昧地雷</div>';
+    flags.forEach(function(t){ h+='<div class="note flag"><span class="ic">!</span><div>'+t+'</div></div>'; });
     h+='</div>';
   }
 
-  // 成長曲線
-  h+='<div class="panel reveal"><div class="ptitle">你們走到哪一步了？</div>'+curve(curveIdx(s))+'</div>';
+  var ci=curveIdx(s);
+  h+='<div class="card reveal"><div class="ctitle">你們走到哪一步了？</div><div class="steps">';
+  CURVE.forEach(function(n,i){ h+='<div class="st '+(i===ci?'on':i<ci?'past':'')+'"><i></i>'+n+'</div>'; });
+  h+='</div><p class="stnote">'+pr(CURVE_TXT[ci])+'</p></div>';
 
-  // 引導預約
   var bookUrl = BOOK_URL+'?src=crush&t='+total+'&s='+encodeURIComponent(st.name)+'&w='+encodeURIComponent(weak.name)+'&m=1'+
     '&d='+encodeURIComponent(DIMS.map(function(x){return x.name+s[x.k]}).join(' '));
   var lines = total>=70
     ? ['訊號都有了，<br>卡住的是那一步怎麼走。','什麼時候說、怎麼說，決定這段曖昧會變成喜歡，還是變成遺憾。']
-    : ['你是在曖昧，<br>還是在一個人加溫？','當局者迷。有時候一個客觀的角度，能幫你看清楚對方真正的意思。'];
-  h+='<div class="panel reveal invite"><div class="mike"><svg class="q"><use href="#i-quote"/></svg><div>'+MIKE[weak.k]+'</div></div>'+
+    : [''+YO+'是在曖昧，<br>還是在一個人加溫？','當局者迷。有時候一個客觀的角度，能幫'+YO+'看清楚對方真正的意思。'];
+  h+='<div class="card reveal"><div class="csub">最需要留意：'+weak.name+'</div><div class="quote">'+fix(MIKE[weak.k]).replace(/你/g,YO)+'</div>'+
      '<p class="hook">'+lines[0]+'</p><p class="bridge">'+lines[1]+'</p>'+
-     '<a class="btn" href="'+bookUrl+'">免費體驗解盤</a>'+
-     '<p class="fine">首次免費，30 分鐘，填完資料就能選時間</p></div>';
+     '<a class="btn" href="'+bookUrl+'">免費體驗解盤</a><p class="fine">首次免費，30 分鐘，填完資料就能選時間</p></div>';
 
-  h+='<div class="reveal"><button class="btn line" id="again">再測一次</button>'+
-     '<p class="share">'+icon('cam')+'截圖這張結果，傳給好朋友幫你一起判斷<br>Instagram @mikexin425</p></div>';
+  h+='<div class="reveal"><button class="btn ghost" id="again">再測一次</button>'+
+     '<p class="share">截圖這張結果，傳給好朋友幫'+YO+'一起判斷<br>Instagram @mikexin425</p></div>';
   $('res').innerHTML=h;
-  $('again').onclick=function(){ $('bgWarm').style.opacity=0; show('s-start'); };
+  $('again').onclick=function(){ show('s-start'); };
 }
-
 function animateResult(){
-  var total=RES.total, R=108, C=2*Math.PI*R;
-  $('bgWarm').style.opacity=(total/100).toFixed(2);
-  requestAnimationFrame(function(){ $('ring').style.strokeDashoffset=(C*(1-total/100)).toFixed(1); });
-  var t0=null, dur=reduce?1:1800;
-  function tick(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/dur); var e=1-Math.pow(1-p,3);
+  var total=RES.total, t0=null, dur=reduce?1:1600;
+  function tick(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
     $('num').textContent=Math.round(total*e); if(p<1) requestAnimationFrame(tick); }
   requestAnimationFrame(tick);
-  var rs=document.querySelectorAll('#res .reveal');
-  rs.forEach(function(el,i){ setTimeout(function(){ el.classList.add('show'); }, reduce?0:1500+i*260); });
-  setTimeout(function(){
-    document.querySelectorAll('#res .track i').forEach(function(el,i){
-      setTimeout(function(){ el.style.width=el.dataset.w+'%'; }, reduce?0:i*120);
-    });
-  }, reduce?0:1900);
+  document.querySelectorAll('#res .reveal').forEach(function(el,i){ setTimeout(function(){ el.classList.add('show'); }, reduce?0:1300+i*240); });
+  setTimeout(function(){ var r=$('radar'); if(r) r.classList.add('go'); }, reduce?0:1700);
 }
-
-// ===== 背景音樂：瀏覽器即時合成的輕柔和弦（不用音樂檔） =====
-var Music=(function(){
-  var AC=window.AudioContext||window.webkitAudioContext, ctx=null, master, noise, next=0, bar=0, timer=null, playing=false;
-  var BEAT=0.6, BAR=BEAT*4;   // 100 BPM，輕快但不吵
-  // C → G → Am → F（明亮的流行和弦進行）
-  var CH=[[48,60,64,67,72],[43,59,62,67,71],[45,60,64,69,72],[41,57,60,65,69]];
-  var ARP=[[1,2,3,4,3,2,3,4],[1,3,2,4,3,4,2,3],[2,3,4,3,1,3,4,2],[1,2,3,2,4,3,2,1]];
-  function hz(m){return 440*Math.pow(2,(m-69)/12)}
-  function setup(){
-    ctx=new AC(); master=ctx.createGain(); master.gain.value=0;
-    var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3400; lp.Q.value=.3;
-    var len=ctx.sampleRate*1.6, ir=ctx.createBuffer(2,len,ctx.sampleRate);
-    for(var c=0;c<2;c++){var d=ir.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2);}
-    var rv=ctx.createConvolver(); rv.buffer=ir; var wet=ctx.createGain(); wet.gain.value=.22;
-    master.connect(lp); lp.connect(ctx.destination); lp.connect(rv); rv.connect(wet); wet.connect(ctx.destination);
-    noise=ctx.createBuffer(1,ctx.sampleRate*.3,ctx.sampleRate); var nd=noise.getChannelData(0); for(var k=0;k<nd.length;k++) nd[k]=Math.random()*2-1;
-  }
-  function tone(f,t,dur,type,vol,atk,rel,fEnd){
-    var o=ctx.createOscillator(), g=ctx.createGain(); o.type=type; o.frequency.setValueAtTime(f,t);
-    if(fEnd) o.frequency.exponentialRampToValueAtTime(fEnd,t+dur);
-    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+atk); g.gain.setTargetAtTime(0,t+dur,rel);
-    o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+rel*6);
-  }
-  function shaker(t,vol){
-    var n=ctx.createBufferSource(); n.buffer=noise; var hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=7000;
-    var g=ctx.createGain(); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0001,t+.06);
-    n.connect(hp); hp.connect(g); g.connect(master); n.start(t); n.stop(t+.1);
-  }
-  function schedule(){
-    while(next < ctx.currentTime+.8){
-      var ch=CH[bar%CH.length], t=next, arp=ARP[bar%ARP.length];
-      // 輕柔大鼓：第 1、3 拍
-      tone(130,t,.16,'sine',.32,.004,.05,45); tone(130,t+2*BEAT,.16,'sine',.26,.004,.05,45);
-      // 彈跳低音：1、2 拍後半、3 拍
-      [[0,.3],[1.5,.2],[2,.3],[3.5,.2]].forEach(function(b){ tone(hz(ch[0]),t+b[0]*BEAT,b[1],'triangle',.16,.01,.08); });
-      // 反拍和弦（像烏克麗麗刷弦）
-      [1,3].forEach(function(b){ for(var i=1;i<4;i++) tone(hz(ch[i]),t+b*BEAT+i*.012,.18,'triangle',.028,.006,.09); });
-      // 八分音符琶音旋律
-      for(var k=0;k<8;k++){ if(bar%8>=4 && k===7) continue; tone(hz(ch[arp[k]]+12),t+k*BEAT/2,.16,'sine',.05,.005,.12); }
-      // 沙鈴：每個八分音符，反拍稍大聲
-      for(var h=0;h<8;h++) shaker(t+h*BEAT/2, h%2?.05:.025);
-      next+=BAR; bar++;
-    }
-  }
-  function start(){
-    if(!AC) return; if(!ctx) setup();
-    if(ctx.state==='suspended') ctx.resume();
-    if(playing) return; playing=true;
-    next=Math.max(next,ctx.currentTime+.1); schedule(); timer=setInterval(schedule,200);
-    master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(.6,ctx.currentTime,.6);
-  }
-  function stop(){
-    if(!ctx||!playing) return; playing=false; clearInterval(timer);
-    master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0,ctx.currentTime,.3);
-    setTimeout(function(){ if(!playing) ctx.suspend(); },1200);
-  }
-  return {start:start, stop:stop, isOn:function(){return playing}};
-})();
-var musicWanted=true;
-try{ if(localStorage.getItem('crushQuizMusic')==='off') musicWanted=false; }catch(e){}
-function syncMusicBtn(){ var b=$('musicBtn'); b.setAttribute('aria-pressed',musicWanted); b.classList.toggle('playing',Music.isOn()); }
-$('musicBtn').onclick=function(e){
-  e.stopPropagation(); musicWanted=!musicWanted;
-  try{ localStorage.setItem('crushQuizMusic',musicWanted?'on':'off'); }catch(err){}
-  musicWanted?Music.start():Music.stop(); syncMusicBtn();
-};
-// 瀏覽器規定要使用者先點一下才能出聲：第一次點畫面任何地方就開始播放
-document.addEventListener('pointerdown',function first(){
-  document.removeEventListener('pointerdown',first,true);
-  if(musicWanted){ Music.start(); syncMusicBtn(); }
-},true);
-document.addEventListener('visibilitychange',function(){
-  if(document.hidden) Music.stop(); else if(musicWanted && Music.isOn()===false && document.body.dataset.started) Music.start();
-  syncMusicBtn();
-});
-document.addEventListener('pointerdown',function(){ document.body.dataset.started='1'; },true);
-syncMusicBtn();
 
 // ===== 測驗人數統計：只記錄「打開／開始／完成」與分數，不含任何個人資料 =====
 var fbCfg={apiKey:"AIzaSyAwExq6zJwIMrhEBxAeQ4xt5QX_6Sg6gEk",authDomain:"career-b5a20.firebaseapp.com",projectId:"career-b5a20",storageBucket:"career-b5a20.firebasestorage.app",messagingSenderId:"329919548793",appId:"1:329919548793:web:ef59f82f9934f29192f3a8"};
