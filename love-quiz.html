@@ -67,6 +67,7 @@ input.t{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #e4dc
 .btn:hover{background-position:100% 0}
 .btn:active{transform:scale(.98)}
 .btn{text-decoration:none}
+.orline{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:13px;color:#9a91b0}.orline::before,.orline::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}.btn.lineoa{margin-top:12px;background:#06C755;color:#fff;box-shadow:0 12px 26px -14px rgba(6,199,85,.8)}
 .btn.line{margin-top:12px;background:#fff;color:var(--ink);border:1.5px solid #e4dcef;box-shadow:none}
 .facts{display:flex;justify-content:center;gap:18px;margin-top:16px;color:var(--sub);font-size:12.5px}
 .facts span{display:flex;align-items:center;gap:5px}
@@ -656,7 +657,8 @@ function renderResult(){
   h+='<div class="panel reveal invite"><div class="mike"><svg class="q"><use href="#i-quote"/></svg><div>'+MIKE[weak.k]+'</div></div>'+
      '<p class="hook">'+lines[0]+'</p><p class="bridge">'+lines[1]+'</p>'+
      '<a class="btn" href="'+bookUrl+'">免費體驗解盤</a>'+
-     '<p class="fine">首次免費，30 分鐘，填完資料就能選時間</p></div>';
+     '<p class="fine">首次免費，30 分鐘，填完資料就能選時間</p>'+
+     '<div class="orline">還沒準備好聊？先加 LINE 也可以</div>'+'<a class="btn lineoa" href="https://line.me/R/ti/p/@516teahz" target="_blank" rel="noopener">加 LINE，免費領取完整解析</a>'+'<p class="fine">把這頁結果截圖傳給 Mike，會親自回你一段完整解析</p>'+'</div>';
 
   h+='<div class="reveal"><button class="btn line" id="again">再測一次</button>'+
      '<p class="share">'+icon('cam')+'截圖這張結果，傳給你的另一半看看<br>Instagram @mikexin425</p></div>';
