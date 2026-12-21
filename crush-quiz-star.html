@@ -232,7 +232,7 @@ input.t::placeholder{color:var(--dim)}
       <div class="track"></div>
       <div class="star me" id="mMe" style="left:8%"></div>
       <div class="star th" id="mTh" style="left:92%"></div>
-      <div class="dist" id="mDist">還看不出距離</div>
+      <div class="dist" id="mDist">答完就知道你們的距離</div>
     </div>
     <div class="stage" id="stage"></div>
   </section>
@@ -512,7 +512,7 @@ function setMeter(){
   var c=closeness();
   var off = c==null?0:c*34;
   $('mMe').style.left=(8+off)+'%'; $('mTh').style.left=(92-off)+'%';
-  $('mDist').innerHTML = c==null ? '還看不出距離' : '靠近程度 <b>'+Math.round(c*100)+'%</b>';
+  $('mDist').textContent = '答完就知道你們的距離';
 }
 
 // ===== 題目 =====
