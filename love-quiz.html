@@ -223,6 +223,7 @@ input.t{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #e4dc
 .music.playing::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--warm);opacity:.5;animation:ring 2.4s ease-out infinite}
 @keyframes ring{from{transform:scale(.9);opacity:.5}to{transform:scale(1.35);opacity:0}}
 
+.tip{margin-top:18px;padding:15px 16px;border-radius:18px;background:#fff6ea;border:1px solid #f6d9b3;font-size:14px;line-height:1.85;color:var(--ink);text-align:left}.tip b:first-child{display:block;color:#c8762a;margin-bottom:4px;font-size:14.5px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
@@ -270,6 +271,7 @@ input.t{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #e4dc
     <h1>你們現在的<br>關係溫度是幾度？</h1>
     <p class="lead">15 題，用最近一個月的真實感受作答。<br>測出你們的相處狀態，和五個關係面向的指數。</p>
 
+    <div class="tip"><b>作答前，請先看這段 ✦</b>請依照你們<b>最近一個月真實的相處</b>作答，不是你希望的樣子，也不是剛在一起時的樣子。<br>越誠實，結果越準，看見的問題也越有用。</div>
     <div class="panel">
       <label class="f" for="nA" style="margin-top:0">你的暱稱（選填）</label>
       <input class="t" id="nA" maxlength="8" placeholder="例如：小明" autocomplete="off">
