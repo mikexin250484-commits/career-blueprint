@@ -42,6 +42,36 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lilac);outline-
 .notif span{font-size:14px;color:#ddd5ee}
 .notif em{font-style:normal;font-size:11.5px;color:var(--sub);align-self:start}
 
+/* 開場：深夜打了又刪的訊息 */
+.sh{position:relative;padding:22px 0 4px;text-align:center}
+.sh::before{content:"";position:absolute;left:50%;top:46%;width:340px;height:340px;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,154,122,.16),rgba(169,156,255,.08) 45%,transparent 70%);filter:blur(8px);animation:glowb 6s ease-in-out infinite;pointer-events:none}
+@keyframes glowb{50%{transform:translate(-50%,-50%) scale(1.12);opacity:.75}}
+.sh-top{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.2em;color:var(--sub);font-variant-numeric:tabular-nums}
+.moon{width:14px;height:14px;border-radius:50%;box-shadow:inset -4px -1px 0 0 var(--amber);transform:rotate(-20deg);filter:drop-shadow(0 0 6px rgba(255,196,107,.6))}
+.sh-win{position:relative;max-width:320px;margin:16px auto 0;padding:16px 16px 14px;border-radius:26px;text-align:left;
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.sh-name{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub)}
+.sh-name .av{width:26px;height:26px;border-radius:9px;font-size:12px}
+.sh-name b{font-weight:500}
+.sh-in{display:inline-block;margin:10px 0 0 34px;padding:11px 14px;border-radius:18px 18px 18px 6px;background:var(--card2);font-size:15px;
+  opacity:0;animation:shin .7s cubic-bezier(.2,1.2,.4,1) .4s forwards}
+@keyframes shin{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.sh-typing{display:flex;gap:4px;width:max-content;margin:8px 0 0 34px;padding:10px 12px;border-radius:16px 16px 16px 6px;background:var(--card2);
+  opacity:0;transition:opacity .5s ease}
+.sh-typing.on{opacity:1}
+.sh-typing i{width:6px;height:6px;border-radius:50%;background:var(--sub);animation:ty 1s infinite}
+.sh-typing i:nth-child(2){animation-delay:.15s}.sh-typing i:nth-child(3){animation-delay:.3s}
+.sh-input{display:flex;align-items:center;gap:2px;margin-top:16px;padding:10px 8px 10px 14px;border-radius:99px;border:1px solid var(--line);background:rgba(0,0,0,.25);
+  min-height:44px;font-size:15px;color:#f1eaff}
+.sh-input #shDraft{white-space:nowrap;overflow:hidden}
+.caret{width:2px;height:18px;background:var(--coral);animation:blink 1s steps(1) infinite;flex:none}
+@keyframes blink{50%{opacity:0}}
+.sh-input .send{margin-left:auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--dim);flex:none}
+.sh-input .send svg{width:15px;height:15px}
+.sh-line{position:relative;margin-top:16px;font-family:var(--serif);font-size:14px;color:var(--sub);letter-spacing:.12em}
+h1,.lead{text-align:center}
 h1{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.4;margin-top:30px}
 h1 .hl{background:linear-gradient(90deg,var(--coral),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{color:var(--sub);line-height:1.85;font-size:15px;margin-top:10px}
@@ -163,9 +193,9 @@ input.t::placeholder{color:var(--dim)}
 .tip{margin-top:20px;padding:15px 16px;border-radius:18px;background:rgba(255,196,107,.08);border:1px solid rgba(255,196,107,.28);font-size:14px;line-height:1.85;color:#e9e2f5}.tip b:first-child{display:block;color:var(--amber);margin-bottom:4px;font-size:14.5px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .notif,.opt{opacity:1}.reveal{opacity:1;transform:none}.radar .shape{transform:none}
+  .opt,.sh-in{opacity:1}.reveal{opacity:1;transform:none}.radar .shape{transform:none}
 }
-@media (max-width:370px){h1{font-size:26px}.lk-time{font-size:64px}.big{font-size:92px}}
+@media (max-width:370px){h1{font-size:26px}.big{font-size:92px}}
 </style>
 </head>
 <body>
@@ -173,15 +203,17 @@ input.t::placeholder{color:var(--dim)}
 
   <!-- 開場 -->
   <section class="screen on" id="s-start">
-    <div class="lock" aria-hidden="true">
-      <div class="lk-date" id="lkDate"></div>
-      <div class="lk-time">23:47</div>
-      <div class="notifs">
-        <div class="notif n1"><div class="av" id="av1">？</div><div><b class="nm">對方</b><span>在幹嘛？</span></div><em>現在</em></div>
-        <div class="notif n2"><div class="av" id="av2">？</div><div><b class="nm">對方</b><span>今天好累喔⋯你呢</span></div><em>3 分鐘前</em></div>
+    <div class="sh" aria-hidden="true">
+      <div class="sh-top"><span class="moon"></span>23:47</div>
+      <div class="sh-win">
+        <div class="sh-name"><span class="av" id="av1">？</span><b class="nm">對方</b></div>
+        <div class="sh-in">今天好累喔⋯你呢</div>
+        <div class="sh-typing" id="shTyping"><i></i><i></i><i></i></div>
+        <div class="sh-input"><span id="shDraft"></span><i class="caret"></i><span class="send"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-6-7-2z" fill="currentColor"/></svg></span></div>
       </div>
+      <p class="sh-line">打了又刪的那句話，才是真心話。</p>
     </div>
-    <h1>那個讓你心動的人，<br><span class="hl">到底有沒有意思？</span></h1>
+    <h1>那個讓你心動的人<br><span class="hl">到底有沒有意思？</span></h1>
     <p class="lead">12 題，都是你們之間真實會發生的日常。<br>回想最近兩週的互動來作答，測出你們的曖昧指數。</p>
 
     <div class="tip"><b>作答前，請先看這段 ✦</b>請依照你們<b>最近兩週真實發生</b>的狀況作答，不是你希望的樣子，也不是你想像中的對方。<br>越誠實，結果越準；還沒發生過的事，選最接近的選項就好。</div>
@@ -408,11 +440,21 @@ function show(id){document.querySelectorAll('.screen').forEach(function(s){s.cla
 function dim(k){for(var i=0;i<DIMS.length;i++) if(DIMS[i].k===k) return DIMS[i];}
 
 // 開場：日期、代號即時顯示在通知上
-(function(){var d=new Date(),w='日一二三四五六';$('lkDate').textContent=(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+w[d.getDay()];})();
+// 開場動畫：對方正在輸入中⋯，你打了又刪
+(function(){
+  var draft=$('shDraft'), typing=$('shTyping');
+  if(reduce){ draft.textContent='其實⋯我有點想你'; return; }
+  var lines=['我也是','其實⋯我有點想你','晚安，早點睡'], li=0;
+  function type(text,i,done){ if(i>text.length){ return setTimeout(done,1400); } draft.textContent=text.slice(0,i); setTimeout(function(){type(text,i+1,done)},130+Math.random()*90); }
+  function del(done){ var t=draft.textContent; if(!t.length){ return setTimeout(done,700); } draft.textContent=Array.from(t).slice(0,-1).join(''); setTimeout(function(){del(done)},60); }
+  function loop(){ type(Array.from(lines[li]).join(''),0,function(){ del(function(){ li=(li+1)%lines.length; loop(); }); }); }
+  setTimeout(loop,1600);
+  (function blinkTyping(){ typing.classList.add('on'); setTimeout(function(){ typing.classList.remove('on'); setTimeout(blinkTyping,2600+Math.random()*1500); },1800+Math.random()*1200); })();
+})();
 function nameNow(){ return $('nB').value.trim() || (pick.th==='f'?'她':pick.th==='m'?'他':'對方'); }
 function syncName(){
   var n=nameNow(); document.querySelectorAll('.nm').forEach(function(e){e.textContent=n});
-  $('av1').textContent=$('av2').textContent=n.slice(0,1);
+  $('av1').textContent=n.slice(0,1);
 }
 $('nB').addEventListener('input',syncName);
 
