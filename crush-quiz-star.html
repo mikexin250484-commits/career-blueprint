@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>曖昧指數測驗｜你們之間，還隔著幾顆星？</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#f3efff; --sub:#b4abd6; --dim:#7d74a3;
+  --me:#ffd27a; --th:#ff8fb1; --glow:#c9b8ff;
+  --glass:rgba(255,255,255,.07); --glass2:rgba(255,255,255,.12); --line:rgba(255,255,255,.14);
+  --serif:"Noto Serif TC",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:#070716;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:block}
+.nebula{position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 30% at 20% 25%,rgba(140,90,255,.22),transparent 70%),
+             radial-gradient(35% 28% at 85% 70%,rgba(255,110,170,.18),transparent 70%),
+             radial-gradient(50% 35% at 50% 110%,rgba(255,200,120,.10),transparent 70%);
+  animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,-3%) scale(1.06)}}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.wrap{max-width:460px;margin:0 auto;padding:24px 18px 70px;position:relative}
+.screen{display:none}.screen.on{display:block;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(4px)}}
+
+/* ===== 星星（兩顆主角） ===== */
+.star{position:absolute;width:var(--s,22px);height:var(--s,22px);border-radius:50%;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,#fff 0 18%,var(--c) 45%,transparent 72%);filter:drop-shadow(0 0 10px var(--c)) drop-shadow(0 0 26px var(--c));
+  animation:pulse 2.6s ease-in-out infinite}
+.star::before,.star::after{content:"";position:absolute;left:50%;top:50%;width:260%;height:2px;transform:translate(-50%,-50%);
+  background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:.8}
+.star::after{transform:translate(-50%,-50%) rotate(90deg)}
+.star.me{--c:var(--me)}.star.th{--c:var(--th);animation-delay:-1.3s}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.18)}}
+.star-lbl{position:absolute;transform:translateX(-50%);font-size:12.5px;color:var(--sub);white-space:nowrap;letter-spacing:.06em}
+
+/* 開場 */
+.hero{position:relative;height:210px;margin-top:6px}
+.hero .link{position:absolute;left:18%;right:18%;top:46%;height:1px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 5px,transparent 5px 12px);animation:flow 1.6s linear infinite}
+@keyframes flow{to{background-position:12px 0}}
+.hero .star.me{left:18%;top:46%;--s:26px}
+.hero .star.th{left:82%;top:46%;--s:26px}
+.hero .lbl-me{left:18%;top:62%}.hero .lbl-th{left:82%;top:62%}
+.hero .q{position:absolute;left:50%;top:30%;transform:translateX(-50%);font-family:var(--serif);font-size:14px;color:var(--dim);letter-spacing:.3em;animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.4}}
+h1{font-family:var(--serif);font-weight:900;font-size:31px;line-height:1.45;text-align:center;text-shadow:0 0 30px rgba(201,184,255,.35)}
+h1 .hl{background:linear-gradient(90deg,var(--me),var(--th));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--sub);line-height:1.9;font-size:15px;margin-top:12px;text-align:center}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 20px 60px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08)}
+.setup{margin-top:24px}
+.lbl{display:block;font-size:13px;color:var(--sub);margin:16px 0 8px}.lbl:first-child{margin-top:0}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{border:1px solid var(--line);background:var(--glass);border-radius:14px;padding:13px;font-weight:700;font-size:15px;transition:all .25s}
+.chip[aria-pressed="true"]{border-color:var(--glow);background:rgba(201,184,255,.18);box-shadow:0 0 20px -6px var(--glow)}
+input.t{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);font:inherit;font-size:15px;background:var(--glass);color:var(--ink)}
+input.t::placeholder{color:var(--dim)}
+.btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:18px;padding:16px;font-size:17px;font-weight:700;margin-top:20px;
+  color:#2b1630;background:linear-gradient(100deg,var(--me),var(--th));box-shadow:0 14px 36px -14px rgba(255,143,177,.9);text-decoration:none;transition:transform .15s,opacity .3s}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.3;cursor:not-allowed;box-shadow:none}.btn[disabled]::after{display:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none;margin-top:12px}.btn.ghost::after{display:none}
+.btn.lineoa{background:#06C755;color:#fff;box-shadow:0 12px 30px -14px rgba(6,199,85,.9);margin-top:12px}
+.hint{font-size:12.5px;color:var(--sub);text-align:center;margin-top:10px;min-height:18px}
+.facts{display:flex;justify-content:center;gap:16px;margin-top:14px;color:var(--dim);font-size:12.5px}
+
+/* ===== 題目 ===== */
+.qtop{display:grid;grid-template-columns:38px 1fr 38px;align-items:center;gap:8px}
+.bk{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--glass);display:grid;place-items:center}
+.bk svg{width:18px;height:18px}
+.qnum{text-align:center;font-size:13px;color:var(--sub);letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.meter{position:relative;height:84px;margin:6px 4px 0}
+.meter .track{position:absolute;left:8%;right:8%;top:40px;height:1px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 4px,transparent 4px 10px)}
+.meter .star{top:40px;--s:20px;transition:left 1.1s cubic-bezier(.3,1.4,.4,1)}
+.meter .dist{position:absolute;left:50%;top:60px;transform:translateX(-50%);font-size:12px;color:var(--sub);white-space:nowrap}
+.meter .dist b{color:var(--ink);font-variant-numeric:tabular-nums}
+.stage{position:relative;min-height:430px;perspective:900px}
+.qcard{position:absolute;inset:0 0 auto 0}
+.qcard.in{animation:cardIn .7s cubic-bezier(.2,.9,.25,1) both}
+.qcard.out{animation:cardOut .55s cubic-bezier(.6,0,.8,.3) both;pointer-events:none}
+.qcard.back.in{animation-name:cardInBack}
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) rotateX(-18deg) scale(.96);filter:blur(6px)}}
+@keyframes cardInBack{from{opacity:0;transform:translateY(-40px) rotateX(18deg) scale(.96);filter:blur(6px)}}
+@keyframes cardOut{to{opacity:0;transform:translateY(-60px) scale(.9) rotateX(14deg);filter:blur(8px)}}
+.scene{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:99px;padding:4px 12px;background:var(--glass)}
+.scene i{width:6px;height:6px;border-radius:50%;background:var(--c,var(--glow));box-shadow:0 0 8px var(--c,var(--glow))}
+.qtext{font-family:var(--serif);font-weight:700;font-size:23px;line-height:1.55;margin:14px 0 18px}
+.qtext .w{display:inline-block;opacity:0;animation:word .5s ease forwards}
+@keyframes word{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.opts{display:grid;gap:10px}
+.opt{position:relative;overflow:hidden;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;text-align:left;width:100%;
+  background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:14px 15px;font-size:15px;line-height:1.6;
+  opacity:0;animation:optIn .55s cubic-bezier(.2,.9,.25,1) forwards;transition:border-color .25s,background .25s,transform .2s}
+@keyframes optIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.opt:hover{background:var(--glass2);transform:translateX(3px)}
+.opt .k{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--sub);transition:all .25s}
+.opt[aria-pressed="true"]{border-color:var(--glow);background:rgba(201,184,255,.16);box-shadow:0 0 26px -8px var(--glow)}
+.opt[aria-pressed="true"] .k{background:var(--glow);color:#1b1335;border-color:transparent;box-shadow:0 0 14px var(--glow)}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rip .7s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.spark{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:50;background:#fff;box-shadow:0 0 10px var(--c,#fff),0 0 20px var(--c,#fff)}
+
+/* ===== 計算中 ===== */
+.calc{text-align:center;padding-top:60px}
+.calc svg{width:240px;height:240px;overflow:visible}
+.calc .cl{stroke:var(--glow);stroke-width:1.5;fill:none;stroke-dasharray:400;stroke-dashoffset:400;animation:draw 2.4s ease forwards}
+.calc .cs{fill:#fff;opacity:0;animation:tw .5s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes tw{to{opacity:1}}
+.calc p{font-family:var(--serif);font-size:20px;margin-top:20px}
+.calc small{display:block;color:var(--sub);margin-top:8px;font-size:13px;min-height:20px}
+
+/* ===== 結果 ===== */
+.rwho{text-align:center;font-size:14px;color:var(--sub);letter-spacing:.06em}
+.rhero{position:relative;height:150px;margin-top:6px}
+.rhero .star{top:56%;--s:28px;transition:left 2s cubic-bezier(.25,1.2,.35,1)}
+.rhero .halo{position:absolute;left:50%;top:56%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%) scale(0);
+  background:radial-gradient(circle,rgba(255,210,122,.55),rgba(255,143,177,.25) 45%,transparent 70%);transition:transform 1.2s ease 1.6s}
+.rhero.meet .halo{transform:translate(-50%,-50%) scale(22)}
+.big{text-align:center;font-family:var(--serif);font-weight:900;font-size:104px;line-height:1;
+  background:linear-gradient(180deg,#fff,var(--me) 60%,var(--th));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;
+  filter:drop-shadow(0 0 30px rgba(255,190,150,.35))}
+.big small{font-size:18px;font-family:"Noto Sans TC";font-weight:500;-webkit-text-fill-color:var(--sub)}
+.pillw{text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 16px;border-radius:99px;font-weight:700;font-size:16px;border:1px solid currentColor;box-shadow:0 0 24px -8px currentColor}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.rline{color:#e4def8;line-height:1.95;font-size:15px;margin:14px auto 0;text-align:center;max-width:28em}
+.reveal{opacity:0;transform:translateY(20px);filter:blur(4px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1),filter .8s ease}
+.reveal.show{opacity:1;transform:none;filter:none}
+.res-card{margin-top:18px}
+.ctitle{font-family:var(--serif);font-size:19px;font-weight:900;margin-bottom:4px}
+.csub{font-size:13px;color:var(--sub)}
+.const{display:block;width:100%;max-width:330px;margin:6px auto 0;overflow:visible}
+.const .ring{fill:none;stroke:rgba(255,255,255,.08);stroke-dasharray:2 6}
+.const .ax{stroke:rgba(255,255,255,.06)}
+.const .edge{fill:none;stroke:url(#cg);stroke-width:2;stroke-linejoin:round;stroke-dasharray:1200;stroke-dashoffset:1200}
+.const.go .edge{transition:stroke-dashoffset 2.2s ease;stroke-dashoffset:0}
+.const .fillp{fill:rgba(201,184,255,.10);opacity:0}
+.const.go .fillp{transition:opacity 1s ease 1.8s;opacity:1}
+.const .pt{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.const.go .pt{transition:transform .6s cubic-bezier(.3,1.6,.4,1),opacity .4s;opacity:1;transform:scale(1)}
+.const text{font-size:13px;font-weight:700;fill:var(--ink);text-anchor:middle}
+.const text.v{font-size:12px;fill:var(--me);font-weight:500}
+.sig{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-top:1px dashed var(--line)}
+.sig b{font-size:15px}.sig b small{font-weight:400;color:var(--sub);font-size:12px;margin-left:6px}
+.lv{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;align-self:center}
+.lv.g{background:rgba(111,227,181,.15);color:#7ff0c2}.lv.m{background:rgba(255,210,122,.15);color:var(--me)}.lv.w{background:rgba(255,143,177,.15);color:var(--th)}
+.sig p{grid-column:1/-1;font-size:13.5px;color:var(--sub);line-height:1.75}
+.note{display:flex;gap:12px;border-radius:16px;padding:14px 15px;margin-top:10px;line-height:1.8;font-size:14.5px;background:rgba(255,210,122,.07);border:1px solid rgba(255,210,122,.18)}
+.note .ic{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;background:rgba(255,210,122,.2);color:var(--me)}
+.path{display:block;width:100%;margin-top:8px;overflow:visible}
+.path .pl{fill:none;stroke:rgba(255,255,255,.12);stroke-width:1.5;stroke-dasharray:3 6}
+.path .pd{fill:rgba(255,255,255,.18)}
+.path .pd.past{fill:rgba(255,210,122,.6)}
+.path .pd.on{fill:#fff;filter:drop-shadow(0 0 6px var(--me)) drop-shadow(0 0 14px var(--th));animation:beat 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes beat{50%{transform:scale(1.35)}}
+.path text{font-size:12.5px;fill:var(--dim);text-anchor:middle;font-weight:500}
+.path text.on{fill:var(--ink);font-weight:700}
+.stnote{font-size:14px;color:#e4def8;line-height:1.85;margin-top:4px;text-align:center}
+.quote{font-family:var(--serif);font-size:18px;line-height:1.9;margin-top:10px}
+.quote::before{content:"✦";display:block;color:var(--me);font-size:16px;margin-bottom:6px;text-shadow:0 0 12px var(--me)}
+.hook{font-family:var(--serif);font-weight:900;font-size:22px;line-height:1.55;margin-top:18px;padding-top:18px;border-top:1px dashed var(--line)}
+.bridge{font-size:15px;line-height:1.9;margin-top:8px;color:var(--sub)}
+.fine{text-align:center;font-size:12.5px;color:var(--sub);margin-top:10px}
+.orline{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:13px;color:var(--dim)}
+.orline::before,.orline::after{content:"";flex:1;height:1px;background:currentColor;opacity:.4}
+.share{text-align:center;color:var(--sub);font-size:13px;margin-top:22px;line-height:1.8}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .opt,.qtext .w,.calc .cs{opacity:1}.calc .cl{stroke-dashoffset:0}
+  .reveal{opacity:1;transform:none;filter:none}
+  .const .edge{stroke-dashoffset:0}.const .pt,.const .fillp{opacity:1;transform:none}
+}
+@media (max-width:370px){h1{font-size:26px}.big{font-size:88px}.qtext{font-size:20px}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+<div class="wrap">
+
+  <!-- 開場 -->
+  <section class="screen on" id="s-start">
+    <div class="hero" aria-hidden="true">
+      <div class="link"></div>
+      <div class="q">？？？</div>
+      <div class="star me"></div><div class="star th"></div>
+      <div class="star-lbl lbl-me">你</div><div class="star-lbl lbl-th" id="lblTh">對方</div>
+    </div>
+    <h1>你們之間，<br><span class="hl">還隔著幾顆星的距離？</span></h1>
+    <p class="lead">12 題，回想你們最近兩週的互動。<br>每答一題，兩顆星就會靠近，或是走遠。</p>
+
+    <div class="glass setup">
+      <span class="lbl">你是</span>
+      <div class="chips" id="selMe">
+        <button class="chip" data-v="m" aria-pressed="false">男生</button>
+        <button class="chip" data-v="f" aria-pressed="false">女生</button>
+      </div>
+      <span class="lbl">你想測的對象是</span>
+      <div class="chips" id="selTh">
+        <button class="chip" data-v="m" aria-pressed="false">男生</button>
+        <button class="chip" data-v="f" aria-pressed="false">女生</button>
+      </div>
+      <label class="lbl" for="nB">對方的代號（選填）</label>
+      <input class="t" id="nB" maxlength="8" placeholder="例如：小A" autocomplete="off">
+      <button class="btn" id="go" disabled>開始測量距離 ✦</button>
+      <div class="hint" id="goHint">先選你是誰、想測的對象是誰</div>
+      <div class="facts"><span>12 題</span><span>約 3 分鐘</span><span>不記錄個人資料</span></div>
+    </div>
+  </section>
+
+  <!-- 題目 -->
+  <section class="screen" id="s-q">
+    <div class="qtop">
+      <button class="bk" id="prev" aria-label="上一題"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="qnum" id="qNum"></div><span></span>
+    </div>
+    <div class="meter" aria-hidden="true">
+      <div class="track"></div>
+      <div class="star me" id="mMe" style="left:8%"></div>
+      <div class="star th" id="mTh" style="left:92%"></div>
+      <div class="dist" id="mDist">還看不出距離</div>
+    </div>
+    <div class="stage" id="stage"></div>
+  </section>
+
+  <!-- 計算中 -->
+  <section class="screen" id="s-calc">
+    <div class="calc">
+      <svg viewBox="0 0 240 240" aria-hidden="true">
+        <path class="cl" d="M40 170 L90 70 L150 110 L200 50 L180 180 Z"/>
+        <circle class="cs" cx="40" cy="170" r="4" style="animation-delay:.1s"/>
+        <circle class="cs" cx="90" cy="70" r="4" style="animation-delay:.6s"/>
+        <circle class="cs" cx="150" cy="110" r="4" style="animation-delay:1.1s"/>
+        <circle class="cs" cx="200" cy="50" r="4" style="animation-delay:1.6s"/>
+        <circle class="cs" cx="180" cy="180" r="4" style="animation-delay:2.1s"/>
+      </svg>
+      <p>正在把你們的訊號，連成星座⋯</p>
+      <small id="calcTxt"></small>
+    </div>
+  </section>
+
+  <!-- 結果 -->
+  <section class="screen" id="s-res"><div id="res"></div></section>
+</div>
+
+<script>
+// ===== 五種訊號 =====
+var DIMS = [
+  {k:'act',   name:'主動度', en:'誰先開口',   c:'#ff7a8a'},
+  {k:'care',  name:'在意度', en:'記不記得你', c:'#ffc46b'},
+  {k:'only',  name:'專屬感', en:'特別待遇',   c:'#a99cff'},
+  {k:'move',  name:'推進度', en:'往前一步',   c:'#7cc4ff'},
+  {k:'steady',name:'心安度', en:'不用一直猜', c:'#6fe3b5'}
+];
+
+// ===== 題目：只問曖昧中「實際會發生」的日常互動，回想最近兩週作答（s：分數 0–3；f：選到時的特別提醒）=====
+// 觀察重點整理自 PTT Boy-Girl、Dcard 感情板、Threads 上大家判斷曖昧最常看的訊號與雷點
+var QF = [ // 對象是女生
+  {d:'act', at:'回想最近兩週｜聊天', q:'你們的聊天，通常是誰先開口？', o:[
+    {t:'差不多一半一半，她也常主動找我', s:3},
+    {t:'大多是我先，但她偶爾也會主動', s:2},
+    {t:'幾乎都是我先開口', s:1},
+    {t:'都是我先，我不傳就不會聊', s:0}]},
+  {d:'steady', at:'回想最近兩週｜聊天', q:'她回你訊息的速度，通常是？', o:[
+    {t:'大多很快，忙的話會先說一聲', s:3},
+    {t:'有快有慢，但當天一定會回', s:2},
+    {t:'常常隔好幾個小時才回', s:1},
+    {t:'常已讀不回，或隔天才回，還說「剛剛在忙」', s:0, f:'「剛剛在忙」偶爾是真的，常常就是一種委婉。觀察她忙完之後，會不會主動回來找你。'}]},
+  {d:'care', at:'回想最近兩週｜聊天', q:'聊天的時候，她會問你的事嗎？（工作、生活、興趣）', o:[
+    {t:'常常問，而且會追問細節', s:3},
+    {t:'偶爾會問', s:2},
+    {t:'很少問，多半是我在問她', s:1},
+    {t:'幾乎不問，也不太接話', s:0}]},
+  {d:'act', at:'回想最近兩週｜聊天', q:'你們多久聊一次？', o:[
+    {t:'幾乎每天都有聊', s:3},
+    {t:'一週會聊好幾天', s:2},
+    {t:'偶爾才聊一次', s:1},
+    {t:'我沒找她，就會好幾天沒聊', s:0}]},
+  {d:'care', at:'你們的互動', q:'你之前跟她說過的事，她記得嗎？', o:[
+    {t:'記得，還會主動提起或關心後續', s:3},
+    {t:'我提了她就會想起來', s:2},
+    {t:'常常不記得', s:1},
+    {t:'好像都沒放在心上', s:0}]},
+  {d:'move', at:'你們的互動', q:'你們平常聊的內容，大多是？', o:[
+    {t:'會聊到心事、過去，或對未來的想法', s:3},
+    {t:'分享日常生活，什麼都能聊', s:2},
+    {t:'打招呼、寒暄居多', s:1},
+    {t:'大多是她有事才找我（問事情、請我幫忙）', s:0, f:'她多半是需要幫忙時才找你。小心這段曖昧，正慢慢滑向「工具人」。'}]},
+  {d:'act', at:'你們的互動', q:'你們見過面嗎？通常是怎麼約成的？', o:[
+    {t:'見過，而且她也會主動約我', s:3},
+    {t:'見過，大多是我約，她都會答應', s:2},
+    {t:'還沒單獨約過，目前都是線上聊', s:1},
+    {t:'我約過，但她常說有事或「再看看」', s:0}]},
+  {d:'move', at:'你們的互動', q:'除了打字，你們講過電話或視訊嗎？', o:[
+    {t:'有，她也會主動打給我', s:3},
+    {t:'有，通常是我提議', s:2},
+    {t:'還沒有，一直都是打字', s:1},
+    {t:'我提過，但她好像不太想', s:0}]},
+  {d:'only', at:'你的感覺', q:'你覺得她對你，跟對其他朋友有不一樣嗎？', o:[
+    {t:'明顯不一樣，對我特別有耐心、特別照顧', s:3},
+    {t:'好像有一點不一樣', s:2},
+    {t:'看不太出來，她對大家都很好', s:1},
+    {t:'她對別人好像還比較熱絡', s:0}]},
+  {d:'only', at:'你的感覺', q:'她會跟你聊到其他男生嗎？（追求者、曖昧對象、前任）', o:[
+    {t:'幾乎不會，感覺她沒在跟別人聊', s:3},
+    {t:'偶爾提到，聽起來就只是朋友', s:2},
+    {t:'會提，而且我分不清她跟對方是什麼關係', s:1},
+    {t:'常提起誰在追她、誰約她，好像我只是朋友', s:0, f:'她很自然地跟你聊其他追求者，代表她可能把你放在「可以分享心事的朋友」位置。'}]},
+  {d:'move', at:'你們的互動', q:'你們聊過「下次一起去做什麼」嗎？', o:[
+    {t:'有，而且後來真的一起去了', s:3},
+    {t:'有聊過，還沒實現', s:2},
+    {t:'還沒聊到這種話題', s:1},
+    {t:'我提過，她都帶過或轉移話題', s:0}]},
+  {d:'steady', at:'最後一題', q:'想到她的時候，你心裡最接近哪種感覺？', o:[
+    {t:'安心。我知道她對我是有意思的', s:3},
+    {t:'期待，但偶爾會不太確定', s:2},
+    {t:'一直在猜，一句「哈哈」都要想半天', s:1},
+    {t:'有點累，好像一直是我一個人在撐', s:0}]}
+];
+var QM = [ // 對象是男生
+  {d:'act', at:'回想最近兩週｜聊天', q:'你們的聊天，通常是誰先開口？', o:[
+    {t:'差不多一半一半，他也常主動找我', s:3},
+    {t:'大多是我先，但他偶爾也會主動', s:2},
+    {t:'幾乎都是我先開口', s:1},
+    {t:'都是我先；他會主動的時候，多半是半夜傳「睡了沒」', s:0, f:'只在深夜或無聊時出現，比較像是在填補空檔，不一定是想認真了解妳。'}]},
+  {d:'steady', at:'回想最近兩週｜聊天', q:'他回妳訊息的速度，通常是？', o:[
+    {t:'大多很快，忙的話會先說一聲', s:3},
+    {t:'有快有慢，但當天一定會回', s:2},
+    {t:'忽冷忽熱，有時秒回、有時消失半天', s:1},
+    {t:'常已讀不回，或好幾天後才若無其事出現', s:0}]},
+  {d:'care', at:'回想最近兩週｜聊天', q:'聊天的時候，他會問妳的事嗎？（工作、生活、興趣）', o:[
+    {t:'常常問，而且會追問細節', s:3},
+    {t:'偶爾會問', s:2},
+    {t:'很少問，大多在講他自己', s:1, f:'他很少問妳的事。真正有興趣的人，會想了解妳，而不只是想被妳聽。'},
+    {t:'幾乎不問，也不太接話', s:0}]},
+  {d:'act', at:'回想最近兩週｜聊天', q:'你們多久聊一次？', o:[
+    {t:'幾乎每天都有聊', s:3},
+    {t:'一週會聊好幾天', s:2},
+    {t:'偶爾才聊一次', s:1},
+    {t:'我沒找他，就會好幾天沒聊', s:0}]},
+  {d:'care', at:'你們的互動', q:'妳之前跟他說過的事，他記得嗎？', o:[
+    {t:'記得，還會主動提起或關心後續', s:3},
+    {t:'我提了他就會想起來', s:2},
+    {t:'常常不記得', s:1},
+    {t:'好像都沒放在心上', s:0}]},
+  {d:'move', at:'你們的互動', q:'你們平常聊的內容，大多是？', o:[
+    {t:'會聊到心事、過去，或對未來的想法', s:3},
+    {t:'分享日常生活，什麼都能聊', s:2},
+    {t:'打招呼、寒暄居多', s:1},
+    {t:'大多是他無聊、需要人陪的時候才聊', s:0}]},
+  {d:'act', at:'你們的互動', q:'你們見過面嗎？通常是怎麼約成的？', o:[
+    {t:'見過，他會主動約，而且會先安排好時間地點', s:3},
+    {t:'見過，他會約，但多半是臨時問「要不要出來」', s:2},
+    {t:'還沒單獨約過，目前都是線上聊', s:1},
+    {t:'大多是我約，他常說「再看看」', s:0}]},
+  {d:'move', at:'你們的互動', q:'除了打字，你們講過電話或視訊嗎？', o:[
+    {t:'有，他也會主動打給我', s:3},
+    {t:'有，通常是我提議', s:2},
+    {t:'還沒有，一直都是打字', s:1},
+    {t:'我提過，但他好像不太想', s:0}]},
+  {d:'only', at:'妳的感覺', q:'妳覺得他對妳，跟對其他朋友有不一樣嗎？', o:[
+    {t:'明顯不一樣，對我特別有耐心、特別照顧', s:3},
+    {t:'好像有一點不一樣', s:2},
+    {t:'看不太出來，他對大家都很好', s:1},
+    {t:'他對別人好像還比較熱絡', s:0}]},
+  {d:'only', at:'妳的感覺', q:'他會跟妳聊到其他女生嗎？（乾妹妹、曖昧對象、前任）', o:[
+    {t:'幾乎不會，感覺他沒在跟別人聊', s:3},
+    {t:'偶爾提到，聽起來就只是朋友', s:2},
+    {t:'會提，而且我分不清他跟對方是什麼關係', s:1},
+    {t:'他有很親的乾妹妹或還在聯絡的前任，而且覺得沒什麼', s:0, f:'乾妹妹、紅顏知己、還在聯絡的前任，是 Dcard、PTT 上最常見的交往地雷之一，曖昧期就值得問清楚。'}]},
+  {d:'move', at:'你們的互動', q:'你們聊過「下次一起去做什麼」嗎？', o:[
+    {t:'有，而且後來真的一起去了', s:3},
+    {t:'有聊過，還沒實現', s:2},
+    {t:'還沒聊到這種話題', s:1},
+    {t:'我提過，他都帶過或轉移話題', s:0}]},
+  {d:'steady', at:'最後一題', q:'想到他的時候，妳心裡最接近哪種感覺？', o:[
+    {t:'安心。我知道他對我是有意思的', s:3},
+    {t:'期待，但偶爾會不太確定', s:2},
+    {t:'一直在猜他到底是什麼意思', s:1},
+    {t:'有點累，好像一直是我一個人在撐', s:0}]}
+];
+
+// ===== 結果文案（{P}=她/他，{Y}=你/妳）=====
+var STATUS = [
+  {min:80, name:'雙向奔赴中', chance:'很高', color:'#6fe3b5', line:'{P}的回應不只是禮貌，而是在主動靠近{Y}。{Y}們缺的，可能只是一個把話說清楚的時機。'},
+  {min:60, name:'升溫觀察中', chance:'有機會', color:'#ffc46b', line:'好感是真的，但{P}還在觀察{Y}。這個階段節奏比速度重要，太急反而會把對方推遠。'},
+  {min:40, name:'模糊拉扯中', chance:'說不準', color:'#7cc4ff', line:'時好時壞的訊號，讓{Y}很難判斷。可能是{P}還沒想清楚，也可能是{Y}一個人在加溫。'},
+  {min:0,  name:'單向付出中', chance:'偏低', color:'#ff7a8a', line:'目前大部分的力氣是{Y}在出。這不代表{Y}不夠好，只是{Y}還沒被{P}放到重要的位置。'}
+];
+var DIMTXT = {
+  act:{g:'{P}會主動靠近{Y}，這段曖昧不是{Y}一個人在撐。',m:'{P}有回應，但主動的多半還是{Y}，熱度還不平均。',w:'幾乎都是{Y}在開口、{Y}在約。曖昧拖久了，很容易變成單戀。'},
+  care:{g:'{P}記得{Y}、也想了解{Y}，這是好感最誠實的證據。',m:'{P}對{Y}有基本的關心，但還沒深入到想真正認識{Y}。',w:'{P}很少把心思放在{Y}身上，{Y}在{P}心裡的位置，可能比想像中淺。'},
+  only:{g:'{Y}享有別人沒有的特別待遇，在{P}心中是不一樣的。',m:'{P}對{Y}不錯，但還分不清這是喜歡，還是{P}本來就對人好。',w:'{Y}跟其他人的待遇差不多，{P}身邊甚至可能有更靠近的人。'},
+  move:{g:'{Y}們不只是聊天，而是開始走進彼此的生活。',m:'聊得來，但一直停在同一個位置，缺一個讓關係升溫的契機。',w:'{Y}們的互動停在文字裡，現實生活的交集還太少。'},
+  steady:{g:'跟{P}相處{Y}是安心的，不需要一直猜。',m:'偶爾忽冷忽熱讓{Y}有點不安，但還在可以理解的範圍。',w:'{Y}花了很多力氣在猜{P}的心。這種消耗，本身就是一個訊號。'}
+};
+var MIKE = {
+  act:'主動不是越多越好，節奏比速度重要。先停一拍，看對方會不會往前走半步。',
+  care:'被記得，是喜歡最誠實的證據。如果對方還記不住你，先別急著證明自己，先讓對方看見真實的你。',
+  only:'好感不是運氣，是選擇出場的方式。讓自己成為「特別的那一個」，而不是「隨時都在的那一個」。',
+  move:'關係不是靠追，是靠設計體驗。與其每天多聊幾句，不如一起完成一件事，創造一段共同的回憶。',
+  steady:'真正的好感會讓人安心，不會讓你一直猜。如果你已經很累，該問的不是對方怎麼想，而是你想被怎麼對待。'
+};
+var CURVE = ['觀察','靠近','互動','分享','共創','承諾'];
+var CURVE_TXT = [
+  '{Y}們還在互相觀察，{P}對{Y}的認識還不夠多。',
+  '有一點靠近了，但還沒建立穩定的互動節奏。',
+  '{Y}們有固定的互動，下一步是讓{P}認識更真實的{Y}。',
+  '開始分享彼此的生活，好感正在往「喜歡」走。',
+  '{Y}們有了共同的回憶，關係正在升溫，缺的是一個明確的時機。',
+  '訊號很明確了。比起繼續猜，現在更適合把話說清楚。'
+];
+var CALC = ['整理{P}主動找{Y}的次數⋯','比對在意與專屬感⋯','檢查關係有沒有在往前⋯','確認{Y}需不需要再猜⋯'];
+var BOOK_URL = 'love-booking.html';
+
+// ===== 狀態 =====
+var pick={me:null, th:null}, QS=QM, PR='他', YO='你', NAME='', idx=0, ans=[], busy=false, RES={};
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pr(s){return s.replace(/\{P\}/g,PR).replace(/\{Y\}們/g,'你們').replace(/\{Y\}/g,YO)}
+function fix(t){ return YO==='妳' ? t : t.replace(/妳/g,'你'); }
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});$(id).classList.add('on');window.scrollTo(0,0)}
+function dim(k){for(var i=0;i<DIMS.length;i++) if(DIMS[i].k===k) return DIMS[i];}
+
+// ===== 星空背景：閃爍的星星＋偶爾的流星 =====
+(function(){
+  var cv=$('sky'), ctx=cv.getContext('2d'), W=0, H=0, dpr=1, stars=[], shoot=null, nextShoot=0;
+  function size(){
+    dpr=Math.min(window.devicePixelRatio||1,2); W=window.innerWidth; H=window.innerHeight;
+    cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(W*H/2600); stars=[];
+    for(var i=0;i<n;i++) stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,p:Math.random()*6.28,s:Math.random()*1.5+.4,v:Math.random()*.06+.01});
+  }
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<stars.length;i++){
+      var s=stars[i], a=reduce?.7:(.35+.65*(.5+.5*Math.sin(t/1000*s.s+s.p)));
+      if(!reduce){ s.y-=s.v; if(s.y<-2){s.y=H+2; s.x=Math.random()*W;} }
+      ctx.globalAlpha=a; ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,6.283); ctx.fill();
+    }
+    if(!reduce){
+      if(!shoot && t>nextShoot){ shoot={x:Math.random()*W*.7+W*.2,y:Math.random()*H*.35,vx:-7-Math.random()*4,vy:3+Math.random()*2,life:0}; }
+      if(shoot){
+        shoot.life++; shoot.x+=shoot.vx; shoot.y+=shoot.vy;
+        var g=ctx.createLinearGradient(shoot.x,shoot.y,shoot.x-shoot.vx*12,shoot.y-shoot.vy*12);
+        g.addColorStop(0,'rgba(255,255,255,.9)'); g.addColorStop(1,'rgba(255,255,255,0)');
+        ctx.globalAlpha=Math.max(0,1-shoot.life/60); ctx.strokeStyle=g; ctx.lineWidth=1.6;
+        ctx.beginPath(); ctx.moveTo(shoot.x,shoot.y); ctx.lineTo(shoot.x-shoot.vx*12,shoot.y-shoot.vy*12); ctx.stroke();
+        if(shoot.life>60){ shoot=null; nextShoot=t+4000+Math.random()*5000; }
+      }
+      requestAnimationFrame(draw);
+    }
+    ctx.globalAlpha=1;
+  }
+  size(); window.addEventListener('resize',function(){size(); if(reduce) draw(0);});
+  nextShoot=2500; requestAnimationFrame(draw);
+})();
+
+// ===== 開場 =====
+function nameNow(){ return $('nB').value.trim() || (pick.th==='f'?'她':pick.th==='m'?'他':'對方'); }
+$('nB').addEventListener('input',function(){ $('lblTh').textContent=nameNow(); });
+function bindSel(id,key){
+  $(id).querySelectorAll('.chip').forEach(function(b){
+    b.onclick=function(){
+      pick[key]=b.dataset.v;
+      $(id).querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      if(key==='me' && !pick.th){
+        var opp=b.dataset.v==='m'?'f':'m'; pick.th=opp;
+        $('selTh').querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===opp)});
+      }
+      var ok=pick.me&&pick.th; $('go').disabled=!ok;
+      $('goHint').textContent = ok ? '題目會依「'+(pick.th==='f'?'她':'他')+'」的角度出題' : '先選你是誰、想測的對象是誰';
+      $('lblTh').textContent=nameNow();
+    };
+  });
+}
+bindSel('selMe','me'); bindSel('selTh','th');
+
+$('go').onclick=function(){
+  if(!pick.me||!pick.th) return;
+  QS = pick.th==='f'?QF:QM; PR = pick.th==='f'?'她':'他'; YO = pick.me==='f'?'妳':'你';
+  NAME = $('nB').value.trim(); ans=[]; idx=0;
+  track('start');
+  setMeter(); show('s-q'); renderQ('in');
+};
+$('prev').onclick=function(){
+  if(busy) return;
+  if(idx>0){ idx--; renderQ('in back'); } else show('s-start');
+};
+
+// ===== 距離計：答得越靠近，兩顆星越靠近 =====
+function closeness(){
+  var s=0,n=0; QS.forEach(function(q,i){ if(ans[i]!=null){ s+=q.o[ans[i]].s; n+=3; } });
+  return n? s/n : null;
+}
+function setMeter(){
+  var c=closeness();
+  var off = c==null?0:c*34;
+  $('mMe').style.left=(8+off)+'%'; $('mTh').style.left=(92-off)+'%';
+  $('mDist').innerHTML = c==null ? '還看不出距離' : '靠近程度 <b>'+Math.round(c*100)+'%</b>';
+}
+
+// ===== 題目 =====
+function renderQ(dir){
+  var q=QS[idx], d=dim(q.d), sel=ans[idx];
+  $('qNum').textContent='第 '+(idx+1)+' / '+QS.length+' 題';
+  var text=fix(q.q), chars='', step=reduce?0:22;
+  Array.from(text).forEach(function(ch,i){ chars+='<span class="w" style="animation-delay:'+(i*step)+'ms">'+esc(ch)+'</span>'; });
+  var base = reduce?0:Math.min(text.length*step+120, 900);
+  var h='<div class="qcard '+dir+'"><span class="scene" style="--c:'+d.c+'"><i></i>'+esc(q.at)+'｜'+d.name+'</span>'+
+        '<div class="qtext">'+chars+'</div><div class="opts">';
+  q.o.forEach(function(o,i){
+    h+='<button class="opt" style="animation-delay:'+(base+i*90)+'ms" data-o="'+i+'" aria-pressed="'+(sel===i)+'"><span class="k">'+'ABCD'[i]+'</span><span>'+esc(fix(o.t))+'</span></button>';
+  });
+  h+='</div></div>';
+  var stage=$('stage'), old=stage.querySelector('.qcard');
+  if(old && !reduce){
+    old.className='qcard out'; busy=true;
+    setTimeout(function(){ stage.innerHTML=h; bind(); busy=false; },380);
+  } else { stage.innerHTML=h; bind(); }
+}
+function bind(){
+  $('stage').querySelectorAll('.opt').forEach(function(b){ b.onclick=function(e){ choose(+b.dataset.o,b,e); }; });
+}
+function ripple(btn,e){
+  var r=btn.getBoundingClientRect(), d=Math.max(r.width,r.height)*2.2, s=document.createElement('span');
+  s.className='ripple'; s.style.width=s.style.height=d+'px';
+  s.style.left=((e&&e.clientX?e.clientX:r.left+r.width/2)-r.left-d/2)+'px';
+  s.style.top=((e&&e.clientY?e.clientY:r.top+r.height/2)-r.top-d/2)+'px';
+  btn.appendChild(s); setTimeout(function(){s.remove()},700);
+}
+function sparks(btn,score){
+  if(reduce) return;
+  var r=btn.getBoundingClientRect(), tgt=(score>=2?$('mTh'):$('mMe')).getBoundingClientRect();
+  var tx=tgt.left+tgt.width/2, ty=tgt.top+tgt.height/2, col=score>=2?'#ff8fb1':'#ffd27a';
+  for(var i=0;i<10;i++){
+    (function(i){
+      var s=document.createElement('span'); s.className='spark'; s.style.setProperty('--c',col);
+      var sx=r.left+r.width*(.2+Math.random()*.6), sy=r.top+r.height/2;
+      s.style.left=sx+'px'; s.style.top=sy+'px'; document.body.appendChild(s);
+      var mx=sx+(Math.random()-.5)*160, my=sy-60-Math.random()*80;
+      s.animate([{transform:'translate(0,0) scale(1)',opacity:1},
+                 {transform:'translate('+(mx-sx)+'px,'+(my-sy)+'px) scale(1.2)',opacity:1,offset:.45},
+                 {transform:'translate('+(tx-sx)+'px,'+(ty-sy)+'px) scale(.3)',opacity:0}],
+                {duration:900+i*40,easing:'cubic-bezier(.3,.7,.4,1)'}).onfinish=function(){s.remove()};
+    })(i);
+  }
+}
+function choose(oi,btn,e){
+  if(busy) return; busy=true;
+  ans[idx]=oi;
+  $('stage').querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed',x===btn)});
+  ripple(btn,e); sparks(btn,QS[idx].o[oi].s);
+  setTimeout(setMeter, reduce?0:500);
+  setTimeout(function(){
+    busy=false;
+    if(idx<QS.length-1){ idx++; renderQ('in'); } else calculating();
+  }, reduce?0:950);
+}
+
+function calculating(){
+  show('s-calc');
+  var i=0; $('calcTxt').textContent=pr(CALC[0]);
+  var t=setInterval(function(){ i++; if(i<CALC.length) $('calcTxt').textContent=pr(CALC[i]); },650);
+  setTimeout(function(){ clearInterval(t); renderResult(); show('s-res'); animateResult(); track('finish',{score:RES.total, weak:RES.weak}); }, reduce?200:2900);
+}
+
+// ===== 計分 =====
+function score(){
+  var s={}, n={}; DIMS.forEach(function(d){s[d.k]=0;n[d.k]=0});
+  QS.forEach(function(q,i){ s[q.d]+=q.o[ans[i]].s; n[q.d]+=3; });
+  var tot=0; DIMS.forEach(function(d){ s[d.k]=Math.round(s[d.k]/n[d.k]*100); tot+=s[d.k]; });
+  s.total=Math.round(tot/DIMS.length); return s;
+}
+function statusOf(t){for(var i=0;i<STATUS.length;i++) if(t>=STATUS[i].min) return STATUS[i];}
+function lv(v){return v>=75?['g','明顯']:v>=45?['m','普通']:['w','微弱']}
+function curveIdx(s){
+  var t=s.total, i = t<25?0 : t<40?1 : t<55?2 : t<70?3 : t<85?4 : 5;
+  if(i>=4 && s.move<60) i=3;
+  return i;
+}
+
+// 五種訊號連成的星座
+function constellation(s){
+  var cx=160, cy=150, R=98, pts=[], h='<svg class="const" id="const" viewBox="0 0 320 300" role="img" aria-label="五種訊號星座圖">'+
+    '<defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8fb1"/></linearGradient></defs>';
+  function pt(i,r){var a=(-90+i*72)*Math.PI/180;return [cx+r*Math.cos(a), cy+r*Math.sin(a)]}
+  h+='<polygon class="ring" points="'+DIMS.map(function(_,i){return pt(i,R).join(',')}).join(' ')+'"/>';
+  DIMS.forEach(function(d,i){ var e=pt(i,R); h+='<line class="ax" x1="'+cx+'" y1="'+cy+'" x2="'+e[0]+'" y2="'+e[1]+'"/>'; pts.push(pt(i,Math.max(.12,s[d.k]/100)*R)); });
+  var poly=pts.map(function(p){return p.join(',')}).join(' ');
+  h+='<polygon class="fillp" points="'+poly+'"/><polygon class="edge" points="'+poly+'"/>';
+  DIMS.forEach(function(d,i){
+    var p=pts[i], l=pt(i,R+26), sz=3+s[d.k]/100*4;
+    h+='<circle class="pt" cx="'+p[0]+'" cy="'+p[1]+'" r="'+sz+'" fill="#fff" style="transition-delay:'+(.3+i*.35)+'s;filter:drop-shadow(0 0 6px '+d.c+') drop-shadow(0 0 12px '+d.c+')"/>';
+    h+='<text x="'+l[0]+'" y="'+(l[1]+(i===0?-4:4))+'">'+d.name+'</text><text class="v" x="'+l[0]+'" y="'+(l[1]+(i===0?12:20))+'">'+s[d.k]+'</text>';
+  });
+  return h+'</svg>';
+}
+// 關係走到哪一步
+function pathSvg(ci){
+  var xs=[24,82,140,198,256,314], ys=[88,74,62,52,44,38], h='<svg class="path" viewBox="0 0 338 120" aria-label="關係成長曲線">';
+  h+='<path class="pl" d="M24 88 C80 74 120 64 160 58 S260 42 314 38"/>';
+  CURVE.forEach(function(n,i){
+    var cls=i===ci?'on':(i<ci?'past':'');
+    h+='<circle class="pd '+cls+'" cx="'+xs[i]+'" cy="'+ys[i]+'" r="'+(i===ci?7:4)+'"/>';
+    h+='<text class="'+(i===ci?'on':'')+'" x="'+xs[i]+'" y="'+(ys[i]+(i===ci?26:22))+'">'+n+'</text>';
+  });
+  return h+'</svg>';
+}
+
+function renderResult(){
+  var s=score(), total=s.total, st=statusOf(total);
+  var sorted=DIMS.slice().sort(function(x,y){return s[x.k]-s[y.k]});
+  var weak=sorted[0];
+  RES={total:total, weak:weak.name};
+  var who=NAME?esc(NAME):PR, h='';
+
+  h+='<div class="rwho">'+YO+'和 '+who+' 的曖昧指數</div>'+
+     '<div class="rhero" id="rhero" aria-hidden="true"><div class="halo"></div>'+
+     '<div class="star me" id="rMe" style="left:10%"></div><div class="star th" id="rTh" style="left:90%"></div></div>'+
+     '<div class="big"><span id="num">0</span><small> / 100</small></div>'+
+     '<div class="pillw reveal"><span class="pill" style="color:'+st.color+'"><i></i>'+st.name+'｜發展機會：'+st.chance+'</span></div>'+
+     '<p class="rline reveal">'+pr(st.line)+'</p>';
+
+  h+='<div class="glass res-card reveal"><div class="ctitle">'+PR+'釋放的五種訊號</div><div class="csub">連起來，就是你們現在的星座</div>'+constellation(s);
+  DIMS.forEach(function(d){
+    var l=lv(s[d.k]);
+    h+='<div class="sig"><b>'+d.name+'<small>'+d.en+'</small></b><span class="lv '+l[0]+'">'+l[1]+'</span><p>'+pr(DIMTXT[d.k][l[0]])+'</p></div>';
+  });
+  h+='</div>';
+
+  var flags=[]; QS.forEach(function(q,i){ var o=q.o[ans[i]]; if(o.f) flags.push(fix(o.f)); });
+  if(flags.length){
+    h+='<div class="glass res-card reveal"><div class="ctitle">特別提醒</div><div class="csub">'+YO+'的選擇裡，出現了網友最常討論的曖昧地雷</div>';
+    flags.forEach(function(t){ h+='<div class="note"><span class="ic">!</span><div>'+t+'</div></div>'; });
+    h+='</div>';
+  }
+
+  var ci=curveIdx(s);
+  h+='<div class="glass res-card reveal"><div class="ctitle">你們走到哪一步了？</div>'+pathSvg(ci)+'<p class="stnote">'+pr(CURVE_TXT[ci])+'</p></div>';
+
+  var bookUrl = BOOK_URL+'?src=crush&t='+total+'&s='+encodeURIComponent(st.name)+'&w='+encodeURIComponent(weak.name)+'&m=1'+
+    '&d='+encodeURIComponent(DIMS.map(function(x){return x.name+s[x.k]}).join(' '));
+  var lines = total>=70
+    ? ['訊號都有了，<br>卡住的是那一步怎麼走。','什麼時候說、怎麼說，決定這段曖昧會變成喜歡，還是變成遺憾。']
+    : [YO+'是在曖昧，<br>還是在一個人加溫？','當局者迷。有時候一個客觀的角度，能幫'+YO+'看清楚對方真正的意思。'];
+  h+='<div class="glass res-card reveal"><div class="csub">最需要留意：'+weak.name+'</div><div class="quote">'+fix(MIKE[weak.k]).replace(/你/g,YO)+'</div>'+
+     '<p class="hook">'+lines[0]+'</p><p class="bridge">'+lines[1]+'</p>'+
+     '<a class="btn" href="'+bookUrl+'">免費體驗解盤</a><p class="fine">首次免費，30 分鐘，填完資料就能選時間</p>'+
+     '<div class="orline">還沒準備好聊？先加 LINE 也可以</div>'+
+     '<a class="btn lineoa" href="https://line.me/R/ti/p/@516teahz" target="_blank" rel="noopener">加 LINE，傳截圖給 Mike 幫你解析</a>'+
+     '<p class="fine">Mike 會親自看你的結果、回覆你，完全免費</p></div>';
+
+  h+='<div class="reveal"><button class="btn ghost" id="again">再測一次</button>'+
+     '<p class="share">截圖這張結果，傳給好朋友幫'+YO+'一起判斷<br>Instagram @mikexin425</p></div>';
+  $('res').innerHTML=h;
+  $('again').onclick=function(){ show('s-start'); };
+}
+function animateResult(){
+  var total=RES.total, gap=6+(1-total/100)*66;
+  setTimeout(function(){
+    $('rMe').style.left=(50-gap/2)+'%'; $('rTh').style.left=(50+gap/2)+'%';
+    if(total>=80) $('rhero').classList.add('meet');
+  }, reduce?0:200);
+  var t0=null, dur=reduce?1:2000;
+  function tick(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+    $('num').textContent=Math.round(total*e); if(p<1) requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+  var rs=document.querySelectorAll('#res .reveal');
+  rs.forEach(function(el,i){ setTimeout(function(){ el.classList.add('show'); }, reduce?0:1700+i*280); });
+  setTimeout(function(){ var c=$('const'); if(c) c.classList.add('go'); }, reduce?0:2300);
+}
+// ===== 測驗人數統計：只記錄「打開／開始／完成」與分數，不含任何個人資料 =====
+var fbCfg={apiKey:"AIzaSyAwExq6zJwIMrhEBxAeQ4xt5QX_6Sg6gEk",authDomain:"career-b5a20.firebaseapp.com",projectId:"career-b5a20",storageBucket:"career-b5a20.firebasestorage.app",messagingSenderId:"329919548793",appId:"1:329919548793:web:ef59f82f9934f29192f3a8"};
+var _fbReady=null;
+function track(type,extra){
+  try{
+    if(!_fbReady) _fbReady=Promise.all([
+      import("https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js")
+    ]).then(function(m){ return {fs:m[1], db:m[1].getFirestore(m[0].initializeApp(fbCfg))}; });
+    _fbReady.then(function(f){
+      var sid=''; try{ sid=localStorage.getItem('lqsid'); if(!sid){ sid=Math.random().toString(36).slice(2,12); localStorage.setItem('lqsid',sid); } }catch(e){ sid=''; }
+      var d={type:type, quiz:'crush', sid:sid||'na', createdAt:f.fs.serverTimestamp()};
+      if(extra){ for(var k in extra) d[k]=extra[k]; }
+      return f.fs.addDoc(f.fs.collection(f.db,'quizEvents'), d);
+    }).catch(function(){});
+  }catch(e){}
+}
+track('view');
+</script>
+</body>
+</html>
