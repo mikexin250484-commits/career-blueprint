@@ -176,6 +176,7 @@ input.t::placeholder{color:var(--dim)}
 .orline::before,.orline::after{content:"";flex:1;height:1px;background:currentColor;opacity:.4}
 .share{text-align:center;color:var(--sub);font-size:13px;margin-top:22px;line-height:1.8}
 
+.tip{margin-top:22px;padding:15px 16px;border-radius:20px;background:rgba(255,210,122,.07);border:1px solid rgba(255,210,122,.25);font-size:14px;line-height:1.85;color:#e9e2f8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}.tip b:first-child{display:block;color:var(--me);margin-bottom:4px;font-size:14.5px;text-shadow:0 0 12px rgba(255,210,122,.5)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .opt,.qtext .w,.calc .cs{opacity:1}.calc .cl{stroke-dashoffset:0}
@@ -201,6 +202,7 @@ input.t::placeholder{color:var(--dim)}
     <h1>你們之間，<br><span class="hl">還隔著幾顆星的距離？</span></h1>
     <p class="lead">12 題，回想你們最近兩週的互動。<br>每答一題，兩顆星就會靠近，或是走遠。</p>
 
+    <div class="tip"><b>作答前，請先看這段 ✦</b>請依照你們<b>最近兩週真實發生</b>的狀況作答，不是你希望的樣子，也不是你想像中的對方。<br>越誠實，結果越準；還沒發生過的事，選最接近的選項就好。</div>
     <div class="glass setup">
       <span class="lbl">你是</span>
       <div class="chips" id="selMe">
@@ -652,7 +654,7 @@ function renderResult(){
   var ci=curveIdx(s);
   h+='<div class="glass res-card reveal"><div class="ctitle">你們走到哪一步了？</div>'+pathSvg(ci)+'<p class="stnote">'+pr(CURVE_TXT[ci])+'</p></div>';
 
-  var bookUrl = BOOK_URL+'?src=crush&t='+total+'&s='+encodeURIComponent(st.name)+'&w='+encodeURIComponent(weak.name)+'&m=1'+
+  var bookUrl = BOOK_URL+'?src=crush&t='+total+'&s='+encodeURIComponent(st.name)+'&w='+encodeURIComponent(weak.name)+'&m=1&p=star'+
     '&d='+encodeURIComponent(DIMS.map(function(x){return x.name+s[x.k]}).join(' '));
   var lines = total>=70
     ? ['訊號都有了，<br>卡住的是那一步怎麼走。','什麼時候說、怎麼說，決定這段曖昧會變成喜歡，還是變成遺憾。']
