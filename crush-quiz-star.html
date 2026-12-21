@@ -84,6 +84,7 @@ input.t::placeholder{color:var(--dim)}
 .meter .star{top:40px;--s:20px;transition:left 1.1s cubic-bezier(.3,1.4,.4,1)}
 .meter .dist{position:absolute;left:50%;top:60px;transform:translateX(-50%);font-size:12px;color:var(--sub);white-space:nowrap}
 .meter .dist b{color:var(--ink);font-variant-numeric:tabular-nums}
+.meter .mid{position:absolute;left:50%;top:40px;width:46px;height:46px;border-radius:50%;transform:translate(-50%,-50%) scale(.6);opacity:.12;background:radial-gradient(circle,#fff 0 10%,rgba(255,226,180,.9) 22%,rgba(255,143,177,.45) 45%,transparent 70%);filter:drop-shadow(0 0 14px rgba(255,200,160,.8));transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.3,1.4,.4,1);pointer-events:none}
 .stage{position:relative;min-height:430px;perspective:900px}
 .qcard{position:absolute;inset:0 0 auto 0}
 .qcard.in{animation:cardIn .7s cubic-bezier(.2,.9,.25,1) both}
@@ -232,7 +233,7 @@ input.t::placeholder{color:var(--dim)}
       <div class="track"></div>
       <div class="star me" id="mMe" style="left:8%"></div>
       <div class="star th" id="mTh" style="left:92%"></div>
-      <div class="dist" id="mDist">答完就知道你們的距離</div>
+      <div class="mid" id="mMid"></div>
     </div>
     <div class="stage" id="stage"></div>
   </section>
@@ -512,7 +513,9 @@ function setMeter(){
   var c=closeness();
   var off = c==null?0:c*34;
   $('mMe').style.left=(8+off)+'%'; $('mTh').style.left=(92-off)+'%';
-  $('mDist').textContent = '答完就知道你們的距離';
+  var g = c==null ? 0 : c; // 越靠近，中間的亮點越亮
+  $('mMid').style.opacity = (0.12 + g*0.88).toFixed(2);
+  $('mMid').style.transform = 'translate(-50%,-50%) scale(' + (0.6 + g*0.9).toFixed(2) + ')';
 }
 
 // ===== 題目 =====
