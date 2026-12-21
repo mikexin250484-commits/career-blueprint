@@ -204,7 +204,15 @@ var q = new URLSearchParams(location.search);
 var quiz = null;
 var isCrush = q.get('src')==='crush';
 var QUIZ_NAME = isCrush ? '曖昧指數測驗' : '關係溫度測驗';
-if(isCrush){ $('backLink').href='crush-quiz.html'; $('ask').placeholder='例如：曖昧快三個月了，不知道該不該告白…\n不知道怎麼寫也沒關係，諮詢時再慢慢聊。'; }
+if(isCrush){
+  $('backLink').href = q.get('p')==='star' ? 'crush-quiz-star.html' : 'crush-quiz.html';
+  document.title='預約 30 分鐘免費諮詢｜曖昧指數測驗';
+  // 曖昧測驗：感情階段換成單身／曖昧情境
+  document.getElementById('stLbl').firstChild.nodeValue='你們現在的狀態比較接近？';
+  var CRUSH_ST=['剛認識不久','聊天中，還沒單獨見面','有約會，但還沒確定關係','曖昧很久了（3 個月以上）','好像只有我單方面喜歡','對方忽冷忽熱','其他'];
+  document.querySelector('[aria-labelledby="stLbl"]').innerHTML = CRUSH_ST.map(function(v){return '<label class="chip"><input type="radio" name="st" value="'+v+'"><span>'+v+'</span></label>';}).join('');
+  $('stOther').placeholder='說說你們現在的狀況';
+  $('ask').placeholder='例如：曖昧快三個月了，不知道該不該告白…\n不知道怎麼寫也沒關係，諮詢時再慢慢聊。'; }
 if(q.get('t')){
   quiz = {
     total: parseInt(q.get('t'),10)||0,
