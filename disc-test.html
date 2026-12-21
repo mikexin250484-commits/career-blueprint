@@ -138,6 +138,180 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--text
   .page-wrap{padding:12px 10px 0}
   .submit-area{padding:8px 10px 36px}
 }
+
+/* ════════════════════════════════════════════════════════════
+   FX THEME LAYER v1 — 質感背景＋動畫（只覆蓋視覺，不動邏輯）
+════════════════════════════════════════════════════════════ */
+:root{--glass:rgba(255,255,255,.78);--glass-line:rgba(255,255,255,.85);--ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth}
+body{background:#f7efe4;position:relative;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ── 動態背景：暖色光暈＋細點紋＋顆粒 ── */
+.fx-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% -10%,#fff8ee 0%,#f7efe4 45%,#f1e4d3 100%)}
+.fx-bg::before{content:'';position:absolute;inset:0;
+  background-image:radial-gradient(rgba(140,90,50,.10) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 75%);mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 75%)}
+.fx-bg::after{content:'';position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.fx-orb{position:absolute;border-radius:50%;will-change:transform;opacity:.55}
+.fx-orb.o1{width:60vmax;height:60vmax;left:-20vmax;top:10vh;background:radial-gradient(circle,rgba(232,154,80,.45),transparent 62%);animation:fxDrift1 26s ease-in-out infinite alternate}
+.fx-orb.o2{width:55vmax;height:55vmax;right:-22vmax;top:45vh;background:radial-gradient(circle,rgba(200,118,42,.32),transparent 62%);animation:fxDrift2 32s ease-in-out infinite alternate}
+.fx-orb.o3{width:42vmax;height:42vmax;left:20vw;bottom:-18vmax;background:radial-gradient(circle,rgba(42,157,143,.16),transparent 62%);animation:fxDrift3 38s ease-in-out infinite alternate}
+@keyframes fxDrift1{to{transform:translate(18vw,22vh) scale(1.15)}}
+@keyframes fxDrift2{to{transform:translate(-20vw,-18vh) scale(.9)}}
+@keyframes fxDrift3{to{transform:translate(-14vw,-20vh) scale(1.2)}}
+
+/* ── 置中版心（桌機不再撐滿） ── */
+.intro-card,.page-wrap,.type-choice,.quiz-promo,.submit-area,.back-link{max-width:680px;margin-left:auto;margin-right:auto}
+.intro-card{margin-left:max(16px,calc(50% - 324px));margin-right:max(16px,calc(50% - 324px))}
+.hero:has(.hero-preview){padding-bottom:92px}
+.back-link{display:flex;width:fit-content;padding-left:16px}
+
+/* ── HERO：流動漸層＋光點＋弧形收邊 ── */
+.hero{background:linear-gradient(120deg,#5e2a0c,#9a4b18,#c8762a,#e8a040,#b5621f,#6e3311);background-size:300% 300%;
+  animation:fxHeroFlow 16s ease infinite;padding:56px 20px 64px;
+  -webkit-mask-image:radial-gradient(140% 100% at 50% 0%,#000 78%,transparent 78.2%);mask-image:radial-gradient(140% 100% at 50% 0%,#000 78%,transparent 78.2%)}
+@keyframes fxHeroFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero::after{content:'';position:absolute;inset:-40%;pointer-events:none;
+  background:conic-gradient(from 0deg at 50% 50%,transparent 0 25%,rgba(255,236,200,.18) 30%,transparent 38% 70%,rgba(255,236,200,.12) 76%,transparent 82%);
+  animation:fxSpin 40s linear infinite}
+@keyframes fxSpin{to{transform:rotate(360deg)}}
+.hero .fx-spark{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#fff3dc;box-shadow:0 0 8px 2px rgba(255,220,160,.7);opacity:0;animation:fxRise linear infinite;pointer-events:none}
+@keyframes fxRise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translateY(-260px) scale(1.1);opacity:0}}
+.hero>*{position:relative;z-index:1}
+.hero-tag{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:rgba(255,255,255,.14);animation:fxUp .9s var(--ease) both .05s}
+.hero h1{text-shadow:0 2px 24px rgba(60,20,0,.35);animation:fxUp 1s var(--ease) both .15s;
+  background:linear-gradient(100deg,#fff 0%,#fff 40%,#ffe3b8 50%,#fff 60%,#fff 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fxUp 1s var(--ease) both .15s,fxShine 6s ease-in-out 1.4s infinite}
+@keyframes fxShine{0%,60%{background-position:100% 0}100%{background-position:-50% 0}}
+.hero-sub{animation:fxUp 1s var(--ease) both .3s}
+.hero-preview{animation:fxUp 1s var(--ease) both .45s}
+.hp-item{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12);transition:transform .3s var(--ease),background .3s}
+.hp-item:hover{transform:translateY(-3px);background:rgba(255,255,255,.16)}
+.hp-item .dot{box-shadow:0 0 0 3px rgba(255,255,255,.12);animation:fxPulse 2.6s ease-in-out infinite}
+.hp-item:nth-child(2) .dot{animation-delay:.3s}.hp-item:nth-child(3) .dot{animation-delay:.6s}.hp-item:nth-child(4) .dot{animation-delay:.9s}
+@keyframes fxPulse{50%{transform:scale(1.35);box-shadow:0 0 0 6px rgba(255,255,255,.06)}}
+@keyframes fxUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ── 玻璃質感卡片 ── */
+.intro-card,.step-card,.type-card,.quiz-card,.bp-fill-section,.bp-confirm,.modal{
+  background:var(--glass);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  border:1px solid var(--glass-line);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 30px -12px rgba(120,70,30,.22),0 2px 6px rgba(120,70,30,.05)}
+.intro-card{margin-top:-34px;border-left:none;animation:fxUp 1s var(--ease) both .35s;overflow:hidden}
+.intro-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#e8a040,#c8762a,#7a3a10)}
+.step-card{border-radius:22px}
+.step-header{position:relative;overflow:hidden;background:linear-gradient(100deg,#4a3020 0%,#8a4c1f 45%,#c8762a 100%)}
+.step-header::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);animation:fxSweep 5.5s ease-in-out infinite}
+@keyframes fxSweep{0%,55%{left:-60%}100%{left:130%}}
+.step-badge{backdrop-filter:blur(4px)}
+
+/* 卡片 hover 浮起 */
+.type-card,.quiz-card{position:relative;overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s}
+.type-card::before,.quiz-card::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:linear-gradient(135deg,#e8a040,rgba(200,118,42,.1),#2a9d8f);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.type-card:hover,.quiz-card:hover{transform:translateY(-5px);box-shadow:0 22px 40px -18px rgba(120,70,30,.38)}
+.type-card:hover::before,.quiz-card:hover::before{opacity:1}
+.type-card-icon,.quiz-card-icon{display:inline-block;transition:transform .5s var(--ease)}
+.type-card:hover .type-card-icon,.quiz-card:hover .quiz-card-icon{transform:scale(1.15) rotate(-6deg)}
+.type-card-btn{position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
+.type-card:hover .type-card-btn{transform:translateX(4px);box-shadow:0 6px 18px -6px rgba(200,118,42,.6)}
+.quiz-card-cta{transition:gap .3s var(--ease)}.quiz-card:hover .quiz-card-cta{gap:10px}
+
+/* ── 題目卡 ── */
+.dq,.wd-q{background:rgba(255,255,255,.72);transition:border-color .35s,box-shadow .35s,transform .35s var(--ease)}
+.dq-head,.wd-q-head{background:linear-gradient(135deg,#fdf3e7,#fff8ef);position:relative}
+.dq:has(.dq-opt.active),.wd-q:has(.wd-opt.active){border-color:rgba(200,118,42,.55);box-shadow:0 8px 22px -14px rgba(200,118,42,.55)}
+.dq:has(.dq-opt.active) .dq-head::after,.wd-q:has(.wd-opt.active) .wd-q-head::after{
+  content:'✓';position:absolute;right:14px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;
+  background:linear-gradient(135deg,#e8a040,#c8762a);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  animation:fxPop .45s var(--ease) both;box-shadow:0 3px 10px rgba(200,118,42,.4)}
+.dq-head,.wd-q-head{padding-right:46px}
+
+/* 選項：滑入＋點選彈跳 */
+.dq-opt,.wd-opt,.opt-card,.bp-format-opt{position:relative;overflow:hidden;transition:border-color .25s,background .25s,transform .3s var(--ease),box-shadow .3s}
+.dq-opt:hover,.wd-opt:hover,.opt-card:hover{transform:translateX(3px)}
+.dq-opt.active,.wd-opt.active,.opt-card.selected,.bp-format-opt:has(input:checked){
+  background:linear-gradient(135deg,#fdf0df,#fff7ec);box-shadow:0 6px 16px -10px rgba(200,118,42,.6);animation:fxSelect .45s var(--ease)}
+.bp-format-opt:hover{transform:translateY(-3px)}
+@keyframes fxSelect{0%{transform:scale(.98)}55%{transform:scale(1.015)}100%{transform:scale(1)}}
+.dq-opt.active .dq-dot::after,.wd-opt.active .wd-dot::after,.opt-card.selected .opt-radio::after{animation:fxPop .35s var(--ease) both}
+.opt-card.selected .opt-box{animation:fxPop .35s var(--ease) both}
+.dq-opt.active .dq-dot,.wd-opt.active .wd-dot{box-shadow:0 0 0 4px rgba(200,118,42,.14)}
+@keyframes fxPop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.plan-detail{animation:fxFold .45s var(--ease)}
+@keyframes fxFold{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* 點擊漣漪 */
+.fx-ripple{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(232,154,80,.35),rgba(232,154,80,0) 70%);transform:scale(0);animation:fxRipple .7s ease-out forwards}
+@keyframes fxRipple{to{transform:scale(1);opacity:0}}
+
+/* ── 輸入框 ── */
+.f-input,.f-select,.bp-input{background-color:rgba(255,253,249,.9);transition:border-color .25s,box-shadow .35s var(--ease),background-color .25s}
+.f-input:hover,.f-select:hover,.bp-input:hover{border-color:#e2c9ad}
+.f-input:focus,.f-select:focus,.bp-input:focus{background-color:#fff;box-shadow:0 0 0 4px rgba(200,118,42,.12),0 8px 20px -12px rgba(200,118,42,.5)}
+
+/* ── 進度條 ── */
+.progress-bar{height:10px;background:rgba(200,118,42,.12);box-shadow:inset 0 1px 2px rgba(120,70,30,.12)}
+.progress-fill{position:relative;transition:width .6s var(--ease);background:linear-gradient(90deg,#7a3a10,#c8762a,#e8a040);box-shadow:0 0 12px rgba(232,154,80,.6)}
+.progress-fill::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.22) 0 8px,transparent 8px 16px);background-size:22px 22px;animation:fxStripe 1s linear infinite}
+@keyframes fxStripe{to{background-position:22px 0}}
+.fx-topbar{position:fixed;top:0;left:0;height:3px;width:0;z-index:150;background:linear-gradient(90deg,#7a3a10,#c8762a,#e8a040);box-shadow:0 0 10px rgba(232,154,80,.8);transition:width .6s var(--ease),opacity .4s;opacity:0}
+.fx-topbar.on{opacity:1}
+
+/* ── 按鈕：光澤掃過＋按壓 ── */
+.submit-btn,.bp-submit-btn,.bp-done-btn,.modal-btn,.bp-gcal-btn{position:relative;overflow:hidden;isolation:isolate}
+.submit-btn::after,.bp-submit-btn::after,.bp-done-btn::after,.bp-gcal-btn::after{content:'';position:absolute;top:0;bottom:0;width:45%;left:-70%;z-index:-1;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:fxSweep 3.8s ease-in-out infinite}
+.submit-btn{background:linear-gradient(100deg,#4a3020,#9a5220 50%,#d98530);background-size:200% 100%;transition:transform .3s var(--ease),box-shadow .3s,background-position .6s}
+.submit-btn:hover:not(:disabled){background-position:100% 0}
+.submit-btn:active:not(:disabled),.bp-submit-btn:active:not(:disabled),.type-card:active,.quiz-card:active{transform:scale(.98)}
+.bp-gcal-btn{background:linear-gradient(120deg,#5e2a0c,#c8762a,#e8a040);background-size:200% 200%;animation:fxHeroFlow 10s ease infinite}
+.bp-gcal-icon{transition:transform .4s var(--ease)}.bp-gcal-btn:hover .bp-gcal-icon{transform:rotate(-8deg) scale(1.08)}
+.bp-gcal-arrow{transition:transform .4s var(--ease)}.bp-gcal-btn:hover .bp-gcal-arrow{transform:translate(3px,-3px)}
+.error-msg{animation:fxShake .45s}
+@keyframes fxShake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.option-list.missing{animation:fxShake .45s}
+
+/* ── 預約頁／完成頁 ── */
+.booking-page{background:radial-gradient(120% 80% at 50% 0%,#fff6ea 0%,#f5eadb 60%,#efe0cc 100%)}
+.booking-page.show .bp-inner>*{animation:fxUp .8s var(--ease) both}
+.booking-page.show .bp-inner>*:nth-child(2){animation-delay:.1s}
+.booking-page.show .bp-inner>*:nth-child(3){animation-delay:.2s}
+.booking-page.show .bp-inner>*:nth-child(4){animation-delay:.3s}
+.booking-page.show .bp-inner>*:nth-child(5){animation-delay:.4s}
+.bp-confirm{border-left:none;position:relative;overflow:hidden}
+.bp-confirm::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#7cc77f,#3f9a44)}
+.bp-check{background:linear-gradient(135deg,#6cc070,#3f9a44);animation:fxPop .6s var(--ease) both .3s,fxRing 2.4s ease-out 1s infinite}
+@keyframes fxRing{0%{box-shadow:0 0 0 0 rgba(76,175,80,.45)}80%,100%{box-shadow:0 0 0 12px rgba(76,175,80,0)}}
+.bp-step-tag{background:linear-gradient(100deg,#4a3020,#c8762a,#e8a040);background-size:200% 100%;animation:fxHeroFlow 6s ease infinite}
+.bp-done-icon{display:inline-block;animation:fxPop .8s var(--ease) both,fxFloat 4s ease-in-out .8s infinite}
+@keyframes fxFloat{50%{transform:translateY(-8px)}}
+.bp-done-title{animation:fxUp .8s var(--ease) both .2s}
+.bp-done-text{animation:fxUp .8s var(--ease) both .3s}
+.bp-done-btn,.done-quiz-section{animation:fxUp .8s var(--ease) both .45s}
+.done-quiz-link{transition:transform .3s var(--ease),background .3s,color .3s}.done-quiz-link:hover{transform:translateY(-2px)}
+.modal-bg.show .modal{animation:fxUp .6s var(--ease) both}
+
+/* ── 捲動進場 ── */
+.fx-reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.fx-reveal.fx-in{opacity:1;transform:none}
+
+/* 無障礙：使用者關閉動畫時全部停用 */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .fx-reveal{opacity:1;transform:none}
+  .fx-spark{display:none}
+  .hero h1{-webkit-text-fill-color:#fff}
+}
+@media(max-width:480px){
+  .hero{padding:46px 18px 58px}
+  .intro-card{margin-left:10px;margin-right:10px}
+  .dq-opt:hover,.wd-opt:hover,.opt-card:hover{transform:none}
+}
+/* ════ /FX THEME LAYER ════ */
 </style>
 </head>
 <body>
@@ -555,6 +729,48 @@ function finalDone(){
       </div>
     </div>`;
 }
+</script>
+<script>
+/* ════ FX THEME LAYER v1 — 背景、進場、漣漪（純視覺，不影響表單邏輯）════ */
+(function(){
+  try{
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // 1. 動態背景
+    var bg=document.createElement('div');bg.className='fx-bg';bg.setAttribute('aria-hidden','true');
+    bg.innerHTML='<span class="fx-orb o1"></span><span class="fx-orb o2"></span><span class="fx-orb o3"></span>';
+    document.body.insertBefore(bg,document.body.firstChild);
+    // 2. Hero 光點
+    var hero=document.querySelector('.hero');
+    if(hero&&!reduce){for(var i=0;i<14;i++){var s=document.createElement('span');s.className='fx-spark';
+      s.style.left=(Math.random()*100)+'%';s.style.animationDuration=(5+Math.random()*6)+'s';
+      s.style.animationDelay=(-Math.random()*8)+'s';var z=(2+Math.random()*3)+'px';s.style.width=z;s.style.height=z;hero.appendChild(s);}}
+    // 3. 捲動進場
+    if(!reduce&&'IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('fx-in');io.unobserve(e.target);}});},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+      var sel='.type-choice-head,.type-card,.quiz-promo-head,.quiz-card,.step-card,.dq,.wd-q,.submit-area';
+      var watch=function(root){(root||document).querySelectorAll(sel).forEach(function(el){
+        if(el.dataset.fx)return;el.dataset.fx='1';var r=el.getBoundingClientRect();
+        if(r.top<innerHeight&&r.bottom>0&&r.height>0)return; // 首屏可見的不藏
+        el.classList.add('fx-reveal');io.observe(el);});};
+      watch();
+      new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)watch(n.parentNode||n);});});})
+        .observe(document.body,{childList:true,subtree:true});
+    }
+    // 4. 點擊漣漪
+    if(!reduce)document.addEventListener('pointerdown',function(ev){
+      var el=ev.target.closest&&ev.target.closest('.dq-opt,.wd-opt,.opt-card,.type-card,.quiz-card,.bp-format-opt');
+      if(!el)return;var r=el.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2;
+      var rp=document.createElement('span');rp.className='fx-ripple';
+      rp.style.width=rp.style.height=d+'px';rp.style.left=(ev.clientX-r.left-d/2)+'px';rp.style.top=(ev.clientY-r.top-d/2)+'px';
+      el.appendChild(rp);setTimeout(function(){rp.remove();},750);
+    },{passive:true});
+    // 5. 頂部進度細條（測驗頁）
+    var pf=document.getElementById('progressFill');
+    if(pf){var tb=document.createElement('div');tb.className='fx-topbar';document.body.appendChild(tb);
+      new MutationObserver(function(){var w=pf.style.width||'0%';tb.style.width=w;tb.classList.toggle('on',parseFloat(w)>0);})
+        .observe(pf,{attributes:true,attributeFilter:['style']});}
+  }catch(e){console.warn('fx layer',e);}
+})();
 </script>
 </body>
 </html>
