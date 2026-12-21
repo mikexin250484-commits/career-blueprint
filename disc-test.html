@@ -499,6 +499,18 @@ body[data-fx=disc] .fx-ani b{font-family:"Noto Serif TC",serif;font-weight:600;l
 .fx-guide img{width:52px;height:52px;object-fit:contain;flex-shrink:0;animation:fxPeek .6s cubic-bezier(.3,1.6,.5,1) both}
 .fx-parade img{width:66px;height:66px;object-fit:contain}
 @media(max-width:480px){body[data-fx=disc] .fx-ani .pic{width:76px;height:76px}}
+/* 插畫動畫加強：金框流光、呼吸、作答時動物點頭 */
+body[data-fx=disc] .fx-ani .pic{position:relative}
+body[data-fx=disc] .fx-ani .pic::after{content:'';position:absolute;inset:-2px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from var(--fx-a,0deg),transparent 0 70%,rgba(232,190,100,.9) 80%,transparent 90%);
+  -webkit-mask:radial-gradient(circle,transparent 62%,#000 64%);mask:radial-gradient(circle,transparent 62%,#000 64%);animation:fxRingSpin 4s linear infinite;animation-delay:var(--d)}
+@property --fx-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes fxRingSpin{to{--fx-a:360deg}}
+body[data-fx=disc] .fx-ani .pic img{animation:fxBreath 4s ease-in-out infinite;animation-delay:var(--d);transform-origin:50% 90%}
+@keyframes fxBreath{50%{transform:scale(1.05)}}
+body[data-fx=disc] .fx-ani:hover .pic img{animation:fxHop .5s cubic-bezier(.3,1.6,.5,1)}
+.fx-guide.nod img{animation:fxHop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes fxHop{40%{transform:translateY(-10px) scale(1.08)}}
 /* ════ /FX v3 SCENES ════ */
 </style>
 </head>
@@ -1017,6 +1029,7 @@ var FX_ANI={D:'<img src="animals/fine-D.png" alt="老虎">',I:'<img src="animals
       if(orbs){orbs.innerHTML=A.map(function(a,i){return '<div class="fx-ani" style="--c:'+a.c+';--k:'+a.kc+';--d:-'+(i*.8)+'s"><div class="pic" role="img" aria-label="'+a.n+'">'+FX_ANI[a.k]+'</div><b>'+a.n+'</b><small>'+a.k+' '+a.t+'</small></div>';}).join('');}
       // 題目上方的動物嚮導
       if(list&&list.classList.contains('fx-stepper')){
+        list.addEventListener('click',function(e){if(!e.target.closest('.dq-opt'))return;var gg=document.querySelector('.fx-guide');if(!gg)return;gg.classList.remove('nod');void gg.offsetWidth;gg.classList.add('nod');});
         var lines=['憑第一直覺，別想太久！','選「最像你」的那句就好～','慢慢來，沒有標準答案','最真實的反應最準喔'];
         var g=document.createElement('div');g.className='fx-guide';list.parentNode.insertBefore(g,list);
         var last=-1,upd=function(){var cur=[].indexOf.call(list.querySelectorAll('.dq'),list.querySelector('.dq.cur'));
