@@ -375,6 +375,122 @@ body[data-fx=disc] .fx-orbs{height:220px}
   .intro-card{margin-left:10px;margin-right:10px}
 }
 /* ════ /FX THEME v2 ════ */
+
+/* ════════════════════════════════════════════════════════════
+   FX v3 SCENES — DISC＝動物森林　天賦＝能量元素夜空
+════════════════════════════════════════════════════════════ */
+
+/* ───────── DISC：動物森林（白天，太陽隨作答升起）───────── */
+body[data-fx=disc]{--a1:#2e9b6a;--a2:#d9662a;--a3:#e8b53a;--deep:#1f4d3a;--tint:#eef8f1;--mist:#f4f8ee;
+  --b1:#d4f0de;--b2:#fde7c9;--b3:#dbeefb;--ink:#22342b;--sub:#6b7f72;--line:#dfe9dc}
+body[data-fx=disc] .fx-bg{filter:none;background:linear-gradient(180deg,#e3f3fb 0%,#f3f8ec 45%,#f7f3e3 100%)}
+body[data-fx=disc] .fx-bg i{display:none}
+.fx-sun{position:absolute;width:150px;height:150px;border-radius:50%;
+  left:calc(6% + var(--p,0) * 78%);top:calc(30% - var(--p,0) * 22%);
+  background:radial-gradient(circle,#fff6c9 0%,#ffd36b 38%,rgba(255,200,90,.35) 60%,transparent 72%);
+  transition:left 1.2s var(--ease),top 1.2s var(--ease);animation:fxSunGlow 5s ease-in-out infinite}
+@keyframes fxSunGlow{50%{transform:scale(1.08)}}
+.fx-rays{position:absolute;inset:-30%;background:repeating-conic-gradient(from 0deg at calc(6% + var(--p,0)*78% + 75px) calc(30% - var(--p,0)*22% + 75px),rgba(255,240,190,.18) 0 4deg,transparent 4deg 14deg);
+  animation:fxSpin 90s linear infinite;transform-origin:50% 40%;opacity:.7}
+@keyframes fxSpin{to{transform:rotate(360deg)}}
+.fx-cloud{position:absolute;height:34px;border-radius:40px;background:rgba(255,255,255,.85);filter:blur(1px);animation:fxCloud linear infinite}
+.fx-cloud::before,.fx-cloud::after{content:'';position:absolute;background:inherit;border-radius:50%}
+.fx-cloud::before{width:46px;height:46px;left:18px;top:-22px}.fx-cloud::after{width:34px;height:34px;left:52px;top:-14px}
+@keyframes fxCloud{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 160px))}}
+.fx-hills{position:absolute;left:0;right:0;bottom:0;height:38vh;min-height:220px}
+.fx-hills svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.fx-leaf{position:absolute;top:-30px;width:14px;height:9px;border-radius:0 100% 0 100%;opacity:.75;animation:fxLeaf linear infinite}
+@keyframes fxLeaf{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(40px,50vh) rotate(200deg)}100%{transform:translate(-10px,105vh) rotate(420deg)}}
+/* Hero：四隻動物 */
+body[data-fx=disc] .fx-orbs{height:auto;max-width:440px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+body[data-fx=disc] .fx-ani{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:default;animation:fxUp .8s var(--ease) both}
+body[data-fx=disc] .fx-ani:nth-child(2){animation-delay:.1s}body[data-fx=disc] .fx-ani:nth-child(3){animation-delay:.2s}body[data-fx=disc] .fx-ani:nth-child(4){animation-delay:.3s}
+body[data-fx=disc] .fx-ani .pic{position:relative;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 35%,#fff,var(--c) 140%);border:2px solid #fff;box-shadow:0 12px 24px -14px rgba(30,60,40,.55);
+  animation:fxBobA 3.4s ease-in-out infinite;animation-delay:var(--d)}
+body[data-fx=disc] .fx-ani img{width:112%;height:112%;object-fit:contain;margin-top:-10%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18));transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+body[data-fx=disc] .fx-ani:hover img{transform:scale(1.12) rotate(-6deg)}
+body[data-fx=disc] .fx-ani b{font-family:var(--hand);font-size:15px;color:var(--ink)}
+body[data-fx=disc] .fx-ani small{font-size:11px;font-weight:700;color:#fff;background:var(--k);padding:1px 8px;border-radius:99px;letter-spacing:1px}
+@keyframes fxBobA{50%{transform:translateY(-7px)}}
+body[data-fx=disc] .hero h1{background:linear-gradient(100deg,#1f4d3a,#2e9b6a 40%,#d9662a 75%,#e8b53a);-webkit-background-clip:text;background-clip:text}
+body[data-fx=disc] .intro-card,body[data-fx=disc] .step-card,body[data-fx=disc] .bp-fill-section,body[data-fx=disc] .bp-confirm{background:rgba(255,255,255,.8)}
+body[data-fx=disc] .step-badge,body[data-fx=disc] .bp-step-tag{background:linear-gradient(100deg,#2e9b6a,#7cbf4a)}
+body[data-fx=disc] .submit-btn,body[data-fx=disc] .bp-submit-btn,body[data-fx=disc] .bp-done-btn{background:linear-gradient(100deg,#2e9b6a,#e0952a 60%,#d9662a);background-size:200% 100%}
+body[data-fx=disc] .bp-gcal-btn{background:linear-gradient(120deg,#1f4d3a,#2e9b6a 55%,#e0952a)}
+/* 題目旁的小動物嚮導 */
+.fx-guide{display:flex;align-items:center;gap:10px;margin:-6px 0 12px;font-size:13px;color:var(--sub)}
+.fx-guide img{width:44px;height:44px;object-fit:contain;animation:fxPeek .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes fxPeek{from{transform:translateY(14px) scale(.6);opacity:0}}
+.fx-guide span{background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:14px 14px 14px 4px;animation:fxUp .5s var(--ease) both .15s}
+.fx-parade{display:flex;justify-content:center;gap:4px;margin-bottom:4px}
+.fx-parade img{width:58px;height:58px;object-fit:contain;animation:fxBobA 1.2s ease-in-out infinite}
+.fx-parade img:nth-child(2){animation-delay:.15s}.fx-parade img:nth-child(3){animation-delay:.3s}.fx-parade img:nth-child(4){animation-delay:.45s}
+
+/* ───────── 天賦：能量元素夜空（深色，作答越多能量越強）───────── */
+body[data-fx=talent]{color-scheme:dark;
+  --a1:#2fd3c0;--a2:#ffb347;--a3:#ff6b6b;--deep:#0d2a3a;--tint:rgba(255,255,255,.07);--mist:#08141f;
+  --ink:#eef4ff;--sub:#9fb3c8;--line:rgba(255,255,255,.12);--ts:#c9d6e6;--tm:#8aa0b8;--glass:rgba(16,32,48,.62);
+  --g1:#ffc04d;--g2:#ff5e5b;--g3:#7fd38a;--g4:#b9c6d8}
+body[data-fx=talent] .fx-bg{filter:none;background:
+  radial-gradient(60% 45% at 15% 5%,rgba(47,211,192,.22),transparent 70%),
+  radial-gradient(55% 45% at 95% 45%,rgba(120,90,240,.22),transparent 70%),
+  radial-gradient(60% 40% at 40% 105%,rgba(255,150,70,.16),transparent 70%),#08141f}
+body[data-fx=talent] .fx-bg i{display:none}
+.fx-flow{position:absolute;inset:0;width:100%;height:100%}
+.fx-stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#cfe,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff,transparent),radial-gradient(1px 1px at 85% 80%,#fff,transparent),radial-gradient(1px 1px at 10% 85%,#cdf,transparent);background-size:340px 340px;opacity:.5;animation:fxTw 6s ease-in-out infinite}
+@keyframes fxTw{50%{opacity:.25}}
+/* Hero：能量核心＋四元素環繞 */
+body[data-fx=talent] .fx-orbs{height:230px;max-width:300px;overflow:visible;border:none;background:none;box-shadow:none;border-radius:0}
+.fx-core{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#fff,#9ff3e6 30%,#2fd3c0 60%,rgba(47,211,192,0) 72%);
+  box-shadow:0 0 40px 10px rgba(47,211,192,.35);animation:fxCore 3s ease-in-out infinite}
+@keyframes fxCore{50%{transform:scale(1.12);box-shadow:0 0 60px 18px rgba(47,211,192,.45)}}
+.fx-ring{position:absolute;left:50%;top:50%;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;border:1px dashed rgba(255,255,255,.18);animation:fxSpin 40s linear infinite}
+.fx-el{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;display:grid;place-items:center;font-size:24px;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),var(--c) 75%);box-shadow:0 0 22px 4px color-mix(in srgb,var(--c) 60%,transparent);
+  animation:fxOrb4 16s linear infinite;animation-delay:var(--d)}
+.fx-el em{position:absolute;top:58px;font-style:normal;font-size:11.5px;color:#dfe9f5;white-space:nowrap;font-weight:500}
+@keyframes fxOrb4{from{transform:rotate(0) translateX(95px) rotate(0)}to{transform:rotate(360deg) translateX(95px) rotate(-360deg)}}
+body[data-fx=talent] .hero h1{background:linear-gradient(100deg,#fff,#9ff3e6 35%,#ffc04d 70%,#ff7a6b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+body[data-fx=talent] .hero-tag{background:rgba(255,255,255,.08);color:#cfe7ff;border-color:rgba(255,255,255,.16)}
+body[data-fx=talent] .hero-preview{display:none}
+/* 深色玻璃元件 */
+body[data-fx=talent] .intro-card,body[data-fx=talent] .step-card,body[data-fx=talent] .bp-fill-section,body[data-fx=talent] .bp-confirm{
+  background:var(--glass);border-color:rgba(255,255,255,.1);box-shadow:0 20px 44px -24px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06)}
+body[data-fx=talent] .intro-card p,body[data-fx=talent] .step-desc,body[data-fx=talent] .wd-intro,body[data-fx=talent] .dq-intro,body[data-fx=talent] .f-hint{color:var(--ts)}
+body[data-fx=talent] .intro-card strong,body[data-fx=talent] .dq-intro strong{color:#ffc04d}
+body[data-fx=talent] .dq-intro{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14)}
+body[data-fx=talent] .f-input,body[data-fx=talent] .bp-input{background-color:rgba(255,255,255,.06);color:var(--ink);border-color:rgba(255,255,255,.14)}
+body[data-fx=talent] .f-input::placeholder,body[data-fx=talent] .bp-input::placeholder{color:#6f849b}
+body[data-fx=talent] .f-input:focus,body[data-fx=talent] .bp-input:focus{background-color:rgba(255,255,255,.1)}
+body[data-fx=talent] .dq-opt{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+body[data-fx=talent] .dq-opt-text{color:var(--ink)}
+body[data-fx=talent] .dq-opt:hover{border-color:rgba(47,211,192,.5)}
+body[data-fx=talent] .dq-opt.active{background:rgba(47,211,192,.14);border-color:#2fd3c0;box-shadow:0 0 24px -6px rgba(47,211,192,.6)}
+body[data-fx=talent] .dq-dot{background:rgba(255,255,255,.08)}
+body[data-fx=talent] .dq-opt.active .dq-dot{background:linear-gradient(135deg,#2fd3c0,#3f8cff)}
+body[data-fx=talent] .fx-steps i{background:rgba(255,255,255,.12)}
+body[data-fx=talent] .fx-steps i.done{background:linear-gradient(90deg,#2fd3c0,#ffc04d)}
+body[data-fx=talent] .fx-steps i.now{background:#2fd3c0}
+body[data-fx=talent] .progress-bar{background:rgba(255,255,255,.1)}
+body[data-fx=talent] .progress-fill{background:linear-gradient(90deg,#2fd3c0,#ffc04d,#ff6b6b);box-shadow:0 0 12px rgba(47,211,192,.6)}
+body[data-fx=talent] .step-badge,body[data-fx=talent] .bp-step-tag{background:linear-gradient(100deg,#2fd3c0,#3f8cff);color:#04161d}
+body[data-fx=talent] .submit-btn,body[data-fx=talent] .bp-submit-btn,body[data-fx=talent] .bp-done-btn{color:#1a1206;
+  background:linear-gradient(100deg,#2fd3c0,#ffc04d 55%,#ff8a5b);background-size:200% 100%;box-shadow:0 0 30px -6px rgba(255,192,77,.55)}
+body[data-fx=talent] .bp-gcal-btn{background:linear-gradient(120deg,#123b4f,#1f8f86 55%,#d9862a)}
+body[data-fx=talent] .booking-page{background:radial-gradient(60% 45% at 15% 5%,rgba(47,211,192,.2),transparent 70%),radial-gradient(55% 45% at 95% 85%,rgba(120,90,240,.2),transparent 70%),#08141f}
+body[data-fx=talent] .bp-format-opt{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+body[data-fx=talent] .bp-format-opt:has(input:checked){background:rgba(47,211,192,.14);border-color:#2fd3c0}
+body[data-fx=talent] .bp-confirm-title{color:#8ff0bf}
+body[data-fx=talent] .error-msg{background:rgba(255,94,91,.12);color:#ff9a98}
+body[data-fx=talent] .f-label,body[data-fx=talent] .bp-label{color:var(--ink)}
+.fx-elbar{display:flex;justify-content:center;gap:14px;margin-bottom:6px;font-size:30px}
+.fx-elbar span{animation:fxBobA 1.2s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(255,200,100,.6))}
+.fx-elbar span:nth-child(2){animation-delay:.15s}.fx-elbar span:nth-child(3){animation-delay:.3s}.fx-elbar span:nth-child(4){animation-delay:.45s}
+@media(max-width:480px){body[data-fx=disc] .fx-ani .pic{width:70px;height:70px}}
+@media (prefers-reduced-motion:reduce){.fx-flow,.fx-leaf,.fx-cloud{display:none}}
+/* ════ /FX v3 SCENES ════ */
 </style>
 </head>
 <body data-fx="disc">
@@ -858,6 +974,78 @@ function finalDone(){
       watch();
     }
   }catch(e){console.warn('fx v2',e);}
+})();
+</script>
+<script>
+/* ════ FX v3 SCENES — DISC 動物森林／天賦 能量夜空（純視覺）════ */
+(function(){
+  try{
+    var B=document.body,kind=B.dataset.fx,bg=document.querySelector('.fx-bg'),orbs=document.querySelector('.fx-orbs');
+    if(!bg||(kind!=='disc'&&kind!=='talent'))return;
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // 作答進度 → --p（0~1）
+    var pf=document.getElementById('progressFill');
+    var setP=function(){var v=pf?(parseFloat(pf.style.width)||0)/100:0;B.style.setProperty('--p',v);bg.style.setProperty('--p',v);window.__fxP=v;};
+    if(pf){new MutationObserver(setP).observe(pf,{attributes:true,attributeFilter:['style']});setP();}
+    var list=document.getElementById('questionList'),done=document.querySelector('.fx-done');
+
+    if(kind==='disc'){
+      var A=[{k:'D',n:'老虎',t:'指揮',c:'#ffd9b8',kc:'#e0592a'},{k:'I',n:'孔雀',t:'社交',c:'#ffeaa8',kc:'#e0a51c'},
+             {k:'S',n:'無尾熊',t:'穩健',c:'#cfeedd',kc:'#2f9a6a'},{k:'C',n:'貓頭鷹',t:'謹慎',c:'#d3e2fb',kc:'#3d6fd0'}];
+      // 場景：太陽、光芒、雲、山丘、落葉
+      var h='<div class="fx-rays"></div><div class="fx-sun"></div>';
+      for(var c=0;c<3;c++)h+='<div class="fx-cloud" style="top:'+(6+c*11)+'vh;width:'+(70+c*20)+'px;animation-duration:'+(70+c*25)+'s;animation-delay:-'+(c*23)+'s;opacity:'+(.9-c*.2)+'"></div>';
+      h+='<div class="fx-hills"><svg viewBox="0 0 1200 300" preserveAspectRatio="none">'+
+        '<path fill="#cfe8c6" d="M0 150 C200 80 380 170 600 110 S1000 60 1200 130 V300 H0Z"/>'+
+        '<path fill="#b3dca8" opacity=".9" d="M0 210 C180 150 360 230 620 180 S980 140 1200 200 V300 H0Z"/>'+
+        '<path fill="#93c98a" opacity=".85" d="M0 260 C240 220 420 280 700 245 S1040 230 1200 255 V300 H0Z"/></svg></div>';
+      if(!reduce)for(var l=0;l<9;l++){var col=['#7cbf4a','#e8b53a','#d9662a','#5aa86e'][l%4];
+        h+='<span class="fx-leaf" style="left:'+(Math.random()*100)+'%;background:'+col+';animation-duration:'+(14+Math.random()*12)+'s;animation-delay:-'+(Math.random()*20)+'s"></span>';}
+      bg.insertAdjacentHTML('beforeend',h);
+      // Hero：四隻動物
+      if(orbs){orbs.innerHTML=A.map(function(a,i){return '<div class="fx-ani" style="--c:'+a.c+';--k:'+a.kc+';--d:-'+(i*.8)+'s"><div class="pic"><img src="animals/'+a.k+'.png" alt="'+a.n+'"></div><b>'+a.n+'</b><small>'+a.k+' '+a.t+'</small></div>';}).join('');}
+      // 題目上方的動物嚮導
+      if(list&&list.classList.contains('fx-stepper')){
+        var lines=['憑第一直覺，別想太久！','選「最像你」的那句就好～','慢慢來，沒有標準答案','最真實的反應最準喔'];
+        var g=document.createElement('div');g.className='fx-guide';list.parentNode.insertBefore(g,list);
+        var last=-1,upd=function(){var cur=[].indexOf.call(list.querySelectorAll('.dq'),list.querySelector('.dq.cur'));
+          if(list.classList.contains('all')){g.style.display='none';return;}g.style.display='';
+          if(cur<0||cur===last)return;last=cur;var a=A[cur%4];
+          g.innerHTML='<img src="animals/'+a.k+'.png" alt=""><span>'+a.n+'：'+lines[cur%4]+'</span>';};
+        new MutationObserver(upd).observe(list,{attributes:true,subtree:true,attributeFilter:['class']});upd();
+      }
+      if(done){var big=done.querySelector('.big');if(big)big.outerHTML='<div class="fx-parade">'+A.map(function(a){return '<img src="animals/'+a.k+'.png" alt="'+a.n+'">';}).join('')+'</div>';}
+    }
+
+    if(kind==='talent'){
+      bg.insertAdjacentHTML('beforeend','<div class="fx-stars"></div><canvas class="fx-flow"></canvas>');
+      var E=[{e:'⚡',n:'發電機',c:'#ffc04d'},{e:'🔥',n:'火焰',c:'#ff5e5b'},{e:'🌿',n:'節奏',c:'#7fd38a'},{e:'⚙️',n:'鋼鐵',c:'#b9c6d8'}];
+      if(orbs)orbs.innerHTML='<div class="fx-ring"></div><div class="fx-core"></div>'+E.map(function(x,i){return '<div class="fx-el" style="--c:'+x.c+';--d:-'+(i*4)+'s">'+x.e+'<em>'+x.n+'</em></div>';}).join('');
+      if(done){var bg2=done.querySelector('.big');if(bg2)bg2.outerHTML='<div class="fx-elbar">'+E.map(function(x){return '<span>'+x.e+'</span>';}).join('')+'</div>';}
+      // 順流粒子：四色能量沿著流場流動，答越多越亮越快
+      var cv=bg.querySelector('.fx-flow');
+      if(cv&&!reduce&&cv.getContext){
+        var ctx=cv.getContext('2d'),W,H,dpr=Math.min(1.5,window.devicePixelRatio||1),P=[],t=0;
+        var size=function(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);};
+        size();addEventListener('resize',size);
+        var n=W<600?70:140,cols=['255,192,77','255,94,91','127,211,138','185,198,216'];
+        for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,c:cols[i%4],r:.8+Math.random()*1.8,a:Math.random()*6.28});
+        var step=function(){
+          if(!document.hidden){
+            var p=window.__fxP||0,sp=.5+p*1.6,al=.35+p*.55;t+=.004;
+            ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+            for(var i=0;i<P.length;i++){var q=P[i];
+              var ang=Math.sin(q.y*.004+t)*1.6+Math.cos(q.x*.003-t*.7)*1.2;
+              var ox=q.x,oy=q.y;q.x+=Math.cos(ang)*sp+.35;q.y+=Math.sin(ang)*sp*.6;
+              if(q.x>W+10)q.x=-10;if(q.x<-10)q.x=W+10;if(q.y>H+10)q.y=-10;if(q.y<-10)q.y=H+10;
+              ctx.strokeStyle='rgba('+q.c+','+(al*.5)+')';ctx.lineWidth=q.r;ctx.beginPath();ctx.moveTo(ox-(q.x-ox)*6,oy-(q.y-oy)*6);ctx.lineTo(q.x,q.y);ctx.stroke();
+              ctx.fillStyle='rgba('+q.c+','+al+')';ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,6.283);ctx.fill();}
+          }
+          requestAnimationFrame(step);};
+        requestAnimationFrame(step);
+      }
+    }
+  }catch(e){console.warn('fx v3',e);}
 })();
 </script>
 </body>
