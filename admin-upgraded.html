@@ -243,6 +243,11 @@ tr:hover td{background:#faf9f5}
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 14s-6-3.7-6-8a3.2 3.2 0 0 1 6-1.6A3.2 3.2 0 0 1 14 6c0 4.3-6 8-6 8z" stroke-linejoin="round"/></svg>測驗數據
         <span class="sb-badge" id="sbCountLove">0</span>
       </div>
+      <div class="sb-section">曖昧指數測驗</div>
+      <div class="sb-item" id="sbCrush" onclick="showPage('crush',this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l1.6 4.2 4.4.3-3.4 2.8 1.1 4.3L8 10.7 4.3 13.1l1.1-4.3L2 6l4.4-.3z" stroke-linejoin="round"/></svg>測驗數據
+        <span class="sb-badge" id="sbCountCrush">0</span>
+      </div>
       <div class="sb-section">DISC 測驗</div>
       <div class="sb-item" onclick="showPage('disc',this)">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="14" height="14" rx="2"/><path d="M5 5h6M5 8h6M5 11h3"/></svg>DISC 測驗客戶
@@ -282,6 +287,7 @@ tr:hover td{background:#faf9f5}
           <div class="stat-card"><div class="stat-label">DISC 測驗人數</div><div class="stat-value" id="st-disc">—</div><div class="stat-sub"><span class="stat-dot" style="background:#5a4a8a"></span>累計完成人數</div></div>
           <div class="stat-card"><div class="stat-label">天賦順流人數</div><div class="stat-value" id="st-talent">—</div><div class="stat-sub"><span class="stat-dot" style="background:#b5651d"></span>累計完成人數</div></div>
           <div class="stat-card love-card" onclick="showPage('love',document.getElementById('sbLove'))" title="查看關係溫度測驗詳細數據"><div class="stat-label">關係溫度測驗</div><div class="stat-value" id="st-love">—</div><div class="stat-sub" id="st-love-sub"><span class="stat-dot" style="background:#d9708a"></span>人完成・點我看詳細</div></div>
+          <div class="stat-card love-card" onclick="showPage('crush',document.getElementById('sbCrush'))" title="查看曖昧指數測驗詳細數據"><div class="stat-label">曖昧指數測驗</div><div class="stat-value" id="st-crush">—</div><div class="stat-sub" id="st-crush-sub"><span class="stat-dot" style="background:#7d5bd0"></span>人完成・點我看詳細</div></div>
         </div>
         <div class="table-card">
           <div class="table-header"><div class="table-title">最新預約</div><div style="font-size:11px;color:var(--text-m)">即時同步 Firebase</div></div>
@@ -353,6 +359,42 @@ tr:hover td{background:#faf9f5}
         <div class="table-card" style="margin-top:16px">
           <div class="table-header"><div class="table-title">最近完成的測驗</div><div class="lv-hint">不含個人資料</div></div>
           <div id="lvRecent"></div>
+        </div>
+      </div>
+
+      <!-- 天賦順流測驗客戶 -->
+      <div class="page" id="page-crush">
+        <div class="lv-note" id="crNote">統計中…</div>
+        <div class="lv-kpis">
+          <div class="lv-kpi"><div class="lv-k-label">來訪人數</div><div class="lv-k-num" id="crVisit">—</div><div class="lv-k-sub">打開過測驗頁的人</div></div>
+          <div class="lv-kpi"><div class="lv-k-label">開始作答</div><div class="lv-k-num" id="crStart">—</div><div class="lv-k-sub" id="crStartRate">&nbsp;</div></div>
+          <div class="lv-kpi hl"><div class="lv-k-label">完成測驗</div><div class="lv-k-num" id="crFinish">—</div><div class="lv-k-sub" id="crFinishRate">&nbsp;</div></div>
+          <div class="lv-kpi"><div class="lv-k-label">填預約表單</div><div class="lv-k-num" id="crBook">—</div><div class="lv-k-sub" id="crBookRate">&nbsp;</div></div>
+        </div>
+        <div class="lv-today" id="crToday"></div>
+
+        <div class="lv-grid">
+          <div class="table-card lv-box">
+            <div class="table-header"><div class="table-title">轉換漏斗</div><div class="lv-hint">每一關留下多少人</div></div>
+            <div class="lv-funnel" id="crFunnel"></div>
+          </div>
+          <div class="table-card lv-box">
+            <div class="table-header"><div class="table-title">近 14 天</div><div class="lv-hint"><i class="lv-sw" style="background:#ecd9de"></i>來訪 <i class="lv-sw" style="background:#d9708a"></i>完成</div></div>
+            <div class="lv-days" id="crDays"></div>
+          </div>
+          <div class="table-card lv-box">
+            <div class="table-header"><div class="table-title">測驗結果分布</div><div class="lv-hint">完成者的曖昧狀態</div></div>
+            <div class="lv-bars" id="crStatus"></div>
+          </div>
+          <div class="table-card lv-box">
+            <div class="table-header"><div class="table-title">最常卡住的面向</div><div class="lv-hint">可以拿來決定 IG 要講什麼</div></div>
+            <div class="lv-bars" id="crWeak"></div>
+          </div>
+        </div>
+
+        <div class="table-card" style="margin-top:16px">
+          <div class="table-header"><div class="table-title">最近完成的測驗</div><div class="lv-hint">不含個人資料</div></div>
+          <div id="crRecent"></div>
         </div>
       </div>
 
@@ -618,6 +660,7 @@ window.loadBookings=async()=>{
     allTalentClients.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
     renderAll();
     loadLoveStats();
+    loadCrushStats();
   }catch(e){
     const msg=`<div class="table-empty" style="color:#c0392b">❌ ${e.message}</div>`;
     document.getElementById('dashboardTable').innerHTML=msg;
@@ -634,42 +677,43 @@ const LV_DIMS=['吸引力','互動力','同理力','情緒力','承諾力'];
 function lvStatusOf(s){return LV_STATUS.find(x=>s>=x.min)}
 function lvPct(a,b){return b?Math.round(a/b*100)+'%':'—'}
 function lvDayKey(sec){return new Date(sec*1000).toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'})}
-async function loadLoveStats(){
-  const el=document.getElementById('st-love'), sub=document.getElementById('st-love-sub');
+async function loadQuizStats(cfg){
+  const el=document.getElementById(cfg.card), sub=document.getElementById(cfg.card+'-sub');
+  const P=id=>document.getElementById(cfg.pre+id);
   try{
     const {collection,getDocs}=window._fb;
     const snap=await getDocs(collection(db,'quizEvents'));
-    const ev=snap.docs.map(d=>d.data()).filter(r=>r.quiz==='love'&&r.createdAt).sort((a,b)=>a.createdAt.seconds-b.createdAt.seconds);
+    const ev=snap.docs.map(d=>d.data()).filter(r=>r.quiz===cfg.quiz&&r.createdAt).sort((a,b)=>a.createdAt.seconds-b.createdAt.seconds);
     // 來訪人數：有裝置代碼的照代碼去重；早期沒有代碼的紀錄，用「開始作答」次數估算
     const visitorsOf=list=>{ const s=new Set(); list.forEach(r=>{ if(r.sid&&r.sid!=='na') s.add(r.sid); });
       return s.size+list.filter(r=>!r.sid&&r.type==='start').length+list.filter(r=>r.sid==='na'&&r.type==='view').length; };
     const visit=visitorsOf(ev);
     const start=ev.filter(r=>r.type==='start').length, fin=ev.filter(r=>r.type==='finish');
     const since=ev.length?ev[0].createdAt.seconds:Date.now()/1000;
-    const books=allBookings.filter(b=>b.source==='love-quiz'&&(b.createdAt?.seconds||0)>=since);
+    const books=allBookings.filter(b=>b.source===cfg.source&&(b.createdAt?.seconds||0)>=since);
     const today=lvDayKey(Date.now()/1000);
     const tVisit=visitorsOf(ev.filter(r=>lvDayKey(r.createdAt.seconds)===today));
     const tFin=fin.filter(r=>lvDayKey(r.createdAt.seconds)===today).length;
 
     // 首頁卡片
     el.textContent=fin.length;
-    sub.innerHTML=`<span class="stat-dot" style="background:#d9708a"></span>人完成・點我看詳細`;
-    document.getElementById('sbCountLove').textContent=fin.length;
+    sub.innerHTML=`<span class="stat-dot" style="background:${cfg.dot}"></span>人完成・點我看詳細`;
+    document.getElementById(cfg.badge).textContent=fin.length;
 
     // 分頁
     const sinceTxt=new Date(since*1000).toLocaleDateString('zh-TW',{timeZone:'Asia/Taipei',month:'numeric',day:'numeric'});
-    document.getElementById('lvNote').textContent=`統計從 ${sinceTxt} 開始。測驗不收集個人資料；「來訪人數」以裝置計算，同一人換手機會算兩次。`;
-    document.getElementById('lvVisit').textContent=visit;
-    document.getElementById('lvStart').textContent=start;
-    document.getElementById('lvFinish').textContent=fin.length;
-    document.getElementById('lvBook').textContent=books.length;
-    document.getElementById('lvStartRate').textContent=`來訪的人有 ${lvPct(start,visit)} 開始`;
-    document.getElementById('lvFinishRate').textContent=`開始的人有 ${lvPct(fin.length,start)} 做完`;
-    document.getElementById('lvBookRate').textContent=`做完的人有 ${lvPct(books.length,fin.length)} 去預約`;
-    document.getElementById('lvToday').innerHTML=`今天：來訪 <b>${tVisit}</b> 人，完成 <b>${tFin}</b> 人`;
+    P('Note').textContent=`統計從 ${sinceTxt} 開始。測驗不收集個人資料；「來訪人數」以裝置計算，同一人換手機會算兩次。`;
+    P('Visit').textContent=visit;
+    P('Start').textContent=start;
+    P('Finish').textContent=fin.length;
+    P('Book').textContent=books.length;
+    P('StartRate').textContent=`來訪的人有 ${lvPct(start,visit)} 開始`;
+    P('FinishRate').textContent=`開始的人有 ${lvPct(fin.length,start)} 做完`;
+    P('BookRate').textContent=`做完的人有 ${lvPct(books.length,fin.length)} 去預約`;
+    P('Today').innerHTML=`今天：來訪 <b>${tVisit}</b> 人，完成 <b>${tFin}</b> 人`;
 
     const steps=[['來訪',visit],['開始作答',start],['完成測驗',fin.length],['填預約表單',books.length]];
-    document.getElementById('lvFunnel').innerHTML=steps.map((s,i)=>`<div class="lv-step"><div class="lv-step-top"><div>${s[0]}${i?`<span>上一關的 ${lvPct(s[1],steps[i-1][1])}</span>`:''}</div><b>${s[1]}</b></div><div class="lv-track"><i style="width:${visit?Math.max(s[1]/visit*100,s[1]?3:0):0}%"></i></div></div>`).join('');
+    P('Funnel').innerHTML=steps.map((s,i)=>`<div class="lv-step"><div class="lv-step-top"><div>${s[0]}${i?`<span>上一關的 ${lvPct(s[1],steps[i-1][1])}</span>`:''}</div><b>${s[1]}</b></div><div class="lv-track"><i style="width:${visit?Math.max(s[1]/visit*100,s[1]?3:0):0}%"></i></div></div>`).join('');
 
     // 近 14 天
     const days=[]; for(let k=13;k>=0;k--){ const sec=Date.now()/1000-k*86400; days.push(lvDayKey(sec)); }
@@ -677,24 +721,30 @@ async function loadLoveStats(){
     ev.forEach(r=>{const d=lvDayKey(r.createdAt.seconds); (byDay[d]=byDay[d]||[]).push(r); if(r.type==='finish')df[d]=(df[d]||0)+1;});
     const dv={}; Object.keys(byDay).forEach(d=>dv[d]=visitorsOf(byDay[d]));
     const mx=Math.max(1,...days.map(d=>dv[d]||0));
-    document.getElementById('lvDays').innerHTML=days.map(d=>{const v=dv[d]||0,f=df[d]||0;
+    P('Days').innerHTML=days.map(d=>{const v=dv[d]||0,f=df[d]||0;
       return `<div class="lv-day" title="${d}｜來訪 ${v}、完成 ${f}"><div class="n">${f||''}</div><div class="stack"><div class="v" style="height:${v/mx*100}%"></div><div class="f" style="height:${f/mx*100}%"></div></div><div class="d">${+d.slice(5,7)}/${+d.slice(8)}</div></div>`}).join('');
 
     // 結果分布、最弱面向
     const bars=(rows,total)=>total?rows.map(r=>`<div class="lv-row"><div><span class="lv-dot" style="background:${r.c}"></span>${r.name}</div><div class="lv-track"><i style="width:${r.n/total*100}%;background:${r.c}"></i></div><div class="c"><b>${r.n}</b> 人</div></div>`).join(''):'<div class="lv-empty">還沒有人完成測驗</div>';
-    document.getElementById('lvStatus').innerHTML=bars(LV_STATUS.map(s=>({name:s.name,c:s.c,n:fin.filter(r=>lvStatusOf(r.score||0)===s).length})),fin.length);
+    P('Status').innerHTML=bars(cfg.status.map(s=>({name:s.name,c:s.c,n:fin.filter(r=>cfg.statusOf(r.score||0)===s).length})),fin.length);
     const wc=['#d9708a','#e39466','#9a7fd1','#5f9bd0','#5aa77f'];
-    const wk=LV_DIMS.map((n,i)=>({name:n,c:wc[i],n:fin.filter(r=>r.weak===n).length})).sort((a,b)=>b.n-a.n);
-    document.getElementById('lvWeak').innerHTML=bars(wk,fin.length);
+    const wk=cfg.dims.map((n,i)=>({name:n,c:wc[i],n:fin.filter(r=>r.weak===n).length})).sort((a,b)=>b.n-a.n);
+    P('Weak').innerHTML=bars(wk,fin.length);
 
     // 最近完成
     const rec=fin.slice(-20).reverse();
-    document.getElementById('lvRecent').innerHTML=rec.length?`<table class="lv-tbl"><thead><tr><th>時間</th><th>分數</th><th>狀態</th><th>最弱面向</th></tr></thead><tbody>${rec.map(r=>{const st=lvStatusOf(r.score||0);return `<tr><td>${new Date(r.createdAt.seconds*1000).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})}</td><td><b>${r.score??'—'}</b></td><td><span class="lv-pill" style="background:${st.c}22;color:${st.c}">${st.name}</span></td><td>${esc(r.weak||'—')}</td></tr>`}).join('')}</tbody></table>`:'<div class="lv-empty">還沒有人完成測驗</div>';
+    P('Recent').innerHTML=rec.length?`<table class="lv-tbl"><thead><tr><th>時間</th><th>分數</th><th>狀態</th><th>最弱面向</th></tr></thead><tbody>${rec.map(r=>{const st=cfg.statusOf(r.score||0);return `<tr><td>${new Date(r.createdAt.seconds*1000).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})}</td><td><b>${r.score??'—'}</b></td><td><span class="lv-pill" style="background:${st.c}22;color:${st.c}">${st.name}</span></td><td>${esc(r.weak||'—')}</td></tr>`}).join('')}</tbody></table>`:'<div class="lv-empty">還沒有人完成測驗</div>';
   }catch(e){
     el.textContent='—';
     sub.textContent='讀取測驗數據失敗：'+e.message;
   }
 }
+
+
+const CR_STATUS=[{min:80,name:'雙向奔赴中',c:'#3fae8c'},{min:60,name:'升溫觀察中',c:'#d39320'},{min:40,name:'模糊拉扯中',c:'#5b7fd8'},{min:0,name:'單向付出中',c:'#e2566a'}];
+const CR_DIMS=['主動度','在意度','專屬感','推進度','心安度'];
+function loadLoveStats(){ return loadQuizStats({quiz:'love',source:'love-quiz',card:'st-love',pre:'lv',badge:'sbCountLove',dot:'#d9708a',status:LV_STATUS,dims:LV_DIMS,statusOf:lvStatusOf}); }
+function loadCrushStats(){ return loadQuizStats({quiz:'crush',source:'crush-quiz',card:'st-crush',pre:'cr',badge:'sbCountCrush',dot:'#7d5bd0',status:CR_STATUS,dims:CR_DIMS,statusOf:t=>CR_STATUS.find(x=>t>=x.min)}); }
 
 /* ══ HELPERS ════════════════════════════════════════════════════════ */
 // 客戶填的文字一律跳脫，避免有人在表單塞入 HTML/程式碼
@@ -1207,7 +1257,7 @@ document.getElementById('confirmDeleteBtn').addEventListener('click',async()=>{
 });
 
 /* ══ NAV ════════════════════════════════════════════════════════════ */
-const pageTitles={love:'關係溫度測驗數據',dashboard:'總覽',clients:'所有客戶',pending:'待確認',confirmed:'已確認',done:'已完成',disc:'DISC 測驗客戶',talent:'天賦順流測驗客戶'};
+const pageTitles={love:'關係溫度測驗數據',crush:'曖昧指數測驗數據',dashboard:'總覽',clients:'所有客戶',pending:'待確認',confirmed:'已確認',done:'已完成',disc:'DISC 測驗客戶',talent:'天賦順流測驗客戶'};
 window.showPage=(name,el)=>{
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
