@@ -582,7 +582,7 @@ function calculating(){
   show('s-calc');
   var i=0; $('calcTxt').textContent=pr(CALC[0]);
   var t=setInterval(function(){ i++; if(i<CALC.length) $('calcTxt').textContent=pr(CALC[i]); },650);
-  setTimeout(function(){ clearInterval(t); renderResult(); show('s-res'); animateResult(); track('finish',{score:RES.total, weak:RES.weak}); }, reduce?200:2900);
+  setTimeout(function(){ clearInterval(t); renderResult(); show('s-res'); animateResult(); track('finish',{score:RES.total, weak:RES.weak}); notifyMike({quiz:'crush', result:RES.status, score:RES.total, weak:RES.weak, detail:RES.dims}); }, reduce?200:2900);
 }
 
 // ===== 計分 =====
@@ -659,6 +659,10 @@ function renderResult(){
   var ci=curveIdx(s);
   h+='<div class="glass res-card reveal"><div class="ctitle">你們走到哪一步了？</div>'+pathSvg(ci)+'<p class="stnote">'+pr(CURVE_TXT[ci])+'</p></div>';
 
+  var dimsTxt=DIMS.map(function(x){return x.name+s[x.k]}).join('、');
+  RES.status=st.name; RES.dims=dimsTxt;
+  var mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var lineUrl=!mob?'https://line.me/R/ti/p/%40516teahz':'https://line.me/R/oaMessage/%40516teahz/?'+encodeURIComponent('我測完曖昧測驗了，結果是「'+st.name+'」（'+total+' 分）\n'+dimsTxt+'\n想請 Mike 幫我解析');
   var bookUrl = BOOK_URL+'?src=crush&t='+total+'&s='+encodeURIComponent(st.name)+'&w='+encodeURIComponent(weak.name)+'&m=1&p=star'+
     '&d='+encodeURIComponent(DIMS.map(function(x){return x.name+s[x.k]}).join(' '));
   var lines = total>=70
@@ -668,8 +672,8 @@ function renderResult(){
      '<p class="hook">'+lines[0]+'</p><p class="bridge">'+lines[1]+'</p>'+
      '<a class="btn" href="'+bookUrl+'">免費體驗解盤</a><p class="fine">首次免費，30 分鐘，填完資料就能選時間</p>'+
      '<div class="orline">還沒準備好聊？先加 LINE 也可以</div>'+
-     '<a class="btn lineoa" href="https://line.me/R/ti/p/@516teahz" target="_blank" rel="noopener">加 LINE，傳截圖給 Mike 幫你解析</a>'+
-     '<p class="fine">Mike 會親自看你的結果、回覆你，完全免費</p></div>';
+     '<a class="btn lineoa" href="'+lineUrl+'">'+(mob?'用 LINE 傳結果，請 Mike 幫你解析':'加 LINE，傳截圖給 Mike 幫你解析')+'</a>'+
+     '<p class="fine">'+(mob?'訊息已經幫你打好，按「傳送」就可以，完全免費':'Mike 會親自看你的結果、回覆你，完全免費')+'</p></div>';
 
   h+='<div class="reveal"><button class="btn ghost" id="again">再測一次</button>'+
      '<p class="share">截圖這張結果，傳給好朋友幫'+YO+'一起判斷<br>Instagram @mikexin425</p></div>';
@@ -706,6 +710,11 @@ function track(type,extra){
       return f.fs.addDoc(f.fs.collection(f.db,'quizEvents'), d);
     }).catch(function(){});
   }catch(e){}
+}
+// ===== 測完就寄信通知 Mike（失敗也不影響使用者）=====
+var NOTIFY_URL='__NOTIFY_URL__';
+function notifyMike(d){
+  try{ fetch(NOTIFY_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).catch(function(){}); }catch(e){}
 }
 track('view');
 </script>
