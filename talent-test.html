@@ -843,6 +843,12 @@ async function initFb(){
   fbDoc=mod.doc;fbUpdateDoc=mod.updateDoc;
 }
 
+// ===== 測完就寄信通知 Mike（失敗也不影響使用者）=====
+var NOTIFY_URL='https://script.google.com/macros/s/AKfycbzIRDjwWkY7JUpXFs1n2HwCnfmA_v0YE5p2ZjTS7TdmBltrDvEOSv16st6f6xoGNHe7/exec';
+function notifyMike(d){
+  try{ fetch(NOTIFY_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).catch(function(){}); }catch(e){}
+}
+
 /* ══ 送出 ══ */
 let savedDocId=null,savedFormData=null;
 document.getElementById('talentForm').addEventListener('submit',async(e)=>{
@@ -875,6 +881,7 @@ document.getElementById('talentForm').addEventListener('submit',async(e)=>{
     savedFormData.createdAt=fbServerTimestamp();
     const docRef=await fbAddDoc(fbCollection(db,'talentClients'),savedFormData);
     savedDocId=docRef.id;
+    notifyMike({quiz:'talent',result:savedFormData.label,name:savedFormData.name,lineName:savedFormData.lineName,email:savedFormData.email});
     document.getElementById('talentForm').style.display='none';
     // STEP 2/3：先顯示報告頁
     document.getElementById('reportLinkBtn').href=`talent-report.html?id=${savedDocId}`;
